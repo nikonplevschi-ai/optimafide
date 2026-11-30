@@ -64,16 +64,6 @@
   border-top: 3px solid var(--gold);
   isolation: isolate;
 }
-.foundation .rh-hero:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(115deg,transparent 20%,#ffffff12 48%,transparent 70%);
-  transform: translateX(-110%);
-  animation: rh-shine 1100ms .2s ease-out forwards;
-}
-@keyframes rh-shine { to { transform:translateX(110%); } }
 .foundation .rh-hero-grid {
   position: relative;
   display: grid;
@@ -597,9 +587,33 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
  .site-header .menu-toggle { width:44px;height:44px;flex-basis:44px; }
 }
 .foundation #home { padding-top:clamp(90px,9vw,145px); }
-.foundation .rh-building { position:relative; isolation:isolate; margin:0; padding:0; background:none; border:0; box-shadow:none; }
-.foundation .rh-building::before { content:""; position:absolute; inset:-7%; z-index:-1; background:radial-gradient(ellipse,#efd39860,transparent 72%); }
-.foundation .rh-building img { border:0; border-radius:0; mask:url('../icons/building-silhouette.svg') center/100% 100% no-repeat; }
+/* Preserve the full photograph. Only its opacity transitions into the text field. */
+.foundation .rh-building {
+  position:absolute; inset:0 0 0 auto; width:70%; margin:0; padding:0;
+  border:0; border-radius:0; box-shadow:none; background:none;
+  display:flex; align-items:flex-end; justify-content:flex-end;
+}
+.foundation .rh-building img {
+  width:100%; height:auto; object-fit:contain; object-position:right bottom;
+  border:0; border-radius:0;
+  mask-image:linear-gradient(90deg,transparent 0%,#0003 18%,#000b 40%,black 60%),linear-gradient(180deg,transparent,#000a 5%,black 12%);
+  mask-composite:intersect;
+}
+.foundation #home::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,#102b50db,transparent 25%),linear-gradient(90deg,#102b5099,transparent 62%);
+}
+.foundation .rh-hero-grid,.foundation #home .rh-wave {z-index:1;}
+@media(min-width:721px) {
+  .foundation #home {min-height:min(41vw,760px);padding-bottom:24px;}
+}
+@media(max-width:720px) {
+  .foundation #home {padding-bottom:calc(58.3vw + 8px);}
+  .foundation .rh-building {width:100%;height:auto;top:auto;bottom:12px;}
+  .foundation .rh-building img {height:auto;mask-image:linear-gradient(180deg,transparent,#0009 9%,black 22%);}
+  .foundation #home::after {background:none;}
+  .foundation #home .rh-hero-grid {padding-bottom:0;}
+}
 @media(max-width:680px){.foundation #home{padding-top:74px}.foundation .rh-actions .rh-btn{min-height:44px}}
 #donatii.rh-give { position:relative; padding:clamp(60px,7vw,110px) max(16px,env(safe-area-inset-left)) clamp(40px,6vw,88px); color:#fff; background:linear-gradient(118deg,#102b50,#175e81 55%,#087361); }
 .rh-give::before { content:"";position:absolute;inset:-1px 0 auto;height:36px;background:url('../icons/rh-wave.svg') center bottom/100% 100% no-repeat;transform:rotate(180deg); }

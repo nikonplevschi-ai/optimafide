@@ -3,6 +3,8 @@
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+HTML += (Path(__file__).resolve().parents[1] / "assets/css/site.css").read_text(encoding="utf-8")
+HTML += (Path(__file__).resolve().parents[1] / "assets/js/site.js").read_text(encoding="utf-8")
 
 required_markup = (
     "assets/images/accreditation-certificate-from-pdf.webp",

@@ -11,10 +11,10 @@
       path.style.setProperty("--path-length", `${Math.ceil(length)}`);
     });
 
-    section.classList.add("is-ready");
+
 
     const showTree = () => {
-      section.classList.add("is-visible");
+      section.classList.add("is-ready", "is-visible");
     };
 
     if (reduceMotion || !("IntersectionObserver" in window)) {

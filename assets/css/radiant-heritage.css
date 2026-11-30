@@ -646,3 +646,33 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
  #contacte :is(.contact-side,.contact-card,.contact-item>div) {min-width:0;overflow-wrap:anywhere;}
  .site-header .lang-switch a.active { color:#142f51;background:#fff9ec;box-shadow:inset 0 0 0 1px #c6a76a; }
 }
+#contacte.reach {padding:0 0 clamp(32px,5vw,72px);background:#faf6ed;color:#142f51;}
+.reach-wrap {width:min(1320px,calc(100% - 2 * var(--rh-gutter)));margin-inline:auto;}
+.reach-banner {padding:clamp(40px,6vw,84px) 0 58px;background:url('../icons/rh-wave.svg') center bottom -1px/100% 24px no-repeat,linear-gradient(115deg,#102b50,#175e81 57%,#087e68);color:white;}
+.reach-banner h2 {margin:0;color:white;font:600 clamp(38px,6vw,78px)/1 "Cormorant Garamond",Georgia,serif;}
+.reach-banner p {margin:.35em 0 0;color:#ffe2a1;font:500 clamp(24px,3vw,40px)/1.15 Caveat,cursive;}
+.reach-grid,.reach-info {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.3vw,32px);margin-block:clamp(24px,4vw,58px);}
+.reach h3 {font:600 clamp(28px,3vw,42px)/1.12 "EB Garamond",Georgia,serif;color:#142f51;margin:0 0 16px;}
+.reach-directory,.reach-form {min-width:0;padding:clamp(18px,3vw,42px);border-top:2px solid #d4ad65;}
+.reach-directory {background:#f2ecdf;border-radius:0 0 16px 16px;}
+.reach-directory a {display:flex;align-items:center;gap:15px;color:#142f51;min-height:52px;padding:5px 0;border-bottom:1px solid #d3cbb8;font:600 16px/1.45 Manrope,sans-serif;overflow-wrap:anywhere;text-decoration:none;}
+.reach-directory a:hover {color:#056551;text-decoration:underline;}
+.reach-directory svg {width:24px;height:24px;flex:none;stroke:#087261;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.reach-form {display:grid;gap:12px;align-content:start;background:white;border-radius:0 0 16px 16px;}
+.reach-form h3 {margin:0;}
+.reach-form :is(input:not([type=checkbox]),select,textarea) {box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid #817b70;border-radius:8px;background:#fffefa;color:#142f51;font:500 16px/1.4 Manrope,sans-serif;}
+.reach-form textarea {min-height:86px;}
+.reach-info .contact-help-card {background:transparent;border:0;border-top:1px solid #c8a767;border-radius:0;box-shadow:none;padding:20px 0;}
+.reach .foundation-route {padding:clamp(16px,3vw,40px);border:0;border-radius:16px;background:#e8f0eb;}
+.reach-map-heading {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px;}
+.reach-map-heading img {width:min(32%,240px);height:auto;border-radius:8px;}
+.reach #routeCanvas {height:440px;}
+#recovery-center > .reach-rehab {display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:clamp(24px,4vw,52px) max(var(--rh-gutter),calc((100% - 1320px)/2));background:linear-gradient(115deg,#142f51,#245b76);border-block:1px solid #d4ad65;}
+.reach-rehab::-webkit-details-marker {display:none;}
+.reach-rehab small {display:block;font:500 16px/1.5 Manrope,sans-serif;margin-top:6px;}
+.reach-rehab b {color:#ffe3a2;transition:transform .3s ease;}
+#recovery-center[open] > .reach-rehab b {transform:rotate(90deg);}
+@media(max-width:720px){.reach-grid,.reach-info{grid-template-columns:minmax(0,1fr);gap:24px}.reach #routeCanvas{height:320px}.reach-map-heading{align-items:flex-start}.reach-directory a{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.reach-rehab b{transition:none}}
+.reach-map-heading > div {min-width:0;flex:1;overflow-wrap:anywhere;}
+@media(max-width:540px){.reach-map-heading {display:grid;grid-template-columns:minmax(0,1fr)}.reach-map-heading img {width:min(100%,320px)}}

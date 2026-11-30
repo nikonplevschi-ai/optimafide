@@ -23,7 +23,7 @@
     "@context": "https://schema.org",
     "@type": ["NGO", "LocalBusiness"],
     "name": "Fundația Optima Fide",
-    "description": "Centru rezidențial acreditat de stat pentru recuperare în Goianul Nou, Stăuceni.",
+    "description": "Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "str. Gloriei nr. 4, s. Goianul Nou, or. Stăuceni",
@@ -5048,6 +5048,7 @@
       </div>
     </section>
 
+    <div class="recovery-links container"><a href="#consultatie" data-i18n="navCta">Consultație</a><a href="#program" data-i18n="navProgram">Programul</a><a href="#conditii" data-i18n="navStay">Condiții de ședere</a><a href="#familie" data-i18n="navFamily">Pentru familie</a><a href="#acreditare" data-i18n="badgeAccreditation">Acreditare de stat</a><a href="#echipa" data-i18n="navTeam">Echipa</a></div>
     <section class="container intake" id="consultatie" aria-labelledby="intake-title">
       <div class="intake-panel" data-reveal>
         <div class="intake-intro">
@@ -5953,7 +5954,7 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-brand" data-reveal><div class="footer-brand-row"><img src="logo.jpg" alt="Logo Optima Fide"><strong>Optima Fide</strong></div><p data-i18n="footerText">Centru rezidențial de recuperare în Moldova. Adresa centrului: str. Gloriei nr. 4, s. Goianul Nou, or. Stăuceni.</p><div class="footer-contact"><a href="tel:+37379002064">+37379002064</a><a href="mailto:optimafide.info@gmail.com">optimafide.info@gmail.com</a></div></div>
+      <div class="footer-brand" data-reveal><div class="footer-brand-row"><img src="logo.jpg" alt="Logo Optima Fide"><strong>Optima Fide</strong></div><p data-i18n="rh_intro">Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.</p><div class="footer-contact"><a href="tel:+37379002064">+37379002064</a><a href="mailto:optimafide.info@gmail.com">optimafide.info@gmail.com</a></div></div>
       <div class="footer-links" data-reveal style="--delay: 90ms;"><a href="#program" data-i18n="navProgram">Programul</a><a href="#gallery" data-i18n="navGallery">Galerie</a><a href="#turism" data-i18n="navTourism">Turism</a><a href="#donatii" data-i18n="navDonate">Donații</a><a href="#contacte" data-i18n="navContact">Contacte</a></div>
       <div class="footer-social" data-reveal style="--delay: 160ms;">
         <a href="https://wa.me/37379002064" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -7843,7 +7844,12 @@
 });
     function setLanguage(lang) {
       const dictionary = translations[lang] || translations.ro;
-      document.title = "Optima Fide — " + dictionary.rh_navAbout;
+      const foundationTitles = {
+        ro: "Optima Fide — fundație de binefacere în Republica Moldova",
+        ru: "Optima Fide — благотворительный фонд в Республике Молдова",
+        en: "Optima Fide — charitable foundation in the Republic of Moldova"
+      };
+      document.title = foundationTitles[lang] || foundationTitles.ro;
       document.querySelector('meta[name="description"]').content = dictionary.rh_intro;
       currentLang = lang;
       document.documentElement.lang = lang;

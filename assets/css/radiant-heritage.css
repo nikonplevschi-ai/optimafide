@@ -8,3 +8,33 @@
 .site-header { background: #fffdf7; }
 .section.soft { background-color: #faf6ed; }
 .foundation .hero h1 { color:white; }
+
+:root {
+  --of-bg: #faf6ed;
+  --of-surface: #fffdf7;
+  --of-green-deep: #142f51;
+  --of-green-main: #17566a;
+}
+.recovery-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  padding-block: 1.5rem;
+}
+.recovery-links a {
+  color: #142f51;
+  background: #fffdf7;
+  border: 1px solid #b7a079;
+  padding: .65rem 1rem;
+  border-radius: 2rem;
+}
+.recovery-links a:is(:hover, :focus-visible) {
+  background: #142f51;
+  color: white;
+}
+.section-head h2 { font-family: "Cormorant Garamond", Georgia, serif; }
+.brand-emblem img { object-fit: contain; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

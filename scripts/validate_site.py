@@ -33,6 +33,10 @@ def local_refs(html: str) -> set[str]:
 
 def main() -> int:
     errors: list[str] = []
+    for sheet in (ROOT / "assets/css").glob("*.css"):
+        source = re.sub(r"/\*.*?\*/", "", sheet.read_text(encoding="utf-8"), flags=re.S)
+        for match in re.finditer(r"(?:^|[;{])\s*([-\w]+)\s*:\s*(?=[;}])", source):
+            errors.append(f"{sheet.name}: empty CSS declaration for {match[1]}")
     if not INDEX.exists():
         errors.append("index.html is missing")
     else:

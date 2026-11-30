@@ -2754,7 +2754,7 @@
       standardCounters.forEach((counter) => counterObserver.observe(counter));
     })();
 
-    const heroSection = document.querySelector(".hero");
+    const heroSection = document.getElementById("home");
     if (heroSection && "IntersectionObserver" in window) {
       const heroObserver = new IntersectionObserver(([entry]) => {
         document.body.classList.toggle("hero-visible", entry.isIntersecting);

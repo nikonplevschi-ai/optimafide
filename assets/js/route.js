@@ -39,6 +39,13 @@
     }
     labels();
   }
+  document.querySelector("#routeCopy").addEventListener("click", async () => {
+    const address = document.querySelector('[data-i18n="addressText"]').textContent;
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = dictionary.copied;
+    } catch { status.textContent = address; }
+  });
   toggle.addEventListener("click",async () => {
     canvas.hidden = !canvas.hidden;
     toggle.setAttribute("aria-expanded",String(!canvas.hidden)); labels();

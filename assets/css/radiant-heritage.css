@@ -640,3 +640,9 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
  #directions .directions-carousel .directions-card { grid-area:1/1;position:relative;inset:auto;height:auto;min-height:0;grid-template-rows:auto 1fr;align-self:stretch; }
  #directions .directions-card img { height:clamp(135px,40vw,235px); }
 }
+#partners .partner-logo-wrap .partner-logo { transform:none; object-fit:contain; max-width:100%; max-height:100%; }
+@media(max-width:720px){
+ #contacte .contact-layout { grid-template-columns:minmax(0,1fr); }
+ #contacte :is(.contact-side,.contact-card,.contact-item>div) {min-width:0;overflow-wrap:anywhere;}
+ .site-header .lang-switch a.active { color:#142f51;background:#fff9ec;box-shadow:inset 0 0 0 1px #c6a76a; }
+}

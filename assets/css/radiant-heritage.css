@@ -614,10 +614,10 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 .rh-give-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
 .rh-give-method { display:flex;flex-direction:column;align-items:center;gap:.65rem;padding:clamp(18px,2.5vw,32px);border:1px solid #c7aa71;border-radius:16px;background:#102b5060; }
 .rh-give-method h3,.rh-give-method p { margin:0; }
-.rh-pay-symbol { color:#ffdb91;font:700 29px/36px Georgia,serif; }
-.rh-pay-action { display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1.2rem;border:0;border-radius:3rem;color:#142f51;background:linear-gradient(106deg,#eac67e,#fff0c7,#eac67e);background-size:200%;text-decoration:none;font:700 15px Manrope,sans-serif;cursor:pointer;transition:background-position .22s; }
-.rh-pay-action:hover { background-position:right; }
-.rh-give-method .rh-pay-action { margin-top:auto; }
+.rh-method-symbol { color:#ffdb91;font:700 29px/36px Georgia,serif; }
+.rh-gold-action { display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1.2rem;border:0;border-radius:3rem;color:#142f51;background:linear-gradient(106deg,#eac67e,#fff0c7,#eac67e);background-size:200%;text-decoration:none;font:700 15px Manrope,sans-serif;cursor:pointer;transition:background-position .22s; }
+.rh-gold-action:hover { background-position:right; }
+.rh-give-method .rh-gold-action { margin-top:auto; }
 .rh-give .bank-list { text-align:left; }
 .rh-give .bank-details { background:#123d56; color:white; border:1px solid #aa986c; }
 .rh-give .bank-details summary,.rh-give .bank-details summary span {color:white;}

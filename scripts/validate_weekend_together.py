@@ -3,6 +3,8 @@ import re
 
 
 html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+html += (Path(__file__).resolve().parents[1] / "assets/css/site.css").read_text(encoding="utf-8")
+html += (Path(__file__).resolve().parents[1] / "assets/js/site.js").read_text(encoding="utf-8")
 
 required = {
     'id="weekend-together"': "section",

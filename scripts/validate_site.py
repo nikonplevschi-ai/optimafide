@@ -37,6 +37,9 @@ def main() -> int:
         errors.append("index.html is missing")
     else:
         html = INDEX.read_text(encoding="utf-8")
+        css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+        html += css.replace("../", "assets/")
+        html += (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
         for ref in sorted(local_refs(html)):
             if not (ROOT / ref).exists():
                 errors.append(f"missing referenced file: {ref}")

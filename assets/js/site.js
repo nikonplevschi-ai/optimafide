@@ -1554,7 +1554,16 @@
     const lightboxImage = document.getElementById("lightboxImage");
     const lightboxClose = document.getElementById("lightboxClose");
     const TELEGRAM_WORKER_URL = "https://optima-fide-telegram-requests.constractoptimafide.workers.dev";
-    let currentLang = localStorage.getItem("optimaLang") || "ro";
+    Object.assign(translations.ro, {"routeTitle": "Drumul din Chișinău", "routeOpen": "Explorează harta", "routeLocate": "Din poziția mea", "routeClose": "Închide harta", "routeDenied": "Poziția nu este disponibilă. Alegeți Google Maps sau Waze.", "routeNote": "Traseu orientativ din centrul Chișinăului · 14,6 km", "routeStart": "Centrul Chișinăului", "routeZoomIn": "Mărește", "routeZoomOut": "Micșorează"});
+    Object.assign(translations.ru, {"routeTitle": "Дорога из Кишинёва", "routeOpen": "Открыть карту", "routeLocate": "Из моего местоположения", "routeClose": "Закрыть карту", "routeDenied": "Местоположение недоступно. Выберите Google Maps или Waze.", "routeNote": "Ориентировочный маршрут из центра Кишинёва · 14,6 км", "routeStart": "Центр Кишинёва", "routeZoomIn": "Приблизить", "routeZoomOut": "Отдалить"});
+    Object.assign(translations.en, {"routeTitle": "From Chișinău", "routeOpen": "Explore map", "routeLocate": "From my location", "routeClose": "Close map", "routeDenied": "Location unavailable. Choose Google Maps or Waze.", "routeNote": "Indicative route from central Chișinău · 14.6 km", "routeStart": "Central Chișinău", "routeZoomIn": "Zoom in", "routeZoomOut": "Zoom out"});
+    Object.assign(translations.ro, {"rhGive": "Susține activitatea fundației", "rhGiveTitle": "Împreună putem face mai mult.", "rhGiveAccent": "Fiecare faptă bună contează.", "rhGiveText": "Sprijinul dumneavoastră ajută la dezvoltarea programelor sociale, umanitare și educaționale și a proiectelor de recuperare.", "rhGiveThanks": "Vă mulțumim pentru încredere și sprijin!", "rhCopyBank": "Copiază rechizitele", "rhCopyManual": "Selectați și copiați datele de mai sus.", "donationPaypalText": "Sprijin online pentru fundație.", "donationQiwiText": "Consultați ghidul pentru terminalele de plată."});
+    Object.assign(translations.ru, {"rhGive": "Поддержать деятельность фонда", "rhGiveTitle": "Вместе мы можем больше.", "rhGiveAccent": "Каждый добрый поступок имеет значение.", "rhGiveText": "Ваша поддержка помогает развивать социальные, гуманитарные, образовательные программы и проекты восстановления.", "rhGiveThanks": "Спасибо за ваше доверие и поддержку!", "rhCopyBank": "Скопировать реквизиты", "rhCopyManual": "Выделите и скопируйте данные выше.", "donationPaypalText": "Онлайн-пожертвование фонду.", "donationQiwiText": "Посмотрите инструкцию для платёжных терминалов."});
+    Object.assign(translations.en, {"rhGive": "Support the foundation’s work", "rhGiveTitle": "Together we can do more.", "rhGiveAccent": "Every act of kindness matters.", "rhGiveText": "Your support helps develop social, humanitarian and educational programmes and recovery projects.", "rhGiveThanks": "Thank you for your trust and support!", "rhCopyBank": "Copy bank details", "rhCopyManual": "Select and copy the details above.", "donationPaypalText": "Donate to the foundation online.", "donationQiwiText": "View the guide to payment terminals."});
+    let currentLang = "ro";
+    try { currentLang = localStorage.getItem("optimaLang") || "ro"; } catch {}
+    const requestedLanguage = new URLSearchParams(location.search).get("lang");
+    if (["ro","ru","en"].includes(requestedLanguage)) currentLang = requestedLanguage;
     let renderQiwiGuideStep = null;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1998,6 +2007,11 @@
   "activityAccent10": "A new beginning",
   "activityAction10": "Request a consultation"
 });
+    translations.ro.footerSupport = "Participare și sprijin";
+    translations.ru.footerSupport = "Участие и поддержка";
+    translations.en.footerSupport = "Get involved and support us";
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+    let languageTurn;
     function setLanguage(lang) {
       const dictionary = translations[lang] || translations.ro;
       const foundationTitles = {
@@ -2008,7 +2022,13 @@
       document.title = foundationTitles[lang] || foundationTitles.ro;
       document.querySelector('meta[name="description"]').content = dictionary.rh_intro;
       if (currentLang !== lang && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.querySelector("main").animate([{opacity:.72, transform:"translateY(4px)"}, {opacity:1, transform:"none"}], {duration:220});
+        languageTurn?.cancel();
+        const sheet = document.querySelector(".language-turn");
+        languageTurn = sheet.animate([
+          { transform:"perspective(900px) rotateY(-76deg) scaleX(.5)", opacity:0 },
+          { opacity:.65, offset:.28 },
+          { transform:"perspective(900px) rotateY(0deg) scaleX(1)", opacity:0 }
+        ], {duration:480, easing:"cubic-bezier(.22,.75,.25,1)" });
       }
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -2031,7 +2051,8 @@
         if (dictionary[key]) node.setAttribute("aria-label", dictionary[key]);
       });
       languageLinks.forEach((link) => link.classList.toggle("active", link.dataset.lang === lang));
-      localStorage.setItem("optimaLang", lang);
+      try { localStorage.setItem("optimaLang", lang); } catch {}
+      document.dispatchEvent(new CustomEvent("route-language", {detail:dictionary}));
       showDirection(activeDirection, false);
       if (typeof refreshCarouselLabels === "function") refreshCarouselLabels();
       if (renderQiwiGuideStep) renderQiwiGuideStep();
@@ -2370,16 +2391,16 @@
     lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
 
-    document.querySelectorAll("[data-copy-iban]").forEach((button) => {
+    document.querySelectorAll("[data-bank-copy]").forEach(button => {
       button.addEventListener("click", async () => {
-        const original = button.textContent;
+        const panel = button.closest("details");
+        const rows = [...panel.querySelectorAll(".bank-row")].map(row =>
+          [...row.children].map(cell => cell.textContent.trim()).join(": "));
+        const status = panel.querySelector("output");
         try {
-          await navigator.clipboard.writeText(button.dataset.copyIban);
-          button.textContent = translations[currentLang].copied;
-          setTimeout(() => { button.textContent = original; }, 1700);
-        } catch {
-          button.textContent = button.dataset.copyIban;
-        }
+          await navigator.clipboard.writeText([panel.querySelector("summary span").textContent, ...rows].join("\n"));
+          status.textContent = translations[currentLang].copied;
+        } catch { status.textContent = translations[currentLang].rhCopyManual; }
       });
     });
 

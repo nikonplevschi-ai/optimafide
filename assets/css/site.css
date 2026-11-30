@@ -265,7 +265,7 @@
       left: -120px;
       bottom: -90px;
       background: radial-gradient(circle, rgba(143,160,134,.34), rgba(143,160,134,.16) 42%, transparent 72%);
-      animation: heroMistA 16s ease-in-out infinite alternate;
+      animation: heroMistA 16s ease-in-out 2 alternate;
     }
     .hero-frame::after {
       width: 620px;
@@ -273,7 +273,7 @@
       right: -150px;
       top: -90px;
       background: radial-gradient(circle, rgba(217,184,108,.22), rgba(143,160,134,.18) 42%, transparent 72%);
-      animation: heroMistB 19s ease-in-out infinite alternate;
+      animation: heroMistB 19s ease-in-out 2 alternate;
     }
     .hero-media {
       position: absolute;
@@ -1733,11 +1733,6 @@
     .consent { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: .9rem; font-weight: 700; }
     .consent input { width: auto; margin-top: 4px; }
     .form-note { min-height: 24px; color: var(--green); font-weight: 800; }
-    .site-footer { background: var(--green); color: rgba(255,255,255,.78); padding: 42px 0; }
-    .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; }
-    .site-footer strong { display: block; color: var(--white); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { color: var(--white); font-weight: 800; text-decoration: none; }
     .lightbox {
       position: fixed;
       inset: 0;
@@ -2185,9 +2180,7 @@
       .certificate-button img { height: min(72vh, 560px); }
       .donation-photo { min-height: 340px; }
       .certificate-facts div, .bank-row { grid-template-columns: 1fr; gap: 2px; }
-      .footer-grid { grid-template-columns: 1fr; }
       .mobile-cta { display: grid; }
-      .site-footer { padding-bottom: 96px; }
     }
     @media (min-width: 769px) and (max-width: 1100px) {
       .hero-frame, .hero-layout { min-height: 640px; }
@@ -2380,16 +2373,6 @@
     .recovery-shot, .visual-program, .family-photo, .donation-photo {
       box-shadow: var(--of-shadow-card);
     }
-    .site-footer {
-      padding: 64px 0;
-      background: linear-gradient(135deg, var(--of-green-deep), var(--of-green-main));
-      color: rgba(255, 250, 241, .76);
-    }
-    .footer-grid { gap: 40px; }
-    .site-footer strong { color: var(--of-surface); font-size: 1.9rem; }
-    .footer-links a { color: var(--of-surface); font-weight: 650; }
-    .footer-social { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 12px 20px; }
-    .footer-social a { color: var(--of-gold-soft); font-size: .9rem; font-weight: 700; text-decoration: none; }
     [data-reveal] { transform: translateY(14px); }
     .mobile-cta {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2421,7 +2404,6 @@
       .tourism-card div:last-child, .family-card, .soft-card,
       .contact-card, .donation-card, .voice-card { padding: 20px; }
       .offer-card { min-height: 0; }
-      .site-footer { padding: 52px 0 112px; }
       .mobile-cta { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); gap: 5px; padding: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2749,29 +2731,9 @@
     .contact-modal-card { width: min(100%, 620px); padding: clamp(30px, 4vw, 46px); border-radius: 30px; box-shadow: 0 30px 100px rgba(4,26,22,.34); }
     .contact-modal-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .contact-modal-actions .btn { width: 100%; }
-    .site-footer {
-      margin-top: clamp(80px, 8vw, 120px);
-      padding: clamp(56px, 7vw, 86px) 0 30px;
-      border-radius: 34px 34px 0 0;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(143,160,134,.14), transparent 30%),
-        radial-gradient(circle at 82% 10%, rgba(201,154,61,.10), transparent 28%),
-        linear-gradient(180deg, #06261f 0%, #041a16 100%);
-      color: rgba(255,250,241,.88);
-    }
-    .footer-grid { grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); align-items: start; gap: 34px 70px; }
-    .footer-brand { max-width: 560px; }
-    .footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-    .footer-brand-row img { width: 42px; height: 42px; padding: 5px; border: 1px solid rgba(234,215,164,.32); border-radius: 13px; background: rgba(255,250,241,.92); filter: saturate(.45) sepia(.2); }
-    .footer-brand-row strong { margin: 0; font-size: 2rem; }
-    .footer-contact { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; }
-    .footer-contact a { color: var(--of-gold-200); text-decoration: none; font-weight: 700; }
-    .footer-social { padding-top: 22px; border-top: 1px solid rgba(255,250,241,.12); }
-    .footer-social a { padding: 9px 14px; border: 1px solid rgba(255,250,241,.18); border-radius: 999px; color: rgba(255,250,241,.88); }
     @media (hover: hover) and (pointer: fine) {
       .nav-actions > .btn.gold:hover, .btn.primary:hover, .hero-primary:hover { background: linear-gradient(180deg, #e7ca85, #c99a3d 55%, #9d762b); box-shadow: 0 22px 54px rgba(157,118,43,.32), inset 0 1px 0 rgba(255,255,255,.38); }
       .offer-card:hover, .team-card:hover, .tourism-card:hover { transform: translateY(-4px); border-color: var(--of-border-gold); box-shadow: 0 24px 76px rgba(18,44,36,.15); }
-      .footer-social a:hover { border-color: rgba(217,184,108,.62); color: var(--of-gold-200); transform: translateY(-2px); }
     }
     @media (max-width: 760px) {
       .nav { width: calc(100% - 16px); height: 70px; gap: 8px; padding-inline: 8px; }
@@ -2804,9 +2766,6 @@
       .intake-form { grid-template-columns: 1fr; margin-top: 28px; padding-top: 24px; }
       .intake-form > .btn { width: 100%; min-width: 0; grid-column: auto; }
       .contact-modal-actions { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .footer-social { gap: 9px; }
-      .footer-social a { padding: 8px 11px; font-size: .8rem; }
       .offer-card { min-height: 0; padding: 28px 76px 24px 22px; }
       #admission .container, #trust .container, #donatii .donation-layout { width: calc(100% - 24px); padding: 26px 20px; border-radius: 26px; }
       #familie .family-layout { padding: 8px; border-radius: 26px; }
@@ -3154,7 +3113,6 @@
       background: rgba(255,250,241,.98);
       box-shadow: var(--of-shadow-soft);
     }
-    .site-footer { background: linear-gradient(135deg, #06261f, #0b372c); }
     .btn { border-radius: 999px; }
     .btn.primary, .btn.gold { box-shadow: 0 10px 24px rgba(157,118,43,.18); }
     @media (max-width: 760px) {
@@ -3178,7 +3136,6 @@
       .story-layout, .visual-story-layout, .day-scene-layout, .family-layout,
       .contact-layout, .accreditation-card { border-radius: 24px; }
       .weekend-shell { width: calc(100% - 24px); }
-      .site-footer { border-radius: 24px 24px 0 0; }
     }
     /* Premium typography pass: lighter editorial serif, calmer rhythm, no content changes. */
     body,
@@ -3191,7 +3148,6 @@
     .story-copy p,
     .visual-story-copy p,
     .contact-card p,
-    .site-footer p,
     .faq-list p {
       font-family: var(--font-body);
       line-height: 1.62;
@@ -3497,19 +3453,6 @@
       line-height: 1.45;
     }
     #faq .faq-list details { padding-block: 4px; }
-    .site-footer {
-      color: rgba(255,250,241,.78);
-      line-height: 1.62;
-    }
-    .site-footer p,
-    .site-footer a,
-    .site-footer li {
-      color: rgba(255,250,241,.78);
-    }
-    .site-footer strong {
-      font-weight: 500;
-      letter-spacing: -.005em;
-    }
     .btn {
       font-family: var(--font-body);
       font-weight: 700;
@@ -4172,14 +4115,10 @@
       min-height: 56px;
       padding: 16px 20px;
     }
-    #donatii .donation-layout,
-    .site-footer {
+    #donatii .donation-layout {
       width: min(1320px, calc(100% - 72px));
       margin-inline: auto;
       border-radius: 28px;
-    }
-    .site-footer {
-      margin-bottom: 0;
     }
     #partners {
       padding-block: clamp(34px, 4vw, 58px);
@@ -4373,7 +4312,7 @@
         scroll-margin-top: 150px;
       }
       body {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+        padding-bottom: 0;
       }
       main {
         overflow-x: clip;
@@ -4524,8 +4463,7 @@
       #faq .container,
       #partners .partners-shell,
       #familie .family-layout,
-      #donatii .donation-layout,
-      .site-footer {
+      #donatii .donation-layout {
         width: calc(100% - 24px);
       }
       .hero-frame {
@@ -4829,3 +4767,11 @@
     @keyframes directionPhoto { from { opacity:.25; transform:scale(1.07) } to { opacity:1; transform:scale(1) } }
     @keyframes directionCopy { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
     @media (max-width: 720px) { .directions-carousel { margin-top: 26px; padding: 16px 0 22px; border-radius: 26px; } .directions-carousel .carousel-stage { min-height: clamp(360px, 112vw, 440px); } .directions-carousel .directions-card { width: calc(100% - 20px); height: clamp(360px, 112vw, 430px); min-height: 0; } .directions-carousel .carousel-card.is-prev, .directions-carousel .carousel-card.is-next { opacity: .62; transform: translateX(-92%) scale(.965); } .directions-carousel .carousel-card.is-next { transform: translateX(92%) scale(.965); } .directions-card-copy { padding: 22px; } .directions-card-copy h3 { font-size: clamp(1.35rem, 6.4vw, 1.8rem); } .directions-card-copy p { font-size: .94rem; } .directions-carousel .carousel-arrow--prev { left: 10px; } .directions-carousel .carousel-arrow--next { right: 10px; } .direction-detail { grid-template-columns: 1fr; margin-top: 26px; } .direction-detail-media { min-height: 245px; } .direction-detail-copy { min-height: 0; } }
+.foundation-route { padding:clamp(12px,3vw,24px); border:1px solid #d4ad65; border-radius:16px; background:#faf6ed; color:#142f51; }
+.foundation-route h3,.foundation-route p { margin:0 0 .6rem; }
+.foundation-route #routeStatus:empty { display:none; }
+.route-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem; }
+.foundation-route button,.route-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.4rem .85rem; background:#142f51; color:white; border:0; border-radius:1.5rem; font:600 14px var(--font-body,Manrope,sans-serif); cursor:pointer; text-decoration:none; }
+#routeCanvas { height:clamp(250px,48vh,440px); margin-top:.6rem; border-radius:10px; isolation:isolate; z-index:0; }
+.route-marker img {width:38px;height:38px;border:2px solid #d4ad65;border-radius:50%;background:white;}
+#routeCanvas .leaflet-control-zoom a { width:44px;height:44px;line-height:44px; }

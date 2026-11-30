@@ -1683,7 +1683,6 @@
 
     const directionCards = Array.from(document.querySelectorAll("[data-direction]"));
     const directionDetail = document.getElementById("directionDetail");
-    const directionDetailImage = document.getElementById("directionDetailImage");
     const directionDetailKicker = document.getElementById("directionDetailKicker");
     const directionDetailTitle = document.getElementById("directionDetailTitle");
     const directionDetailText = document.getElementById("directionDetailText");
@@ -1693,20 +1692,18 @@
       activeDirection = Number(direction);
       const dictionary = translations[currentLang] || translations.ro;
       const card = directionCards.find((item) => Number(item.dataset.direction) === activeDirection);
-      const image = card?.querySelector("img");
+      const cardAction = card.querySelector(".activity-button");
       directionCards.forEach((item) => {
         const selected = item === card;
         item.classList.toggle("is-selected", selected);
-        item.setAttribute("aria-pressed", String(selected));
-        item.tabIndex = selected ? 0 : -1;
+        item.querySelector(".activity-button").tabIndex = selected ? 0 : -1;
       });
       directionDetailKicker.textContent = `${dictionary.directionsEyebrow} · ${String(activeDirection).padStart(2, "0")}`;
       directionDetailTitle.textContent = dictionary[`direction${activeDirection}Title`];
       directionDetailText.textContent = dictionary[`direction${activeDirection}Detail`] || dictionary[`direction${activeDirection}Text`];
-      if (image) { directionDetailImage.src = image.currentSrc || image.src; directionDetailImage.alt = dictionary[`direction${activeDirection}ImageAlt`] || dictionary[`direction${activeDirection}Title`]; }
       const action = document.getElementById("directionAction");
-      action.href = activeDirection === 10 ? "#consultatie" : "#contacte";
-      action.textContent = activeDirection === 10 ? dictionary.toRehab : dictionary.socialRequest;
+      action.href = cardAction.href;
+      action.textContent = dictionary[cardAction.dataset.i18n];
       directionDetail.classList.remove("is-changing");
       if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { void directionDetail.offsetWidth; directionDetail.classList.add("is-changing"); }
     }
@@ -1716,9 +1713,9 @@
         if (setDirectionCarousel) setDirectionCarousel(index);
         else showDirection(card.dataset.direction);
       };
-      card.addEventListener("click", activate);
+      card.addEventListener("click", event => { if (!event.target.closest("a")) activate(); });
       card.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); }
+        if (!event.target.closest("a") && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); activate(); }
       });
     });
 
@@ -1931,6 +1928,75 @@
   "resultCount": "Results",
   "programInfo": "Explore the programme",
   "emptyProjectList": "No published projects match these filters."
+});
+    Object.assign(translations.ro, {
+  "missionPhotoAlt": "Sala de întâlniri a centrului Optima Fide",
+  "activityAccent1": "Sprijin la nevoie",
+  "activityAction1": "Cerere de sprijin social",
+  "activityAccent2": "Mai aproape de oameni",
+  "activityAction2": "Contactează echipa mobilă",
+  "activityAccent3": "Loc pentru descoperiri",
+  "activityAction3": "Întreabă despre activități",
+  "activityAccent4": "Alături de familie",
+  "activityAction4": "Află despre sprijinul familiei",
+  "activityAccent5": "Un loc de sprijin",
+  "activityAction5": "Întreabă despre ajutor",
+  "activityAccent6": "Învățăm împreună",
+  "activityAction6": "Află despre formare",
+  "activityAccent7": "Dialog deschis",
+  "activityAction7": "Propune o întâlnire",
+  "activityAccent8": "Îndrumare pas cu pas",
+  "activityAction8": "Cere informații",
+  "activityAccent9": "Grijă pentru locul nostru",
+  "activityAction9": "Propune o inițiativă",
+  "activityAccent10": "Un nou început",
+  "activityAction10": "Solicită o consultație"
+});
+    Object.assign(translations.ru, {
+  "missionPhotoAlt": "Зал для встреч центра Optima Fide",
+  "activityAccent1": "Помощь в трудную минуту",
+  "activityAction1": "Обратиться за социальной помощью",
+  "activityAccent2": "Ближе к людям",
+  "activityAction2": "Связаться с мобильной командой",
+  "activityAccent3": "Время открытий",
+  "activityAction3": "Узнать о занятиях для детей",
+  "activityAccent4": "Рядом с семьёй",
+  "activityAction4": "Узнать о поддержке семьи",
+  "activityAccent5": "Точка опоры",
+  "activityAction5": "Уточнить доступную помощь",
+  "activityAccent6": "Учимся вместе",
+  "activityAction6": "Узнать об обучении",
+  "activityAccent7": "Открытый разговор",
+  "activityAction7": "Предложить встречу",
+  "activityAccent8": "Шаг за шагом",
+  "activityAction8": "Запросить информацию",
+  "activityAccent9": "Забота о нашем общем доме",
+  "activityAction9": "Предложить экологическую инициативу",
+  "activityAccent10": "Новое начало",
+  "activityAction10": "Запросить консультацию"
+});
+    Object.assign(translations.en, {
+  "missionPhotoAlt": "Meeting room at the Optima Fide centre",
+  "activityAccent1": "Support when it matters",
+  "activityAction1": "Request social support",
+  "activityAccent2": "Closer to communities",
+  "activityAction2": "Contact the outreach team",
+  "activityAccent3": "Room to discover",
+  "activityAction3": "Ask about children’s activities",
+  "activityAccent4": "Alongside families",
+  "activityAction4": "Explore family support",
+  "activityAccent5": "A place of support",
+  "activityAction5": "Ask about available aid",
+  "activityAccent6": "Learning together",
+  "activityAction6": "Ask about training",
+  "activityAccent7": "An open conversation",
+  "activityAction7": "Propose a meeting",
+  "activityAccent8": "Guidance at every step",
+  "activityAction8": "Request information",
+  "activityAccent9": "Care for our shared spaces",
+  "activityAction9": "Propose a green initiative",
+  "activityAccent10": "A new beginning",
+  "activityAction10": "Request a consultation"
 });
     function setLanguage(lang) {
       const dictionary = translations[lang] || translations.ro;

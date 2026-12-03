@@ -2746,13 +2746,20 @@
       });
     })();
 
-    const revealItems = document.querySelectorAll("[data-reveal]");
+    const revealItems = document.querySelectorAll(
+      "[data-reveal], .rh-project-entry, .rh-give-method, .reach-info article, main section[id] h2"
+    );
     if (prefersReducedMotion) {
       revealItems.forEach((item) => item.classList.add("visible"));
     } else if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            // Only stagger siblings that actually enter together, including after filtering.
+            const siblings = entries.filter(item => item.isIntersecting &&
+              item.target.parentElement === entry.target.parentElement);
+            const order = Math.min(siblings.indexOf(entry), 3);
+            entry.target.style.setProperty("--hope-delay", (order * 65) + "ms");
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
           }

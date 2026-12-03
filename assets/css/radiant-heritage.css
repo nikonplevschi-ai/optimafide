@@ -561,7 +561,7 @@ main h3, .foundation h3, .story-point h3, .day-moment h3 { font-family:var(--fon
   :is(button,.btn,.rh-btn,.activity-button,.site-footer a) { transition-duration:var(--rh-button-time); transition-timing-function:var(--rh-ease); }
   .rh-nav-pill { transition:transform var(--rh-menu-time) var(--rh-ease),width var(--rh-menu-time) var(--rh-ease); }
   .premium-carousel .carousel-card,.gallery-slide { transition-duration:var(--rh-carousel-time); transition-timing-function:var(--rh-ease); }
-  .rh-project-entry:not([hidden]), .contact-modal.open > div,.lightbox.open img,.qiwi-guide-modal.is-open .qiwi-guide-modal__dialog { animation:rh-enter var(--rh-card-time) var(--rh-ease); }
+  .contact-modal.open > div,.qiwi-guide-modal.is-open .qiwi-guide-modal__dialog { animation:rh-enter var(--rh-card-time) var(--rh-ease); }
   #recovery-center[open] > #recovery, #faq details[open] > :not(summary), .site-footer.visible .footer-inner { animation:rh-enter var(--rh-reveal-time) var(--rh-ease); }
   .site-footer.visible .footer-wave-line { stroke-dasharray:1; animation:rh-draw 1000ms var(--rh-ease); }
   .is-impact-visible [data-impact-card], [data-reveal].visible:not(.carousel-card) { animation:rh-enter var(--rh-reveal-time) var(--rh-ease); }
@@ -640,7 +640,7 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 .rh-give .bank-body output { display:block;color:#142f51; }
 .rh-give .rh-question { background:none;border:0;color:white;text-decoration:underline;min-height:44px;cursor:pointer; }
 .rh-give .bank-list + .rh-give-script { margin-top:1em; }
-@media(prefers-reduced-motion:no-preference){.rh-give details[open] .bank-body { animation:rh-menu-in .25s ease; } .rh-give-method {animation:rh-menu-in .4s ease both;}}
+@media(prefers-reduced-motion:no-preference){.rh-give details[open] .bank-body { animation:rh-menu-in .25s ease; } }
 @media(max-width:680px){.rh-give-grid{grid-template-columns:minmax(0,1fr)}.rh-give .bank-row{display:grid;grid-template-columns:minmax(0,1fr)}.rh-give .bank-details summary{flex-wrap:wrap}}
 :root { --rh-container:1320px; --rh-gutter:clamp(16px,3vw,40px); --rh-gap:clamp(24px,2.4vw,32px); }
 .site-header .container.nav,main > section > .container,.foundation .rh-wrap,.footer-inner,#recovery-center > section > .container,.recovery-tree-shell { width:min(var(--rh-container),calc(100% - 2 * var(--rh-gutter))); margin-inline:auto; }
@@ -690,3 +690,32 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 @media(prefers-reduced-motion:reduce){.reach-rehab b{transition:none}}
 .reach-map-heading > div {min-width:0;flex:1;overflow-wrap:anywhere;}
 @media(max-width:540px){.reach-map-heading {display:grid;grid-template-columns:minmax(0,1fr)}.reach-map-heading img {width:min(100%,320px)}}
+
+/* Living Hope: all motion enhances content that is already visible. */
+.hope-thread {display:block;width:clamp(110px,16vw,210px);height:16px;margin:.55rem 0;color:var(--rh-gold,#d4ad65);overflow:visible}
+.hope-thread path {fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rh-give .hope-thread {margin-inline:auto}
+@keyframes hope-arrive {from{opacity:.78;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes hope-photo {from{scale:.985}to{scale:1}}
+@keyframes hope-gallery {from{opacity:.75;scale:.985}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:no-preference){
+  #home .building-photo {animation:hope-photo 2100ms var(--rh-ease);transform-origin:right bottom}
+  #home :is(h1,.rh-script,.rh-hero-copy,.rh-actions) {animation:hope-arrive 680ms var(--rh-ease) backwards}
+  #home .rh-script {animation-delay:90ms}
+  #home .rh-hero-copy {animation-delay:160ms}
+  #home .rh-actions {animation-delay:230ms}
+  main section[id] h2.visible,.rh-project-entry.visible,.rh-give-method.visible,.reach-info article.visible,
+  .partner-card[data-reveal].visible {animation:hope-arrive 620ms var(--rh-ease) var(--hope-delay,0ms) backwards}
+  .hope-thread.visible path {stroke-dasharray:1;animation:rh-draw 1050ms var(--rh-ease)}
+  .directions-card.is-active .directions-card-copy > * {animation:hope-arrive 530ms var(--rh-ease) backwards}
+  .directions-card.is-active .directions-card-copy h3 {animation-delay:65ms}
+  .directions-card.is-active .directions-card-copy .activity-button {animation-delay:130ms}
+  .lightbox.open img {animation:hope-gallery 300ms var(--rh-ease)}
+  .gallery-slide-media img {transition:scale 300ms var(--rh-ease)}
+  .gallery-slide-media:focus-visible img {scale:1.025}
+  .rh-gold-action {transition:background-position 260ms,box-shadow 260ms}
+  .rh-gold-action:is(:hover,:focus-visible){box-shadow:0 0 0 3px #d4ad6550;background-position:right}
+  .reach-form :is(input,textarea,select),#projectFilters select {transition:border-color 220ms,box-shadow 220ms}
+  .reach-form :is(input,textarea,select):focus-visible,#projectFilters select:focus-visible {box-shadow:0 0 0 3px #087e682c}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.gallery-slide-media:hover img{scale:1.025}}

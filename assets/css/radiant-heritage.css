@@ -863,3 +863,38 @@ html.quiet-contrast a{text-decoration:underline}
  .site-header .nav-links a {font-size:clamp(14px,.8vw,17px);font-weight:700;padding-inline:clamp(6px,.45vw,14px)}
  .site-header .nav-links:has(.rh-nav-pill) a.is-active {background:transparent}
 }
+/* Full-bleed section paint, with separate measures for media, grids and prose. */
+@media(min-width:80em){
+ :root {--rh-content-measure:clamp(76rem,82vw,144rem)}
+ main .container,.foundation .rh-wrap,.footer-inner,.reach .reach-wrap,
+ .rh-give .rh-give-inner,.foundation .rh-catalog,.recovery-tree-shell {
+   max-inline-size:var(--rh-content-measure);
+ }
+ .foundation #home {
+   --hero-height:clamp(36rem,36vw,58rem);
+   --hero-width:min(calc(100% - 2 * var(--rh-gutter)),var(--rh-content-measure));
+   min-height:var(--hero-height);display:grid;align-content:center;
+ }
+ .foundation #home .rh-hero-grid {grid-template-columns:2fr 3fr;gap:0;padding-block:2rem 4rem}
+ .foundation #home .rh-hero-grid > div {grid-column:1;max-width:58ch}
+ .foundation #home .rh-hero-copy {max-width:52ch}
+ .foundation #home .rh-building {
+   inset:auto auto 0 calc(50% - var(--hero-width) * .15);
+   width:min(calc(var(--hero-width) * .73),calc(var(--hero-height) * 1.715));
+   height:auto;max-width:none;
+ }
+ .foundation #home .rh-building img {
+   width:100%;height:auto;max-height:none;border-radius:0;
+   mask-image:linear-gradient(90deg,transparent,#0006 17%,black 39%,black 87%,transparent),
+              linear-gradient(180deg,transparent,black 16%,black);
+   mask-composite:intersect;
+ }
+ .foundation #about .rh-mission {
+   max-width:104rem;grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+   gap:.75rem clamp(2rem,4vw,5rem);align-content:center;
+ }
+ .rh-mission .mission-photo {max-width:44rem;justify-self:end}
+ .rh-mission header,.rh-mission-copy {max-width:60ch}
+ .rh-mission-copy {padding-inline-start:calc(clamp(16px,3vw,36px) + 2px)}
+ .site-header .nav-links:has(.rh-nav-pill) a.is-active {background:#fff9ec}
+}

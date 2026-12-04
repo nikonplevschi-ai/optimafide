@@ -9,3 +9,4 @@ Thumbs.db
 .worktrees/
 node_modules/
 work/
+__pycache__/

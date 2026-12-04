@@ -942,3 +942,7 @@ main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7
 #routeCanvas.route-country-view .maplibregl-marker,
 #routeCanvas.route-country-view .leaflet-marker-pane,
 #routeCanvas.route-country-view .leaflet-tooltip-pane { visibility:hidden; }
+.route-geography { position:absolute; inset:0; z-index:650; pointer-events:none; overflow:hidden; }
+.route-geo-label { position:absolute; left:0; top:0; max-width:min(13rem,46%); padding:.24rem .55rem; border:1px solid #c5a76d; border-radius:.55rem; background:#faf7f0; color:#23493a; font:600 13px/1.25 Manrope, sans-serif; opacity:0; transition:opacity .18s ease; }
+.route-geo-label.visible { opacity:1; }
+@media(prefers-reduced-motion:reduce){.route-geo-label { transition:none; }}

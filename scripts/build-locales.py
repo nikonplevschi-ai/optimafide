@@ -31,6 +31,7 @@ def build(lang, center, common, extra):
     words['badgeFamily']={'ro':'Sprijin pentru familie','ru':'Поддержка семьи','en':'Family support'}[lang]
     words['direction10Text']={'ru':'Программа объединяет психологическую помощь, консультирование «равный — равному», групповые занятия, поддержку семьи и подготовку к самостоятельной жизни.','en':'The programme combines psychological support, peer counselling, group sessions, family support and preparation for independent living.','ro':'Programul reunește sprijin psihologic, consiliere de la egal la egal, sesiuni de grup, sprijin pentru familie și pregătire pentru o viață independentă.'}[lang]
     if lang=='ru':words['rh_rehab']='Реабилитационный центр'
+    words['routeBegin']={'ro':'Pornește traseul','ru':'Начать маршрут','en':'Start route'}[lang]
     page.html['lang']=lang
     for attr,target in [('data-i18n',None),('data-i18n-alt','alt'),('data-i18n-aria-label','aria-label')]:
         for node in page.find_all(attrs={attr:True}):

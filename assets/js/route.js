@@ -4,12 +4,7 @@
   const google = document.querySelector("#routeGoogle");
   const status = document.querySelector("#routeStatus");
   let dictionary, map, loading;
-  function labels() {
-    if (!dictionary) return;
-    toggle.firstElementChild.textContent = canvas.hidden ? dictionary.routeOpen : dictionary.routeClose;
-
-  }
-  document.addEventListener("route-language", event => { dictionary = event.detail; labels(); });
+  document.addEventListener("route-language", event => { dictionary = event.detail; });
   async function initialize() {
     if (!window.mountRoute) {
       await new Promise((resolve,reject) => {
@@ -27,13 +22,26 @@
       status.textContent = dictionary.copied;
     } catch { status.textContent = address; }
   });
-  toggle.addEventListener("click",async () => {
-    canvas.hidden = !canvas.hidden;
-    toggle.setAttribute("aria-expanded",String(!canvas.hidden)); labels();
-    if (canvas.hidden) { map?.hide(); return; }
-    try { loading ||= initialize(); await loading; if (canvas.hidden) map.hide(); else map.show(); }
-    catch { loading = null; canvas.hidden = true; toggle.setAttribute("aria-expanded","false"); labels(); status.textContent = "Google Maps · Waze"; }
+  function ready() {
+    loading ||= initialize().catch(error => {
+      loading=null;
+      status.textContent="Google Maps · Waze";
+      throw error;
+    });
+    return loading;
+  }
+  toggle.addEventListener("click", async () => {
+    try { await ready(); map.togglePlayback(); } catch {}
   });
+  if ("IntersectionObserver" in window) {
+    const observer=new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) {
+        observer.disconnect();
+        ready().catch(()=>{});
+      }
+    }, {rootMargin:"150px"});
+    observer.observe(canvas);
+  } else ready().catch(()=>{});
   document.querySelector("#routeLocate").addEventListener("click",() => {
     const failed = () => { status.textContent = dictionary.routeDenied; };
     if (!navigator.geolocation) return failed();

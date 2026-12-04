@@ -5,6 +5,7 @@ const routeText = {
 };
 async function mountRoute(canvas,google,toggle) {
   const words=routeText[document.documentElement.lang] || routeText.ro;
+  const overviewLabel={ro:'Moldova · Chișinău',ru:'Молдова · Кишинёв',en:'Moldova · Chișinău'}[document.documentElement.lang];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const destination=[28.8964502,47.1198136];
   const response=await fetch('/assets/js/chisinau-route.json');
@@ -51,7 +52,9 @@ async function mountRoute(canvas,google,toggle) {
   const arrow=()=>{const el=document.createElement('div');el.className='route-vehicle';el.innerHTML='<svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M15 2 27 28 15 22 3 28Z" fill="#19634d" stroke="#e4c078" stroke-width="2"/></svg>';return el;};
   const logo=()=>{const img=document.createElement('img');img.className='route-destination';img.src='/assets/icons/foundation-logo.webp';img.alt=words[5];return img;};
   let view,metres=0,heading=0,following=true,running=false,last=0,frame=0,arrived=false;
-  function manual(){following=false;}
+  const country=[[26.60,45.46],[30.17,48.50]];
+  let introduction=0;
+  function manual(){if(introduction)pause();following=false;}
   function announce(index){
     const steps=[[322,12],[302,11],[286,10],[188,9],[121,8],[44,7],[0,6]];
     const label=words[steps.find(([start])=>index>=start)[1]];
@@ -62,7 +65,7 @@ async function mountRoute(canvas,google,toggle) {
     if(!window.maplibregl)await script('/assets/vendor/maplibre/maplibre-gl-csp.js','/assets/vendor/maplibre/maplibre-gl.css');
     const gl=window.maplibregl;
     gl.setWorkerUrl('/assets/vendor/maplibre/maplibre-gl-csp-worker.js');
-    const map=new gl.Map({container:canvas,center:points[0],zoom:15,pitch:42,attributionControl:{compact:true},style:{version:8,sources:{street:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution}},layers:[{id:'road',type:'raster',source:'street'}]}});
+    const map=new gl.Map({container:canvas,bounds:country,fitBoundsOptions:{padding:18},pitch:0,attributionControl:{compact:true},style:{version:8,sources:{street:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution}},layers:[{id:'road',type:'raster',source:'street'}]}});
     try {await new Promise((ok,fail)=>{const timer=setTimeout(()=>fail(Error('Map timeout')),15000);map.once('style.load',()=>{clearTimeout(timer);ok();});});}
     catch(e){map.remove();throw e;}
     map.addSource('buildings',{type:'geojson',data:'/assets/js/route-buildings.json'});
@@ -77,6 +80,9 @@ async function mountRoute(canvas,google,toggle) {
     map.touchZoomRotate.enable();map.scrollZoom.disable();
     for(const event of ['dragstart','rotatestart','zoomstart','pitchstart'])map.on(event,e=>{if(e.originalEvent)manual();});
     return {draw(xy,bearing,line,zoom){vehicle.setLngLat(xy).setRotation(bearing);map.getSource('trail').setData(feature(line));if(following)map.jumpTo({center:xy,bearing,zoom,pitch:45});},
+      country(){map.fitBounds(country,{padding:18,bearing:0,pitch:0,duration:0});},
+      approach(done){map.once('moveend',done);map.flyTo({center:points[0],zoom:14.5,pitch:45,bearing:135,duration:4200});},
+      stop(){map.stop();},
       overview(){map.fitBounds(bounds,{padding:38,pitch:0,bearing:0,duration:0});},
       finish(){map.easeTo({center:destination,pitch:35,zoom:16,duration:reduce.matches?0:650});},
       resize(){map.resize();},remove(){map.remove();}};
@@ -93,16 +99,19 @@ async function mountRoute(canvas,google,toggle) {
     const el=arrow();const marker=L.marker(reverse(points[0]),{icon:L.divIcon({html:el,className:'',iconSize:[30,32]})}).addTo(map);
     map.on('dragstart',manual);
     return {draw(xy,bearing,line,zoom){marker.setLatLng(reverse(xy));el.style.transform='rotate('+bearing+'deg)';trail.setLatLngs(line.map(reverse));if(following)map.setView(reverse(xy),Math.round(zoom),{animate:false});},
+      country(){map.fitBounds(country.map(reverse),{padding:[18,18],animate:false});},
+      approach(done){map.once('moveend',done);map.flyTo(reverse(points[0]),15,{duration:3});},
+      stop(){map.stop();},
       overview(){map.fitBounds(bounds.map(reverse),{padding:[28,28]});},finish(){map.setView(reverse(destination),16);},resize(){map.invalidateSize();},remove(){map.remove();}};
   }
-  function pause(){cancelAnimationFrame(frame);running=false;last=0;play.textContent=words[metres?1:13];}
+  function pause(){cancelAnimationFrame(frame);running=false;introduction=0;view?.stop();last=0;play.textContent=words[metres?1:13];}
   function paint(){
     const {i,xy}=sample(metres), ahead=sample(Math.min(total,metres+15)).xy;
     if(metres<total){const angle=Math.atan2((ahead[0]-xy[0])*Math.cos(xy[1]*Math.PI/180),ahead[1]-xy[1])*180/Math.PI;
       heading+=((angle-heading+540)%360-180)*(metres?0.24:1);}
     view.draw(xy,heading,[...points.slice(0,i),xy],14.5+Math.max(0,1-(total-metres)/600)*1.5);announce(i);
   }
-  function finish(overview){pause();metres=total;following=false;paint();arrived=true;card.hidden=false;play.textContent=words[2];place.textContent=words[5];if(overview)view.overview();else view.finish();}
+  function finish(overview){pause();metres=total;following=false;paint();arrived=true;card.hidden=false;play.textContent=words[reduce.matches?3:2];place.textContent=words[5];if(overview)view.overview();else view.finish();}
   function tick(now){
     if(!running)return;
     if(!last || now-last>=32){
@@ -113,8 +122,12 @@ async function mountRoute(canvas,google,toggle) {
     }
     frame=requestAnimationFrame(tick);
   }
-  function run(){if(reduce.matches)return finish(true);if(arrived){metres=0;arrived=false;card.hidden=true;}following=true;running=true;play.textContent=words[0];paint();frame=requestAnimationFrame(tick);}
-  const play=button(words[13],()=>running?pause():run());
+  function run(){if(reduce.matches)return finish(true);if(arrived){metres=0;arrived=false;card.hidden=true;}following=true;running=true;play.textContent=words[0];
+    const startDriving=()=>{paint();last=0;frame=requestAnimationFrame(tick);};
+    if(metres>0){startDriving();return;}
+    place.textContent=overviewLabel;view.country();introduction=1;
+    view.approach(()=>{if(!introduction || !running)return;introduction=0;startDriving();});}
+  const play=toggle;play.textContent=words[13];
   button(words[3],()=>{pause();following=false;view.overview();});
   button(words[4],()=>{following=true;if(arrived)view.finish();else paint();});
   const mode=button('2D',async()=>{pause();mode.disabled=true;view.remove();view=await flat();mode.hidden=true;following=false;paint();view.overview();});
@@ -124,8 +137,8 @@ async function mountRoute(canvas,google,toggle) {
   } catch {
     try {view=await flat();mode.hidden=true;}catch(e){panel.remove();throw e;}
   }
-  if(reduce.matches)finish(true);else run();
+  if(reduce.matches)finish(true);else {view.country();place.textContent=overviewLabel;}
   reduce.addEventListener('change',()=>{if(reduce.matches)finish(true);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden && running)pause();});
-  return {show(){panel.hidden=false;view.resize();},hide(){pause();panel.hidden=true;}};
+  return {togglePlayback(){if(running)pause();else run();}};
 }

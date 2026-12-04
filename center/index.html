@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ro">
+<html data-consent-version="" data-forms-enabled="false" lang="ro">
 <head>
 <script>{const u=new URL(location.href),q=u.searchParams.get("lang"),l=["ro","en","ru"].includes(q)?q:document.documentElement.lang;
 const center=true||[].includes(u.hash.slice(1));
@@ -137,7 +137,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 <label data-i18n="fieldContactValue" for="intakeContact">Telefon sau Telegram</label>
 <input autocomplete="tel" id="intakeContact" inputmode="tel" name="contact" placeholder="+37379002064" required=""/>
 </div>
-<label class="consent"><input name="consent" required="" type="checkbox"/>Sunt de acord să fiu contactat în legătură cu cererea mea.</label><p class="privacy-note">Pentru primul mesaj sunt suficiente o întrebare scurtă și o modalitate de contact. Nu includeți diagnostice sau istoricul medical. Mesajul este transmis echipei prin Telegram.</p><button class="btn primary" data-i18n="requestCall" type="submit">Solicită apel</button>
+<label class="consent"><input name="consent" required="" type="checkbox"/>Sunt de acord să fiu contactat în legătură cu cererea mea.</label><p class="privacy-note">Pentru primul mesaj sunt suficiente o întrebare scurtă și o modalitate de contact. Nu includeți diagnostice sau istoricul medical. Mesajul este transmis echipei prin Telegram.</p><button class="btn primary" data-i18n="requestCall" disabled="" type="submit">Trimiterea online este temporar oprită</button>
 <div aria-live="polite" class="form-note telegram-request-note" id="intakeNote"></div>
 </form>
 </div>
@@ -583,7 +583,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 <div class="field"><label data-i18n="telegramFormMessage" for="telegramRequestMessage">Mesaj (opțional)</label><textarea id="telegramRequestMessage" maxlength="1500" name="message"></textarea></div>
 <div aria-hidden="true" class="honeypot-field" hidden=""><label for="telegramRequestWebsite">Website</label><input autocomplete="off" id="telegramRequestWebsite" name="website" tabindex="-1"/></div>
 <label class="consent"><input name="consent" required="" type="checkbox"/><span data-i18n="telegramFormConsent">Sunt de acord să fiu contactat pentru răspuns la întrebarea mea.</span></label>
-<p class="privacy-note">Pentru primul mesaj sunt suficiente o întrebare scurtă și o modalitate de contact. Nu includeți diagnostice sau istoricul medical. Mesajul este transmis echipei prin Telegram.</p><button class="btn primary" data-i18n="telegramFormSubmit" type="submit">Trimite pe Telegram</button>
+<p class="privacy-note">Pentru primul mesaj sunt suficiente o întrebare scurtă și o modalitate de contact. Nu includeți diagnostice sau istoricul medical. Mesajul este transmis echipei prin Telegram.</p><button class="btn primary" data-i18n="telegramFormSubmit" disabled="" type="submit">Trimiterea online este temporar oprită</button>
 <div aria-live="polite" class="form-note telegram-request-note" id="telegramRequestNote"></div>
 </form>
 </div>
@@ -594,7 +594,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 <div class="field"><label data-i18n="reachContact" for="phone">Telefon, e-mail sau mesagerie</label><input id="phone" maxlength="160" name="phone" required=""/></div>
 <div class="field"><fieldset class="conversation-start"><legend data-i18n="starterTitle">Cum doriți să începeți?</legend><button data-i18n="ask" data-start="ask" type="button">O întrebare</button><button data-i18n="visit" data-start="visit" type="button">O vizită</button><button data-i18n="talk" data-start="talk" type="button">O conversație</button><button data-i18n="partner" data-start="partner" type="button">O colaborare</button></fieldset><label data-i18n="formMessage" for="message">Mesaj</label><textarea id="message" maxlength="1440" name="message"></textarea></div>
 <label class="consent"><input name="consent" required="" type="checkbox"/><span data-i18n="socialConsent">Sunt de acord să fiu contactat în legătură cu cererea mea.</span></label>
-<p class="privacy-note">Pentru primul mesaj sunt suficiente o întrebare scurtă și o modalitate de contact. Nu includeți diagnostice sau istoricul medical. Mesajul este transmis echipei prin Telegram.</p><button class="rh-gold-action" data-i18n="formSubmit" type="submit">Trimite cererea</button>
+<p class="privacy-note">Pentru primul mesaj sunt suficiente o întrebare scurtă și o modalitate de contact. Nu includeți diagnostice sau istoricul medical. Mesajul este transmis echipei prin Telegram.</p><button class="rh-gold-action" data-i18n="formSubmit" disabled="" type="submit">Trimiterea online este temporar oprită</button>
 <div aria-live="polite" class="form-note" id="formNote"></div>
 </form></div><div class="reach-info"><article class="contact-help-card contact-help-card--visit" data-reveal="">
 <h3 data-i18n="contactVisitTitle">Înainte de vizită</h3>
@@ -652,38 +652,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 </div>
 </div>
 <div aria-label="Fotografie" aria-modal="true" class="lightbox" id="lightbox" role="dialog"><button aria-label="Închide" class="lightbox-close" id="lightboxClose" type="button">×</button><img alt="" id="lightboxImage"/></div>
-<div aria-hidden="true" class="qiwi-guide-modal" id="qiwiGuideModal">
-<div class="qiwi-guide-modal__backdrop" data-close-qiwi-guide=""></div>
-<div aria-labelledby="qiwiGuideTitle" aria-modal="true" class="qiwi-guide-modal__dialog" role="dialog">
-<button aria-label="Închide" class="qiwi-guide-modal__close" data-close-qiwi-guide="" data-i18n-aria-label="qiwiGuideClose" type="button">×</button>
-<div class="qiwi-guide-modal__header">
-<p class="eyebrow" data-i18n="qiwiGuideEyebrow">Donație prin terminal</p>
-<h2 data-i18n="qiwiGuideTitle" id="qiwiGuideTitle">Cum poți susține centrul prin QIWI</h2>
-<p data-i18n="qiwiGuideIntro">Pentru terminalul QIWI, continuați către fondurile de ajutor. Donația pentru Optima Fide este sprijin voluntar pentru centru.</p>
-</div>
-<div class="qiwi-guide-step">
-<div class="qiwi-guide-step__media">
-<img alt="Pasul 1 — ecranul principal al terminalului" decoding="async" id="qiwiGuideImage" loading="lazy" src="/assets/images/donation-terminal/terminal-step-01.webp"/>
-</div>
-<div class="qiwi-guide-step__content">
-<div class="qiwi-guide-step__number" id="qiwiGuideNumber">01</div>
-<h3 id="qiwiGuideStepTitle">Deschideți secțiunea indicată</h3>
-<p id="qiwiGuideStepText">Pe ecranul terminalului, continuați către fondurile de ajutor. Donația pentru Optima Fide este sprijin voluntar pentru centru.</p>
-</div>
-</div>
-<div aria-label="Pașii instrucțiunii" class="qiwi-guide-progress" id="qiwiGuideProgress"></div>
-<div class="qiwi-guide-actions">
-<button class="btn outline" data-i18n="qiwiGuidePrev" data-qiwi-prev="" type="button">Înapoi</button>
-<button class="btn primary" data-i18n="qiwiGuideNext" data-qiwi-next="" type="button">Mai departe</button>
-</div>
-<div class="qiwi-guide-extra">
-<a class="btn gold" data-i18n="qiwiGuideFindTerminal" href="https://qiwi.md/harta-terminale-ru/" rel="noopener noreferrer" target="_blank">Găsește cel mai apropiat terminal</a>
-</div>
-<div class="qiwi-guide-note">
-<p data-i18n="qiwiGuideNote">Interfața terminalului poate diferi ușor. Important este să alegeți „Fonduri de ajutor”, apoi „Optima Fide”.</p>
-</div>
-</div>
-</div>
+
 <script defer="" src="/assets/js/recovery-tree.js"></script>
 <script defer="" src="/assets/js/route.js"></script>
 <script defer="" src="/assets/js/locales/ro-center.js"></script>

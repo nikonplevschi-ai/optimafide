@@ -1,1 +1,5 @@
-{"showQiwi":true}
+{
+  "showQiwi": false,
+  "formsEnabled": false,
+  "consentVersion": null
+}

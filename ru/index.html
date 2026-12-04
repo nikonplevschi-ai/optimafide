@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ru">
+<html data-consent-version="" data-forms-enabled="false" lang="ru">
 <head>
 <script>{const u=new URL(location.href),q=u.searchParams.get("lang"),l=["ro","en","ru"].includes(q)?q:document.documentElement.lang;
 const center=false||["activities", "activity-movement", "admission", "centru", "conditii", "consultatie", "contactType", "day-center", "familie", "faq", "first-step-editorial", "first-step-editorial-title", "for-whom", "group-support", "growth", "growth-title", "hero-title", "include", "intake-title", "intakeContact", "intakeForm", "intakeNote", "life-center", "need", "optional-services", "personal-guidance", "program", "recovery", "recovery-spaces", "recoveryTreeBranchGradient", "recoveryTreeGoldGlow", "situations", "support", "telegramRequestContact", "telegramRequestForm", "telegramRequestMessage", "telegramRequestName", "telegramRequestNote", "telegramRequestWebsite", "trust", "turism", "visual-program", "voices"].includes(u.hash.slice(1));
@@ -342,12 +342,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 <p data-i18n="donationBankText">Для организаций и людей, которым нужны понятные банковские реквизиты.</p>
 <a class="rh-gold-action" data-i18n="donationBankCta" href="#bank-details">Показать реквизиты</a>
 </article>
-<article class="rh-give-method">
-<div class="rh-method-symbol">QIWI</div>
-<h3 data-i18n="donationQiwiTitle">Через терминал QIWI</h3>
-<p data-i18n="donationQiwiText">Доступность оплаты через QIWI уточняйте у фонда.</p>
-<button class="rh-gold-action" data-i18n="donationQiwiButton" data-open-qiwi-guide="" type="button">Показать инструкцию</button>
-</article>
+
 </div><h3 data-i18n="allDetails">Все реквизиты</h3><div class="bank-list" id="bank-details">
 <details class="bank-details"><summary><span>MDL</span><span class="iban">MD63VI000000002224729306</span></summary><div class="bank-body">
 <div class="bank-row"><span data-i18n="bankAccountName">Название счёта</span><strong>Fundația Optima Fide</strong></div><div class="bank-row"><span>IBAN</span><strong>MD63VI000000002224729306</strong></div><div class="bank-row"><span data-i18n="bankName">Банк</span><strong>BC Victoriabank SA</strong></div><div class="bank-row"><span>SWIFT</span><strong>VICBMD2X</strong></div>
@@ -363,7 +358,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 <div class="field"><label data-i18n="reachContact" for="phone">Телефон, почта или мессенджер</label><input id="phone" maxlength="160" name="phone" required=""/></div>
 <div class="field"><fieldset class="conversation-start"><legend data-i18n="starterTitle">С чего вы хотите начать?</legend><button data-i18n="ask" data-start="ask" type="button">Задать вопрос</button><button data-i18n="visit" data-start="visit" type="button">Согласовать визит</button><button data-i18n="talk" data-start="talk" type="button">Поговорить</button><button data-i18n="partner" data-start="partner" type="button">Сотрудничать</button></fieldset><label data-i18n="formMessage" for="message">Сообщение</label><textarea id="message" maxlength="1440" name="message"></textarea></div>
 <label class="consent"><input name="consent" required="" type="checkbox"/><span data-i18n="socialConsent">Я согласен на обратную связь по моему обращению.</span></label>
-<p class="privacy-note">Для первого обращения достаточно короткого вопроса и контакта для ответа. Пожалуйста, не указывайте диагнозы и медицинскую историю. Сообщение поступит команде через Telegram.</p><button class="rh-gold-action" data-i18n="formSubmit" type="submit">Отправить заявку</button>
+<p class="privacy-note">Для первого обращения достаточно короткого вопроса и контакта для ответа. Пожалуйста, не указывайте диагнозы и медицинскую историю. Сообщение поступит команде через Telegram.</p><button class="rh-gold-action" data-i18n="formSubmit" disabled="" type="submit">Онлайн-отправка временно закрыта</button>
 <div aria-live="polite" class="form-note" id="formNote"></div>
 </form></div><div class="reach-info"><article class="contact-help-card contact-help-card--visit" data-reveal="">
 <h3 data-i18n="contactVisitTitle">Перед приездом</h3>
@@ -421,38 +416,7 @@ if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.s
 </div>
 </div>
 <div aria-label="Fotografie" aria-modal="true" class="lightbox" id="lightbox" role="dialog"><button aria-label="Închide" class="lightbox-close" id="lightboxClose" type="button">×</button><img alt="" id="lightboxImage"/></div>
-<div aria-hidden="true" class="qiwi-guide-modal" id="qiwiGuideModal">
-<div class="qiwi-guide-modal__backdrop" data-close-qiwi-guide=""></div>
-<div aria-labelledby="qiwiGuideTitle" aria-modal="true" class="qiwi-guide-modal__dialog" role="dialog">
-<button aria-label="Закрыть" class="qiwi-guide-modal__close" data-close-qiwi-guide="" data-i18n-aria-label="qiwiGuideClose" type="button">×</button>
-<div class="qiwi-guide-modal__header">
-<p class="eyebrow" data-i18n="qiwiGuideEyebrow">Пожертвование через терминал</p>
-<h2 data-i18n="qiwiGuideTitle" id="qiwiGuideTitle">Как поддержать центр через QIWI</h2>
-<p data-i18n="qiwiGuideIntro">В терминале QIWI перейдите к фондам помощи. Пожертвование для Optima Fide является добровольной поддержкой центра.</p>
-</div>
-<div class="qiwi-guide-step">
-<div class="qiwi-guide-step__media">
-<img alt="Pasul 1 — ecranul principal al terminalului" decoding="async" id="qiwiGuideImage" loading="lazy" src="/assets/images/donation-terminal/terminal-step-01.webp"/>
-</div>
-<div class="qiwi-guide-step__content">
-<div class="qiwi-guide-step__number" id="qiwiGuideNumber">01</div>
-<h3 id="qiwiGuideStepTitle">Deschideți secțiunea indicată</h3>
-<p id="qiwiGuideStepText">Pe ecranul terminalului, continuați către fondurile de ajutor. Donația pentru Optima Fide este sprijin voluntar pentru centru.</p>
-</div>
-</div>
-<div aria-label="Pașii instrucțiunii" class="qiwi-guide-progress" id="qiwiGuideProgress"></div>
-<div class="qiwi-guide-actions">
-<button class="btn outline" data-i18n="qiwiGuidePrev" data-qiwi-prev="" type="button">Назад</button>
-<button class="btn primary" data-i18n="qiwiGuideNext" data-qiwi-next="" type="button">Далее</button>
-</div>
-<div class="qiwi-guide-extra">
-<a class="btn gold" data-i18n="qiwiGuideFindTerminal" href="https://qiwi.md/harta-terminale-ru/" rel="noopener noreferrer" target="_blank">Найти ближайший терминал</a>
-</div>
-<div class="qiwi-guide-note">
-<p data-i18n="qiwiGuideNote">Интерфейс терминала может немного отличаться. Главное — выбрать «Фонды помощи», затем «Optima Fide».</p>
-</div>
-</div>
-</div>
+
 <script defer="" src="/assets/js/route.js"></script>
 <script defer="" src="/assets/js/locales/ru-fund.js"></script>
 <script defer="" src="/assets/js/site.js"></script>

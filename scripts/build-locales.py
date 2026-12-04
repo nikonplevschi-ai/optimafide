@@ -86,11 +86,22 @@ def build(lang, center, common, extra):
             label.append(consent);label.append(words['socialConsent'])
             form.select_one('[type=submit]').insert_before(label)
         consent['name']='consent';consent['required']=''
+    settings=json.loads((ROOT/'templates/settings.json').read_text())
+    enabled=settings['formsEnabled'] and bool(settings['consentVersion'])
+    page.html['data-forms-enabled']='true' if enabled else 'false'
+    page.html['data-consent-version']=settings['consentVersion'] or ''
+    if not enabled:
+        for form in page.select('#contactForm,#intakeForm,#telegramRequestForm'):
+            submit=form.select_one('[type=submit]')
+            submit['disabled']=''
+            submit.string={'ru':'Онлайн-отправка временно закрыта','ro':'Trimiterea online este temporar oprită','en':'Online submissions are temporarily closed'}[lang]
     qiwi=page.select_one('[data-i18n=donationQiwiText]')
     if qiwi:
         qiwi.string={'ru':'Доступность оплаты через QIWI уточняйте у фонда.','ro':'Verificați disponibilitatea plății prin QIWI cu fundația.','en':'Please check QIWI payment availability with the foundation.'}[lang]
-        if not json.loads((ROOT/'templates/settings.json').read_text())['showQiwi']:
+        if not settings['showQiwi']:
             qiwi.find_parent('article').decompose()
+    if not settings['showQiwi']:
+        for node in page.select('#qiwiGuideModal,[data-open-qiwi-guide]'):node.decompose()
     for form in page.select('#contactForm,#intakeForm,#telegramRequestForm'):
         note=page.new_tag('p',attrs={'class':'privacy-note'});note.string=NOTICES[lang]
         form.select_one('[type=submit]').insert_before(note)

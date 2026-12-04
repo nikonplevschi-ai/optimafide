@@ -75,6 +75,8 @@ export default {
       return json(origin, { ok: false, error: "Method not allowed" }, 405);
     }
 
+    if (env.FORMS_ENABLED !== "true" || !env.CONSENT_VERSION || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID)
+      return json(origin,{ok:false,error:"Submissions closed"},503);
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > 20_000) {
       return json(origin, { ok: false, error: "Request too large" }, 413);
@@ -98,11 +100,11 @@ export default {
       if (data[key] != null && (typeof data[key] !== "string" || data[key].length > max))
         return json(origin,{ok:false,error:"Check your request"},400);
     }
-    if (data.consent !== true) return json(origin,{ok:false,error:"Permission to reply required"},400);
+    if (data.consent !== true || data.consentVersion !== env.CONSENT_VERSION) return json(origin,{ok:false,error:"Permission to reply required"},400);
     if (!["ro","ru","en"].includes(data.lang)) return json(origin,{ok:false,error:"Invalid language"},400);
     if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID)
       return json(origin,{ok:false,error:"Temporarily unavailable"},503);
-    const text = ["Optima Fide",data.name?.trim(),data.contact.trim(),data.lang,data.message?.trim()].filter(Boolean).join("\n");
+    const text = ["Optima Fide",data.name?.trim(),data.contact.trim(),data.lang,data.message?.trim(),"Consent: "+env.CONSENT_VERSION+" "+new Date().toISOString()].filter(Boolean).join("\n");
     const telegramUrl = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`;
     const telegramResponse = await fetch(telegramUrl, {
       method: "POST",

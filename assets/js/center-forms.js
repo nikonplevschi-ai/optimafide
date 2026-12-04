@@ -13,6 +13,7 @@
       try {
         await sendTelegramRequest({
           consent: data.get("consent") === "on",
+          consentVersion: document.documentElement.dataset.consentVersion,
           name: translations[currentLang].formDefaultMessage,
           contact: `${contactType}: ${contact}`,
           message: {ro:"Vă rog să mă contactați.",ru:"Прошу связаться со мной.",en:"Please contact me."}[currentLang],
@@ -54,6 +55,7 @@
       try {
         await sendTelegramRequest({
           consent: data.get("consent") === "on",
+          consentVersion: document.documentElement.dataset.consentVersion,
           name: String(data.get("name") || "").trim(),
           contact: String(data.get("contact") || "").trim(),
           message,

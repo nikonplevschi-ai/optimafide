@@ -648,6 +648,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
     const liveForms = location.hostname === "optimafide.pages.dev";
     const previewNote = {ro:"Previzualizare: formular verificat. Mesajul nu a fost trimis.",ru:"Предпросмотр: форма проверена. Сообщение не отправлено.",en:"Preview: form checked. Your message was not sent."}[currentLang];
     async function sendTelegramRequest(payload) {
+      if (document.documentElement.dataset.formsEnabled !== "true") throw new Error("Submissions closed");
       if (!liveForms) return;
 
       const response = await fetch(TELEGRAM_WORKER_URL, {
@@ -681,6 +682,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       try {
         await sendTelegramRequest({
           consent: data.get("consent") === "on",
+          consentVersion: document.documentElement.dataset.consentVersion,
           name: String(data.get("name") || "").trim(),
           contact: String(data.get("phone") || "").trim(),
           message: translations[currentLang][data.get("topic")] + ": " + (String(data.get("message") || "").trim() || translations[currentLang].formDefaultMessage),

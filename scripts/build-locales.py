@@ -278,6 +278,6 @@ headers="""/*
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000
 """
-csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; worker-src 'self'; connect-src 'self' https://tile.openstreetmap.org https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
 save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n")
 

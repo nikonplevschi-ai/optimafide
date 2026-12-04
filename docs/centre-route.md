@@ -1,0 +1,7 @@
+# Route to Optima Fide
+
+The car route is 14,550 m. All 331 coordinates in chisinau-route.json matched the full driving geometry returned by [OSRM](https://routing.openstreetmap.de/routed-car/route/v1/driving/28.83219,47.024763;28.8964502,47.1198136?overview=full&geometries=geojson&steps=true). The first point is on Bulevardul Ștefan cel Mare și Sfânt. The final driving point is on Strada Gloriei, approximately 10 m from the registered foundation marker. The animation ends on the road. The destination marker is independent.
+
+The route passes Bulevardul Renașterii Naționale, Calea Orheiului, Stăuceni and R4. At M1–R4, the coordinates match the directed entry [way 1564546123](https://www.openstreetmap.org/way/1564546123), the [roundabout](https://www.openstreetmap.org/way/1564546122) and the eastbound [exit 1564546119](https://www.openstreetmap.org/way/1564546119). The municipality [confirms the opening](https://ciorescu.md/article/inaugurarea-noului-sens-giratoriu-de-la-intersectia-drumurilor-m1-si-r4-zona-ciorescu-cricova-goianul-nou).
+
+Route and building geometry © OpenStreetMap contributors, ODbL. The local building extract includes 11 closed building footprints near the starting square carrying an explicit numeric height. No height or terrain is generated for missing data. MapLibre GL JS 5.6.1 is distributed under the licence in assets/vendor/maplibre. Both renderers request OSM raster tiles only when the visitor opens the map.

@@ -669,9 +669,9 @@ const languageLinks = document.querySelectorAll("[data-lang]");
 
     const contactForm = document.getElementById("contactForm");
     const formNote = document.getElementById("formNote");
-    contactForm.addEventListener("invalid", () => { formNote.textContent = translations[currentLang].reachInvalid; }, true);
-    contactForm.addEventListener("input", () => { formNote.textContent = ""; });
-    contactForm.addEventListener("submit", async (event) => {
+    contactForm?.addEventListener("invalid", () => { formNote.textContent = translations[currentLang].reachInvalid; }, true);
+    contactForm?.addEventListener("input", () => { formNote.textContent = ""; });
+    contactForm?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = contactForm.querySelector('button[type="submit"]');
       if (button.disabled) return;

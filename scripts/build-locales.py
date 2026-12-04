@@ -20,6 +20,17 @@ def build(lang, center, common, extra):
     template = ROOT/'templates'/('center.html' if center else 'foundation.html')
     page=BeautifulSoup(template.read_text(encoding='utf8'),'html.parser')
     words=common | (extra if center else {})
+    if lang=='en':
+        for key,value in words.items():
+            words[key]=re.sub(r'\b(program|center)(s?)\b',lambda m: ('programme' if m[1].lower()=='program' else 'centre').capitalize() + m[2] if m[1][0].isupper() else ('programme' if m[1]=='program' else 'centre')+m[2],value,flags=re.I)
+    if lang=='ru':
+        words.update(teamAnastasiaName='Анастасия Плевская',teamRoleTudor='Консультант «равный — равному»',pkg2Title='Программа с проживанием')
+        for key,value in words.items():
+            words[key]=value.replace('Резиденциальная программа восстановления','Программа восстановления с проживанием').replace('Резиденциальный формат','Формат с проживанием').replace('резиденциальная программа','программа с проживанием')
+    words['badgeDuration']={'ro':'Durată flexibilă','ru':'Гибкая продолжительность','en':'Flexible programme duration'}[lang]
+    words['badgeFamily']={'ro':'Sprijin pentru familie','ru':'Поддержка семьи','en':'Family support'}[lang]
+    words['direction10Text']={'ru':'Программа объединяет психологическую помощь, консультирование «равный — равному», групповые занятия, поддержку семьи и подготовку к самостоятельной жизни.','en':'The programme combines psychological support, peer counselling, group sessions, family support and preparation for independent living.','ro':'Programul reunește sprijin psihologic, consiliere de la egal la egal, sesiuni de grup, sprijin pentru familie și pregătire pentru o viață independentă.'}[lang]
+    if lang=='ru':words['rh_rehab']='Реабилитационный центр'
     page.html['lang']=lang
     for attr,target in [('data-i18n',None),('data-i18n-alt','alt'),('data-i18n-aria-label','aria-label')]:
         for node in page.find_all(attrs={attr:True}):
@@ -29,13 +40,16 @@ def build(lang, center, common, extra):
             else:
                 node.clear()
                 node.append(BeautifulSoup(value,'html.parser') if '<' in value or '&' in value else value)
+    for logo in page.select('img.partner-logo'):
+        # The adjacent translated partner name identifies the logo.
+        logo['alt']=''
     url=route(lang,center)
     title=(words['reachCentre']+' · Optima Fide') if center else TITLES[lang]
     description=CENTER_DESC[lang] if center else words['rh_intro']
     page.title.string=title
     page.select_one('link[rel=canonical]')['href']=HOST+url
     page.select_one('meta[name=description]')['content']=description
-    for key,val in [('title',title),('description',description),('url',HOST+url),('locale',{'en':'en_US','ru':'ru_MD','ro':'ro_MD'}[lang])]:
+    for key,val in [('title',title),('description',description),('url',HOST+url),('locale',{'en':'en_GB','ru':'ru_RU','ro':'ro_RO'}[lang])]:
         page.select_one(f'meta[property="og:{key}"]')['content']=val
     if center: page.select_one('meta[property="og:image"]')['content']=HOST+'/assets/images/visual/center-social.jpg'
     for l in page.select('link[hreflang]'): l.decompose()
@@ -66,7 +80,7 @@ def build(lang, center, common, extra):
         area.attrs.pop('required',None);area.attrs.pop('minlength',None)
         page.select_one('label[for="telegramRequestMessage"]').string={'ru':'Сообщение (по желанию)','ro':'Mesaj (opțional)','en':'Message (optional)'}[lang]
     for link in page.select('a[target="_blank"]'):link['rel']='noopener noreferrer'
-    for other,locale in {'ro':'ro_MD','ru':'ru_MD','en':'en_US'}.items():
+    for other,locale in {'ro':'ro_RO','ru':'ru_RU','en':'en_GB'}.items():
         if other!=lang:page.head.append(page.new_tag('meta',property='og:locale:alternate',content=locale))
     page.select_one('link[href="/assets/fonts/fonts.css"]')['href']='/assets/fonts/site-fonts.css'
     preload=page.select_one('link[as=font]')
@@ -103,7 +117,11 @@ def build(lang, center, common, extra):
     if not settings['showQiwi']:
         for node in page.select('#qiwiGuideModal,[data-open-qiwi-guide]'):node.decompose()
     for form in page.select('#contactForm,#intakeForm,#telegramRequestForm'):
-        note=page.new_tag('p',attrs={'class':'privacy-note'});note.string=NOTICES[lang]
+        note=page.new_tag('p',attrs={'class':'privacy-note'});note.string=NOTICES[lang] if enabled else {
+            'ro':'Formularul este temporar închis. Sunați-ne sau folosiți e-mailul ori mesageria din secțiunea Contacte.',
+            'ru':'Форма временно отключена. Позвоните нам или воспользуйтесь электронной почтой либо мессенджером в разделе «Контакты».',
+            'en':'This form is temporarily closed. Please call us or use the email or messaging links in Contacts.'
+        }[lang]
         form.select_one('[type=submit]').insert_before(note)
     for control in page.select('#intakeForm [name=need],#intakeForm [name=support]'):
         wrapper=control.find_parent(class_='field')
@@ -112,6 +130,55 @@ def build(lang, center, common, extra):
         trap['tabindex']='-1'
         trap['autocomplete']='off'
         trap.parent['hidden']=''
+    controls=page.select_one('.quiet-footer')
+    controls['id']='reading-settings'
+    shortcut=page.new_tag('a',href='#reading-settings',attrs={'class':'rh-skip'})
+    shortcut.string=words['larger']+' · '+words['contrast']
+    page.select_one('.rh-skip').insert_after(shortcut)
+    directory=page.select_one('.reach-directory')
+    directory['id']='direct-contacts'
+    for selector in ['#intakeForm','#telegramRequestForm']:
+        extra_form=page.select_one(selector)
+        if extra_form:extra_form.decompose()
+    form=page.select_one('#contactForm')
+    if not enabled:
+        notice=form.select_one('.privacy-note').extract()
+        form.replace_with(notice)
+    elif settings.get('privacyPolicyUrl'):
+        policy=page.new_tag('a',href=settings['privacyPolicyUrl'])
+        policy.string={'ro':'Confidențialitate','ru':'Политика конфиденциальности','en':'Privacy policy'}[lang]
+        form.select_one('[name=consent]').parent.append(policy)
+    for a in page.select('a'):
+        if a.get('data-i18n') in ['telegramCta','firstTelegram']:
+            a['href']=directory.select_one('a[href*="t.me"]')['href']
+            a.attrs.pop('data-contact-modal',None)
+        elif a.get('data-i18n')=='rh_rehab':
+            a['href']=route(lang,True)
+        elif a.get('href') in ['#intakeForm','#contactForm','#telegramRequestForm'] or a.get_text(strip=True) in ['Мне нужна помощь','I need help','Am nevoie de ajutor']:
+            a['href']='#direct-contacts'
+        if a.get('href','').startswith('mailto:') and '?subject=' in a['href']:
+            from urllib.parse import quote
+            card=a.find_parent('article')
+            heading=card.select_one('h3') if card else None
+            a['href']=a['href'].split('?')[0]+'?subject='+quote('Optima Fide · '+(heading or a).get_text(' ',strip=True))
+    faq=page.select_one('#faq')
+    if faq:
+        weekend=page.new_tag('a',href=route(lang,False)+'#weekend-together')
+        weekend.string=words['weekendTitle']
+        faq.select_one('.container').append(weekend)
+    for motto in page.select('.signature-motto small'):
+        if motto.get('lang')!=lang:motto.decompose()
+    for node in page.select('.team-function,[data-i18n=illustrativeNote]'):node.decompose()
+    for photo in page.select('img[src]'):
+        if photo['src'].split('/')[-1] in {'community-life.webp','group-session.webp','personal-consultation.webp','wellness-activity.webp','spaces-yard.webp','family-support.webp','outdoor-recovery.webp'}:
+            photo.decompose()
+    counter=page.select_one('#projectCount')
+    if counter and len(page.select('.rh-project-entry'))<=1:counter.parent['hidden']=''
+    for selector,key in [('#directionDetailKicker','directionsEyebrow'),('#directionDetailTitle','direction1Title'),('#directionDetailText','direction1Detail'),('#directionAction','activityAction1')]:
+        node=page.select_one(selector)
+        if node:node.string=(words.get(key) or words['direction1Text'])+(' · 01' if selector.endswith('Kicker') else '')
+    image_alt=page.select_one('meta[property="og:image:alt"]')
+    if image_alt:image_alt['content']=title
     voices=page.select_one('#voices')
     if voices: voices.decompose()
     for a in page.select('a[href$="#voices"]'):a['href']=route(lang,True)+'#familie'
@@ -160,3 +227,4 @@ headers="""/*
 """
 csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
 save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n")
+

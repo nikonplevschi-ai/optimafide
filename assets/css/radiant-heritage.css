@@ -801,4 +801,15 @@ html.quiet-contrast a{text-decoration:underline}
 .currency-tabs button{background:#faf7ed;color:#263c35;border:1px solid #b89e64;border-radius:2rem;min-height:44px;padding:.35rem 1.25rem;font:inherit}
 .currency-tabs [aria-selected=true]{background:#efd394;color:#182e28}
 
-.quiet-larger .footer-column{min-inline-size:0}.quiet-larger .footer-column h2{overflow-wrap:anywhere}
+.footer-column{min-inline-size:0}.footer-column h2{overflow-wrap:anywhere}
+
+.carousel-dots {flex-wrap:wrap}
+.carousel-dots .carousel-dot {position:relative;width:24px;height:24px;background:transparent}
+.carousel-dots .carousel-dot::after {content:"";position:absolute;inset:8px;border-radius:8px;background:rgba(16,37,31,.35)}
+.carousel-dots .carousel-dot.is-active::after {inset-inline:1px;background:var(--of-gold)}
+@media(max-width:860px){.carousel-dots {padding-inline:0;gap:3px}}
+@media(min-width:1121px){
+ .site-header .nav-links {flex-wrap:wrap;justify-content:center}
+ .site-header .nav-links a.is-active {background:#fff9ec;border-radius:2rem}
+}
+.day-scene > *, .day-line > * {min-width:0;overflow-wrap:anywhere}

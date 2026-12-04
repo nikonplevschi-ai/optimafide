@@ -103,3 +103,23 @@ for lang in LANGS:
     for center in (False,True):build(lang,center,common[lang],extra)
 urls=''.join('<url><loc>'+HOST+route(lang,center)+'</loc></url>\n' for lang in LANGS for center in (False,True))
 save(ROOT/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
+
+# Only the exact compatibility scripts emitted above may execute inline.
+import hashlib, base64
+policies=set()
+for lang in LANGS:
+    for center in (False,True):
+        html=BeautifulSoup((ROOT/route(lang,center).strip('/')/'index.html').read_text(encoding='utf8'),'html.parser')
+        for script in html.select('script:not([src])'):
+            if script.string:
+                digest=base64.b64encode(hashlib.sha256(str(script.string).encode()).digest()).decode()
+                policies.add("'sha256-"+digest+"'")
+headers="""/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000
+"""
+csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n")

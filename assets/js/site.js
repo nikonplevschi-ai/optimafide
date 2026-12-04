@@ -1569,6 +1569,9 @@
     Object.assign(translations.ro, {"quietVoice1": "Uneori, o viață nouă începe", "quietVoice2": "cu o singură conversație."});
     Object.assign(translations.ru, {"quietVoice1": "Иногда новая жизнь начинается", "quietVoice2": "с одного разговора."});
     Object.assign(translations.en, {"quietVoice1": "Sometimes a new life begins", "quietVoice2": "with a single conversation."});
+    Object.assign(translations.ro, {"starterTitle": "Cum doriți să începeți?", "ask": "O întrebare", "visit": "O vizită", "talk": "O conversație", "partner": "O colaborare", "askText": "Bună ziua. Am o întrebare pentru fundație.", "visitText": "Bună ziua. Aș dori să stabilim o vizită.", "talkText": "Bună ziua. Când am putea discuta?", "partnerText": "Bună ziua. Aș dori să discutăm despre o colaborare.", "saveCard": "Salvează contactul", "copyCard": "Copiază contactul", "larger": "Text mărit", "contrast": "Contrast ridicat"});
+    Object.assign(translations.ru, {"starterTitle": "С чего вы хотите начать?", "ask": "Задать вопрос", "visit": "Согласовать визит", "talk": "Поговорить", "partner": "Сотрудничать", "askText": "Здравствуйте. У меня есть вопрос к фонду.", "visitText": "Здравствуйте. Хочу согласовать время визита.", "talkText": "Здравствуйте. Когда мы можем поговорить?", "partnerText": "Здравствуйте. Хочу обсудить сотрудничество.", "saveCard": "Сохранить визитку", "copyCard": "Скопировать контакт", "larger": "Крупный текст", "contrast": "Высокая контрастность"});
+    Object.assign(translations.en, {"starterTitle": "How would you like to start?", "ask": "Ask a question", "visit": "Arrange a visit", "talk": "Have a conversation", "partner": "Work together", "askText": "Hello. I have a question for the foundation.", "visitText": "Hello. I would like to arrange a visit.", "talkText": "Hello. When could we talk?", "partnerText": "Hello. I would like to discuss working together.", "saveCard": "Save contact card", "copyCard": "Copy contact", "larger": "Larger text", "contrast": "High contrast"});
     let currentLang = "ro";
     try { currentLang = localStorage.getItem("optimaLang") || "ro"; } catch {}
     const requestedLanguage = new URLSearchParams(location.search).get("lang");
@@ -2916,3 +2919,26 @@ function openGalleryStory() {
 }
 window.addEventListener("hashchange", openGalleryStory);
 openGalleryStory();
+
+document.querySelectorAll("[data-start]").forEach(button => {
+  button.addEventListener("click", () => {
+    const message = document.getElementById("message");
+    const template = translations[currentLang][button.dataset.start + "Text"];
+    if (!message.value.includes(template)) message.value += (message.value.trim() ? "\n" : "") + template;
+    message.focus();
+  });
+});
+document.getElementById("copyCard").addEventListener("click", async event => {
+  const status = event.currentTarget.nextElementSibling;
+  try {
+    const contacts = [...document.querySelectorAll(".reach-directory a[href^='tel:'], .reach-directory a[href^='mailto:']")];
+    await navigator.clipboard.writeText(contacts.map(link => link.textContent.trim()).join("\n"));
+    status.textContent = translations[currentLang].copied;
+  } catch { status.textContent = translations[currentLang].rhCopyManual; }
+});
+document.querySelectorAll("[data-reading]").forEach(button => {
+  button.addEventListener("click", () => {
+    const active = document.documentElement.classList.toggle("quiet-" + button.dataset.reading);
+    button.setAttribute("aria-pressed", String(active));
+  });
+});

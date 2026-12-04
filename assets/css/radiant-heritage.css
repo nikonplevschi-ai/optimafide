@@ -749,3 +749,24 @@ html:lang(ro) .signature-motto [lang=ro],html:lang(ru) .signature-motto [lang=ru
  .day-scene-photo.visible img{transform-origin:left center;animation:album-open .65s ease-out}
  .quiet-voice.visible em:last-child{animation:hope-arrive .5s ease-out .7s backwards}
 }
+
+html {scroll-padding-block:5rem 6rem}
+@supports (animation-timeline:scroll()) {
+ body::before {content:"";position:fixed;inset:0 0 auto;height:2px;background:#bc954b;z-index:1100;pointer-events:none;transform-origin:left;animation:quiet-progress linear both;animation-timeline:scroll(root)}
+ @keyframes quiet-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+.conversation-start {border:0;margin:0 0 1rem;padding:0;display:flex;gap:.4rem;flex-wrap:wrap}
+.conversation-start legend {font-weight:650;margin-bottom:.4rem}
+.conversation-start button,.contact-tools button,.quiet-footer button {min-height:44px;border-radius:1.4rem;padding:.4rem .85rem;background:#faf7f0;color:#244636;border:1px solid #ae9a70;font:inherit;cursor:pointer}
+.conversation-start button:hover,.quiet-footer [aria-pressed=true]{background:#e7eddf}
+.contact-tools,.quiet-footer {display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:1rem}
+.contact-tools output{display:block}
+.quiet-footer {justify-content:center;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+.quiet-footer>span {font:500 2rem "Cormorant Garamond",Georgia,serif;color:#fffa}
+.activity-signature>span {font-variant-numeric:lining-nums tabular-nums;letter-spacing:.08em}
+.directions-card .directions-card-copy h3 {font-family:"Cormorant Garamond",Georgia,serif}
+html.quiet-larger {font-size:120%}
+html.quiet-larger :is(p,label,input,textarea,select,button){font-size:max(1rem,1em)}
+html.quiet-contrast body :is(section,article,header,footer,details,summary,fieldset,.field,.directions-card-copy,.reach-directory,.quiet-footer,.signature-lock),html.quiet-contrast body :is(h1,h2,h3,p,small,em,label,legend,span,strong,a,button,select,input,textarea){color:#fff!important;background-color:#10251d!important;background-image:none!important;text-shadow:none!important}
+html.quiet-contrast a{text-decoration:underline}
+@media(max-width:860px){.quiet-footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}}

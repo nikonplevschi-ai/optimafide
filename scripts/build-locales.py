@@ -217,6 +217,8 @@ def build(lang, center, common, extra):
             if caption:image['alt']=caption.get_text(' ',strip=True)
         if lang=='en':image['alt']=image.get('alt','').replace('at the center','at the centre')
     nav=page.select_one('.nav-links')
+    page.select_one('#menuToggle')['aria-label']={'ro':'Meniu','ru':'Меню','en':'Menu'}[lang]
+    page.select_one('.lang-switch')['aria-label']={'ro':'Limba','ru':'Язык','en':'Language'}[lang]
     nav['aria-label']={'ro':'Navigare principală','ru':'Основная навигация','en':'Main navigation'}[lang]
     labels={'ro':['Despre noi','Activitate','Proiecte','Centru','Media','Donații','Contacte'],
             'ru':['О фонде','Направления','Проекты','Центр','Медиа','Пожертвования','Контакты'],

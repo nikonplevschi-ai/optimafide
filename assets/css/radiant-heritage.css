@@ -942,3 +942,17 @@ main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7
 #routeCanvas.route-country-view .maplibregl-marker,
 #routeCanvas.route-country-view .leaflet-marker-pane,
 #routeCanvas.route-country-view .leaflet-tooltip-pane { visibility:hidden; }
+.route-geography { position:absolute; inset:0; z-index:650; pointer-events:none; overflow:hidden; }
+.route-geo-label { position:absolute; left:0; top:0; max-width:min(13rem,46%); padding:.24rem .55rem; border:1px solid #c5a76d; border-radius:.55rem; background:#faf7f0; color:#23493a; font:600 13px/1.25 Manrope, sans-serif; opacity:0; transition:opacity .18s ease; }
+.route-geo-label.visible { opacity:1; }
+@media(prefers-reduced-motion:reduce){.route-geo-label { transition:none; }}
+.reach-grid { align-items:stretch; }
+.reach .reach-directory,.reach .contact-guide { padding:clamp(18px,3vw,42px); border-top:2px solid #c5a76d; border-radius:0 0 16px 16px; min-width:0; }
+.reach .contact-guide { background:#faf7f0; }
+.reach .contact-guide h3,.reach .guide-row h4 { color:#1f4d3f; }
+.reach .guide-row { display:grid; grid-template-columns:24px minmax(0,1fr); align-items:start; gap:14px; padding:1rem 0; margin:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.reach .guide-row + .guide-row { border-top:1px solid #d9c9a4; }
+.reach .guide-row svg { fill:none; stroke:#947339; stroke-width:1.4; stroke-linejoin:round; stroke-linecap:round; margin-top:.25rem; }
+.reach .guide-row h4 { font:600 clamp(21px,1.6vw,27px)/1.2 "EB Garamond",Georgia,serif; margin:0 0 .35rem; }
+.reach .guide-row p,.reach .guide-row blockquote { margin:.35em 0; max-width:64ch; line-height:1.5; }
+.reach .guide-contact-link { display:inline-flex; align-items:center; min-height:44px; color:#1f4d3f; font-weight:700; text-underline-offset:.2em; }

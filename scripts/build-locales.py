@@ -143,8 +143,8 @@ def build(lang, center, common, extra):
         if extra_form:extra_form.decompose()
     form=page.select_one('#contactForm')
     if not enabled:
-        notice=form.select_one('.privacy-note').extract()
-        form.replace_with(notice)
+        from contact_guide import contact_guide
+        contact_guide(page,form,directory,lang)
     elif settings.get('privacyPolicyUrl'):
         policy=page.new_tag('a',href=settings['privacyPolicyUrl'])
         policy.string={'ro':'Confidențialitate','ru':'Политика конфиденциальности','en':'Privacy policy'}[lang]

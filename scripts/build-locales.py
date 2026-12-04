@@ -177,6 +177,45 @@ def build(lang, center, common, extra):
     for selector,key in [('#directionDetailKicker','directionsEyebrow'),('#directionDetailTitle','direction1Title'),('#directionDetailText','direction1Detail'),('#directionAction','activityAction1')]:
         node=page.select_one(selector)
         if node:node.string=(words.get(key) or words['direction1Text'])+(' · 01' if selector.endswith('Kicker') else '')
+    for link in page.select('.mobile-cta [data-contact-modal],a[data-contact-modal][href="#"]'):
+        link['href']='#direct-contacts'
+    if center:
+        # Keep the original photograph and the historic fragment beside its complete section.
+        for old_id,new_id in [('visual-program','include'),('life-center','conditii')]:
+            old=page.find(id=old_id)
+            destination=page.find(id=new_id).select_one('.container')
+            alias=page.new_tag('div',id=old_id)
+            destination.insert(0,alias)
+            for image in old.select('img'):
+                figure=image.find_parent('figure')
+                if figure is None:
+                    figure=page.new_tag('figure',attrs={'class':'story-photo'})
+                    figure.append(image.extract())
+                alias.append(figure.extract())
+            for link in old.select('a[href]'):alias.append(link.extract())
+            old.decompose()
+    descriptions={
+        'center-therapy-room.jpg':('Sala pentru întâlniri de grup','Зал для групповых встреч','Group meeting room'),
+        'center-bedroom.jpg':('Cameră de locuit','Жилая комната','Bedroom'),
+        'center-stairs.jpg':('Scara interioară a centrului','Лестница внутри центра','Staircase inside the centre'),
+        'life-center.webp':('Spațiile centrului Optima Fide','Помещения центра Optima Fide','Optima Fide centre facilities'),
+        'tourism-bonjour-cafe.webp':('Pauză la Bonjour Cafe','Остановка в Bonjour Cafe','A break at Bonjour Cafe'),
+        'tourism-rocks-owner.webp':('Peisaj stâncos','Скалистый пейзаж','Rocky landscape'),
+        'tourism-center-chapel.webp':('Capela centrului','Часовня центра','The centre chapel'),
+        'day-album.webp':('Viața de zi cu zi în centru','Повседневная жизнь центра','Daily life at the centre'),
+        'group-support-owner.jpg':('Întâlnire de grup','Групповая встреча','Group meeting'),
+        'foundation-logo.webp':('Emblema Optima Fide','Эмблема Optima Fide','Optima Fide emblem'),
+        'accreditation-certificate-from-pdf':('Certificatul de acreditare Optima Fide','Сертификат аккредитации Optima Fide','Optima Fide accreditation certificate')
+    }
+    for image in page.select('img[src]'):
+        name=Path(image['src']).name
+        names=descriptions.get(name) or descriptions.get(Path(name).stem)
+        if names:image['alt']=names[LANGS.index(lang)]
+        elif not image.get('alt') and name.endswith(('.jpg','.webp','.png')) and not image.get('class')==['partner-logo']:
+            container=image.find_parent(['figure','article','button'])
+            caption=container.select_one('figcaption,h3') if container else None
+            if caption:image['alt']=caption.get_text(' ',strip=True)
+        if lang=='en':image['alt']=image.get('alt','').replace('at the center','at the centre')
     image_alt=page.select_one('meta[property="og:image:alt"]')
     if image_alt:image_alt['content']=title
     voices=page.select_one('#voices')

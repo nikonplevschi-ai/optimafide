@@ -928,3 +928,7 @@ main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7
 .site-footer .quiet-footer .app-install button, #navLinks .app-install button { min-height:44px; padding:.55rem 1rem; border-radius:2rem; border:1px solid #a9b8a3; background:#faf7f0; color:#1f4d3f; font:inherit; cursor:pointer; }
 .app-install p { max-width:42ch; margin:.5em 0; }
 .app-install p:empty { display:none; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-links .rh-nav-pill { display:none; }
+  .site-header .nav-links:has(.rh-nav-pill) a.is-active { background:#fff9ec; color:#142f51; border-radius:2rem; }
+}

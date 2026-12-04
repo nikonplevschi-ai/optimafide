@@ -770,3 +770,11 @@ html.quiet-larger :is(p,label,input,textarea,select,button){font-size:max(1rem,1
 html.quiet-contrast body :is(section,article,header,footer,details,summary,fieldset,.field,.directions-card-copy,.reach-directory,.quiet-footer,.signature-lock),html.quiet-contrast body :is(h1,h2,h3,p,small,em,label,legend,span,strong,a,button,select,input,textarea){color:#fff!important;background-color:#10251d!important;background-image:none!important;text-shadow:none!important}
 html.quiet-contrast a{text-decoration:underline}
 @media(max-width:860px){.quiet-footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}}
+
+.center-page .site-header {position:relative;background:#183f51}
+.rh-center>a.reach-rehab {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem max(5%,calc((100% - 1280px)/2));background:#163e50;color:white;text-decoration:none}
+.reach-rehab small {display:block}
+.partner-group {margin:2rem 0 1rem;font:600 clamp(22px,3vw,32px)/1.2 "Cormorant Garamond",serif}
+.president-message::first-letter {float:left;font:600 3em/.95 "Cormorant Garamond",serif;color:#795b21;margin-right:.12em}
+.president-welcome video {width:min(100%,50rem)}
+@media(max-width:360px){.site-header .container.nav{gap:3px}.site-header .brand{gap:3px;padding-inline:3px}}

@@ -1713,6 +1713,7 @@
       activeDirection = Number(direction);
       const dictionary = translations[currentLang] || translations.ro;
       const card = directionCards.find((item) => Number(item.dataset.direction) === activeDirection);
+      if (!card) return;
       const cardAction = card.querySelector(".activity-button");
       directionCards.forEach((item) => {
         const selected = item === card;
@@ -2024,6 +2025,9 @@
     translations.en.footerSupport = "Get involved and support us";
     document.getElementById("footerYear").textContent = new Date().getFullYear();
     let languageTurn;
+    Object.assign(translations.ro, {"dioceses": "Episcopii și conferințe episcopale", "healthPartners": "Instituții medicale", "otherPartners": "Alte organizații partenere", "gallerySectionTitle": "Fotodiarul fundației", "gallerySectionText": "Educație, întâlniri și viața comunității Optima Fide."});
+    Object.assign(translations.ru, {"dioceses": "Епархии и епископские конференции", "healthPartners": "Медицинские учреждения", "otherPartners": "Другие партнёрские организации", "gallerySectionTitle": "Фотодневник фонда", "gallerySectionText": "Образование, встречи и жизнь сообщества Optima Fide."});
+    Object.assign(translations.en, {"dioceses": "Dioceses and bishops’ conferences", "healthPartners": "Healthcare institutions", "otherPartners": "Other partner organisations", "gallerySectionTitle": "Foundation photo diary", "gallerySectionText": "Education, encounters and community life at Optima Fide."});
     function setLanguage(lang) {
       const dictionary = translations[lang] || translations.ro;
       const foundationTitles = {
@@ -2031,7 +2035,7 @@
         ru: "Optima Fide — благотворительный фонд в Республике Молдова",
         en: "Optima Fide — charitable foundation in the Republic of Moldova"
       };
-      document.title = foundationTitles[lang] || foundationTitles.ro;
+      document.title = document.body.classList.contains("center-page") ? dictionary.reachCentre + " · Optima Fide" : foundationTitles[lang];
       document.querySelector('meta[name="description"]').content = dictionary.rh_intro;
       if (currentLang !== lang && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         languageTurn?.cancel();
@@ -2439,7 +2443,7 @@
       return result;
     }
 
-    document.getElementById("intakeForm").addEventListener("submit", async (event) => {
+    document.getElementById("intakeForm")?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       const button = form.querySelector('button[type="submit"]');
@@ -2595,7 +2599,7 @@
 
     const telegramRequestForm = document.getElementById("telegramRequestForm");
     const telegramRequestNote = document.getElementById("telegramRequestNote");
-    telegramRequestForm.addEventListener("submit", async (event) => {
+    telegramRequestForm?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       const button = form.querySelector('button[type="submit"]');
@@ -2867,11 +2871,14 @@
     function openActivity() {
       const match = /^#activity-(10|[1-9])$/.exec(location.hash);
       if (!match) return;
-      setDirectionCarousel(Number(match[1]) - 1);
+      setDirectionCarousel?.(Number(match[1]) - 1);
       directionDetail.scrollIntoView({block:"start"});
     }
     window.addEventListener("hashchange", openActivity);
     setLanguage(currentLang);
+    document.querySelectorAll('a[href^="center.html"], .center-page a[href^="./"]').forEach(link => {
+      link.addEventListener("click", () => { const url = new URL(link.href); url.searchParams.set("lang", currentLang); link.href = url.href; });
+    });
     const signature = document.querySelector(".signature-lock");
     signature.querySelector('[lang="' + currentLang + '"]')?.classList.add("active-intro");
     signature.classList.add("intro");
@@ -2881,6 +2888,7 @@
 const projectFilters = document.getElementById("projectFilters");
 const filterNames = ["area", "status", "year"];
 function restoreProjectFilters() {
+  if (!projectFilters) return;
   const params = new URLSearchParams(location.search);
   for (const name of filterNames) projectFilters.elements[name].value = params.get(name) || "";
   const entries = document.querySelectorAll(".rh-project-entry");
@@ -2903,9 +2911,9 @@ function saveProjectFilters() {
   history.pushState(null, "", url);
   restoreProjectFilters();
 }
-projectFilters.addEventListener("change", saveProjectFilters);
-projectFilters.addEventListener("submit", event => event.preventDefault());
-projectFilters.addEventListener("reset", () => setTimeout(saveProjectFilters, 0));
+projectFilters?.addEventListener("change", saveProjectFilters);
+projectFilters?.addEventListener("submit", event => event.preventDefault());
+projectFilters?.addEventListener("reset", () => setTimeout(saveProjectFilters, 0));
 window.addEventListener("popstate", restoreProjectFilters);
 restoreProjectFilters();
 

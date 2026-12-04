@@ -277,19 +277,20 @@ const languageLinks = document.querySelectorAll("[data-lang]");
     window.addEventListener("hashchange", () => openCenterAnchor(location.hash));
     openCenterAnchor(location.hash);
     (function initActiveNavPill() {
-      const navItems = Array.from(navLinks.querySelectorAll("a[href^='#']")).filter((link) => !link.classList.contains("nav-secondary"));
+      const navItems = Array.from(navLinks.querySelectorAll("a[href]")).filter((link) => !link.classList.contains("nav-secondary"));
       if (!navItems.length) return;
 
       const sections = navItems
         .map((link) => {
           const id = link.getAttribute("href");
-          if (!id || id === "#") return null;
+          if (!id.startsWith("#") || id === "#") return null;
           const section = document.querySelector(id);
           return section ? { link, section } : null;
         })
         .filter(Boolean);
 
-      if (!sections.length) return;
+      const centreLink = document.body.classList.contains("center-page") && navLinks.querySelector('[data-i18n="rh_rehab"]');
+      if (!sections.length && !centreLink) return;
 
       const pill = document.createElement("span");
       pill.className = "rh-nav-pill";
@@ -311,7 +312,8 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       };
 
       navItems.forEach((link) => link.addEventListener("click", () => setActive(link)));
-      setActive(sections[0].link);
+      setActive(centreLink || sections[0].link);
+      if (centreLink) return;
 
       if (!("IntersectionObserver" in window)) return;
 

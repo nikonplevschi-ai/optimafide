@@ -578,7 +578,7 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 }
 .site-header .brand {min-width:0}
 .site-header .nav-actions {white-space:nowrap;flex-wrap:nowrap}
-@media(max-width:109.99em){
+@media(max-width:89.99em){
   .site-header .container.nav {grid-template-columns:minmax(0,1fr) auto}
   .site-header .nav-actions {grid-column:2}
   .site-header .nav-links {display:none}
@@ -834,12 +834,12 @@ html.quiet-contrast a{text-decoration:underline}
 }
 .day-scene > *, .day-line > * {min-width:0;overflow-wrap:anywhere}
 
-@media(min-width:110em){
+@media(min-width:90em){
  .site-header .container.nav {grid-template-columns:max-content minmax(0,1fr) max-content}
  .site-header .nav-links {display:flex;flex-direction:row;flex-wrap:nowrap;white-space:nowrap}
  .site-header .menu-toggle {display:none}
 }
-@media(min-width:1121px) and (max-width:109.99em){
+@media(min-width:1121px) and (max-width:89.99em){
  .site-header .nav-links.open a {color:#142f51;justify-content:flex-start}
 }
 /* Shared wide layout. Continuous section backgrounds, aligned content edges and
@@ -858,7 +858,7 @@ html.quiet-contrast a{text-decoration:underline}
  .site-header .signature-name {font-size:clamp(23px,1.3vw,28px)}
  .site-header .lang-switch {outline:1px solid #fff6}
 }
-@media(min-width:110em){
+@media(min-width:90em){
  .site-header .nav-links:not(.open) {justify-self:center;width:max-content;gap:2px;padding:5px;background:#133653b3;border-radius:3rem}
  .site-header .nav-links a {font-size:clamp(14px,.8vw,17px);font-weight:700;padding-inline:clamp(6px,.45vw,14px)}
  .site-header .nav-links:has(.rh-nav-pill) a.is-active {background:transparent}

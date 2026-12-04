@@ -216,6 +216,18 @@ def build(lang, center, common, extra):
             caption=container.select_one('figcaption,h3') if container else None
             if caption:image['alt']=caption.get_text(' ',strip=True)
         if lang=='en':image['alt']=image.get('alt','').replace('at the center','at the centre')
+    nav=page.select_one('.nav-links')
+    nav['aria-label']={'ro':'Navigare principală','ru':'Основная навигация','en':'Main navigation'}[lang]
+    labels={'ro':['Despre noi','Activitate','Proiecte','Centru','Media','Donații','Contacte'],
+            'ru':['О фонде','Направления','Проекты','Центр','Медиа','Пожертвования','Контакты'],
+            'en':['About','Activities','Projects','Centre','Media','Donate','Contact']}[lang]
+    for link,label in zip(nav.select('a:not(.nav-secondary)'),labels,strict=True):
+        link['aria-label']=link.get_text(strip=True)
+        link.string=label
+        link.attrs.pop('data-i18n',None) if link.get('data-i18n')!='rh_rehab' else None
+        if center and link.get('data-i18n')=='rh_rehab':
+            link['aria-current']='page'
+            link['class']=['is-active']
     image_alt=page.select_one('meta[property="og:image:alt"]')
     if image_alt:image_alt['content']=title
     voices=page.select_one('#voices')

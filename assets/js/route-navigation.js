@@ -77,6 +77,8 @@ async function mountRoute(canvas,google,toggle) {
     const start=add(document.createDocumentFragment(),'span',words[6],'route-label');
     new gl.Marker({element:start,anchor:'bottom',offset:[0,-18]}).setLngLat(points[0]).addTo(map);
     new gl.Marker({element:logo()}).setLngLat(destination).addTo(map);
+    const markScale=()=>canvas.classList.toggle('route-country-view',map.getZoom()<10);
+    map.on('zoom',markScale);markScale();
     map.touchZoomRotate.enable();map.scrollZoom.disable();
     for(const event of ['dragstart','rotatestart','zoomstart','pitchstart'])map.on(event,e=>{if(e.originalEvent)manual();});
     return {draw(xy,bearing,line,zoom){vehicle.setLngLat(xy).setRotation(bearing);map.getSource('trail').setData(feature(line));if(following)map.jumpTo({center:xy,bearing,zoom,pitch:45});},
@@ -98,6 +100,7 @@ async function mountRoute(canvas,google,toggle) {
     L.marker(reverse(destination),{icon:L.divIcon({html:logo(),className:'',iconSize:[36,36]}),title:words[5]}).addTo(map);
     const el=arrow();const marker=L.marker(reverse(points[0]),{icon:L.divIcon({html:el,className:'',iconSize:[30,32]})}).addTo(map);
     map.on('dragstart',manual);
+    map.on('zoomend',()=>canvas.classList.toggle('route-country-view',map.getZoom()<10));
     return {draw(xy,bearing,line,zoom){marker.setLatLng(reverse(xy));el.style.transform='rotate('+bearing+'deg)';trail.setLatLngs(line.map(reverse));if(following)map.setView(reverse(xy),Math.round(zoom),{animate:false});},
       country(){map.fitBounds(country.map(reverse),{padding:[18,18],animate:false});},
       approach(done){map.once('moveend',done);map.flyTo(reverse(points[0]),15,{duration:3});},

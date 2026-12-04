@@ -939,3 +939,6 @@ main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7
   .site-header .nav-links .rh-nav-pill { display:none; }
   .site-header .nav-links:has(.rh-nav-pill) a.is-active { background:#fff9ec; color:#142f51; border-radius:2rem; }
 }
+#routeCanvas.route-country-view .maplibregl-marker,
+#routeCanvas.route-country-view .leaflet-marker-pane,
+#routeCanvas.route-country-view .leaflet-tooltip-pane { visibility:hidden; }

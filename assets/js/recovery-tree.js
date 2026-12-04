@@ -4,15 +4,6 @@
     if (!section) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const branches = section.querySelectorAll(".tree-branch");
-
-    branches.forEach((path) => {
-      const length = typeof path.getTotalLength === "function" ? path.getTotalLength() : 520;
-      path.style.setProperty("--path-length", `${Math.ceil(length)}`);
-    });
-
-
-
     const showTree = () => {
       section.classList.add("is-ready", "is-visible");
     };

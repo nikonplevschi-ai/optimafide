@@ -105,8 +105,8 @@
 }
 
 .recovery-tree-section.is-ready .tree-branch {
-  stroke-dasharray: var(--path-length, 520);
-  stroke-dashoffset: var(--path-length, 520);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   transition: stroke-dashoffset 1200ms cubic-bezier(.22, .8, .26, 1);
 }
 

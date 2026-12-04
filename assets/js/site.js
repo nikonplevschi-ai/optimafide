@@ -2753,12 +2753,13 @@
       revealItems.forEach((item) => item.classList.add("visible"));
     } else if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
+        const siblingOrder = new Map();
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             // Only stagger siblings that actually enter together, including after filtering.
-            const siblings = entries.filter(item => item.isIntersecting &&
-              item.target.parentElement === entry.target.parentElement);
-            const order = Math.min(siblings.indexOf(entry), 3);
+            const parent = entry.target.parentElement;
+            const order = siblingOrder.get(parent) || 0;
+            siblingOrder.set(parent, Math.min(order + 1, 3));
             entry.target.style.setProperty("--hope-delay", (order * 65) + "ms");
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);

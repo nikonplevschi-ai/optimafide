@@ -956,3 +956,4 @@ main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7
 .reach .guide-row h4 { font:600 clamp(21px,1.6vw,27px)/1.2 "EB Garamond",Georgia,serif; margin:0 0 .35rem; }
 .reach .guide-row p,.reach .guide-row blockquote { margin:.35em 0; max-width:64ch; line-height:1.5; }
 .reach .guide-contact-link { display:inline-flex; align-items:center; min-height:44px; color:#1f4d3f; font-weight:700; text-underline-offset:.2em; }
+.reach .contact-guide .contact-message-note { color:#49594f; }

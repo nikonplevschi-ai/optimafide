@@ -925,6 +925,6 @@ main :is(.btn.primary,.rh-btn.rh-navy){background:#1f4d3f;color:white;border-col
 main .btn.outline{background:#faf7f0;color:#1f4d3f;border:1px solid #a9b8a3}
 main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7,#d4ad65);color:#25392e}
 .app-install[hidden], #navLinks:not(.open) .app-install { display:none; }
-.app-install button { min-height:44px; padding:.55rem 1rem; border-radius:2rem; border:1px solid #a9b8a3; background:#faf7f0; color:#1f4d3f; font:inherit; cursor:pointer; }
+.site-footer .quiet-footer .app-install button, #navLinks .app-install button { min-height:44px; padding:.55rem 1rem; border-radius:2rem; border:1px solid #a9b8a3; background:#faf7f0; color:#1f4d3f; font:inherit; cursor:pointer; }
 .app-install p { max-width:42ch; margin:.5em 0; }
 .app-install p:empty { display:none; }

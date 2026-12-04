@@ -931,3 +931,7 @@ main :is(.btn.gold,.rh-btn.rh-goldbtn){background:linear-gradient(110deg,#f5dfa7
 .route-label { color:#183b32; background:#faf7f0; border-radius:6px; padding:.25rem .5rem; font-size:13px; }
 .route-destination { width:36px; height:36px; border-radius:50%; }
 .route-journey [hidden] { display:none; }
+.app-install[hidden], #navLinks:not(.open) .app-install { display:none; }
+.site-footer .quiet-footer .app-install button, #navLinks .app-install button { min-height:44px; padding:.55rem 1rem; border-radius:2rem; border:1px solid #a9b8a3; background:#faf7f0; color:#1f4d3f; font:inherit; cursor:pointer; }
+.app-install p { max-width:42ch; margin:.5em 0; }
+.app-install p:empty { display:none; }

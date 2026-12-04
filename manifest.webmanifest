@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "Optima Fide",
+  "short_name": "Optima Fide",
+  "scope": "/",
+  "start_url": "/app/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#102B50",
+  "icons": [
+    {
+      "src": "/assets/icons/app-192-any.png",
+      "sizes": "192x192",
+      "purpose": "any",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/app-512-any.png",
+      "sizes": "512x512",
+      "purpose": "any",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/app-512-maskable.png",
+      "sizes": "512x512",
+      "purpose": "maskable",
+      "type": "image/png"
+    }
+  ]
+}

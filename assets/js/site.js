@@ -26,16 +26,13 @@ const languageLinks = document.querySelectorAll("[data-lang]");
 
 
 
-    let currentLang = "ro";
-    try { currentLang = localStorage.getItem("optimaLang") || "ro"; } catch {}
-    const requestedLanguage = new URLSearchParams(location.search).get("lang");
-    if (["ro","ru","en"].includes(requestedLanguage)) currentLang = requestedLanguage;
+    let currentLang = document.documentElement.lang;
     let renderQiwiGuideStep = null;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const qiwiGuideSteps = [
       {
-        image: "assets/images/donation-terminal/terminal-step-01.webp",
+        image: "/assets/images/donation-terminal/terminal-step-01.webp",
         alt: { ru: "Шаг 1 — главный экран терминала", ro: "Pasul 1 — ecranul principal al terminalului", en: "Step 1 — terminal home screen" },
         title: { ru: "Перейдите к фондам помощи", ro: "Mergeți la fondurile de ajutor", en: "Go to Aid funds" },
         text: {
@@ -45,7 +42,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         }
       },
       {
-        image: "assets/images/donation-terminal/terminal-step-02.webp",
+        image: "/assets/images/donation-terminal/terminal-step-02.webp",
         alt: { ru: "Шаг 2 — следующий экран", ro: "Pasul 2 — următorul ecran", en: "Step 2 — next screen" },
         title: { ru: "Продолжите по меню", ro: "Continuați prin meniu", en: "Continue through the menu" },
         text: {
@@ -55,7 +52,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         }
       },
       {
-        image: "assets/images/donation-terminal/terminal-step-03.webp",
+        image: "/assets/images/donation-terminal/terminal-step-03.webp",
         alt: { ru: "Шаг 3 — Фонды помощи", ro: "Pasul 3 — Fonduri de ajutor", en: "Step 3 — Aid funds" },
         title: { ru: "Фонды помощи", ro: "Fonduri de ajutor", en: "Aid funds" },
         text: {
@@ -65,7 +62,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         }
       },
       {
-        image: "assets/images/donation-terminal/terminal-step-04.webp",
+        image: "/assets/images/donation-terminal/terminal-step-04.webp",
         alt: { ru: "Шаг 4 — Optima Fide", ro: "Pasul 4 — Optima Fide", en: "Step 4 — Optima Fide" },
         title: { ru: "Optima Fide", ro: "Optima Fide", en: "Optima Fide" },
         text: {
@@ -75,7 +72,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         }
       },
       {
-        image: "assets/images/donation-terminal/terminal-step-05.webp",
+        image: "/assets/images/donation-terminal/terminal-step-05.webp",
         alt: { ru: "Шаг 5 — ФИО и телефон", ro: "Pasul 5 — Nume și telefon", en: "Step 5 — Name and phone number" },
         title: { ru: "ФИО и телефон", ro: "Nume și telefon", en: "Name and phone number" },
         text: {
@@ -85,7 +82,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         }
       },
       {
-        image: "assets/images/donation-terminal/terminal-step-06.webp",
+        image: "/assets/images/donation-terminal/terminal-step-06.webp",
         alt: { ru: "Шаг 6 — Сумма", ro: "Pasul 6 — Suma", en: "Step 6 — Amount" },
         title: { ru: "Сумма", ro: "Suma", en: "Amount" },
         text: {
@@ -95,7 +92,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         }
       },
       {
-        image: "assets/images/donation-terminal/terminal-step-07.webp",
+        image: "/assets/images/donation-terminal/terminal-step-07.webp",
         alt: { ru: "Шаг 7 — подтверждение операции", ro: "Pasul 7 — confirmarea operațiunii", en: "Step 7 — confirm the operation" },
         title: { ru: "Подтвердите пожертвование", ro: "Confirmați donația", en: "Confirm the donation" },
         text: {
@@ -233,13 +230,11 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       if (renderQiwiGuideStep) renderQiwiGuideStep();
     }
 
-    languageLinks.forEach((link) => {
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        setLanguage(link.dataset.lang);
-        navLinks.classList.remove("open");
-        document.body.classList.remove("menu-open");
-        menuToggle.setAttribute("aria-expanded", "false");
+    languageLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const target = new URL(link.href);
+        target.hash = location.hash;
+        link.href = target.href;
       });
     });
 
@@ -610,8 +605,8 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         body: JSON.stringify({
           ...payload,
           lang: currentLang,
-          page: window.location.href,
-          userAgent: navigator.userAgent,
+          page: window.location.pathname,
+
           createdAt: new Date().toISOString()
         })
       });
@@ -975,7 +970,10 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       directionDetail.scrollIntoView({block:"start"});
     }
     window.addEventListener("hashchange", openActivity);
-    setLanguage(currentLang);
+    // The server-rendered page already contains the selected language.
+    document.dispatchEvent(new CustomEvent("route-language", {detail:translations[currentLang]}));
+    showDirection(activeDirection,false);
+    refreshCarouselLabels();
     document.querySelectorAll('a[href^="center.html"], .center-page a[href^="./"]').forEach(link => {
       link.addEventListener("click", () => { const url = new URL(link.href); url.searchParams.set("lang", currentLang); link.href = url.href; });
     });

@@ -5,8 +5,6 @@
       const note = document.getElementById("intakeNote");
       if (button.disabled) return;
       const data = new FormData(form);
-      const need = String(data.get("need") || "").trim();
-      const support = String(data.get("support") || "").trim();
       const contactType = String(data.get("contactType") || "").trim();
       const contact = String(data.get("contact") || "").trim();
       button.disabled = true;
@@ -16,13 +14,7 @@
         await sendTelegramRequest({
           name: translations[currentLang].formDefaultMessage,
           contact: `${contactType}: ${contact}`,
-          message: [
-            translations[currentLang].formDefaultMessage,
-            `${document.querySelector('[for="need"]').textContent}: ${need}`,
-            `${document.querySelector('[for="support"]').textContent}: ${support}`,
-            `${document.querySelector('[for="contactType"]').textContent}: ${contactType}`,
-            `${document.querySelector('[for="intakeContact"]').textContent}: ${contact}`
-          ].join("\n"),
+          message: {ro:"Vă rog să mă contactați.",ru:"Прошу связаться со мной.",en:"Please contact me."}[currentLang],
           website: ""
         });
         note.textContent = translations[currentLang].formSuccess;

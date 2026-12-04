@@ -699,7 +699,7 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 @keyframes hope-photo {from{scale:.985}to{scale:1}}
 @keyframes hope-gallery {from{opacity:.75;scale:.985}to{opacity:1;scale:1}}
 @media(prefers-reduced-motion:no-preference){
-  #home .building-photo {animation:hope-photo 2100ms var(--rh-ease);transform-origin:right bottom}
+
   #home :is(.rh-script,.rh-hero-copy) {animation:hope-arrive 680ms var(--rh-ease) backwards}
   #home .rh-script {animation-delay:90ms}
   #home .rh-hero-copy {animation-delay:160ms}
@@ -721,8 +721,8 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.gallery-slide-media:hover img{scale:1.025}}
 
 /* A fixed wordmark box keeps the navigation still during the optical tracking change. */
-.site-header .brand {background:#faf7f0;border-radius:8px;padding:3px 8px;gap:6px}
-.signature-lock {display:grid;text-align:center}
+.site-header .brand {background:transparent;border-radius:0;padding:3px 8px;gap:6px}
+.signature-lock {display:grid;text-align:center;position:relative;isolation:isolate}.signature-lock::before{content:"";position:absolute;z-index:-1;inset:-.45rem -.8rem;background:radial-gradient(ellipse,#fff9e9 50%,transparent 75%);pointer-events:none}
 .site-header .signature-name {white-space:nowrap;font:600 clamp(15px,1.45vw,23px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;color:#1f4d3f}
 .signature-name b {font-weight:inherit}
 .signature-name b:last-child {color:#795b21}
@@ -764,7 +764,7 @@ html {scroll-padding-block:5rem 6rem}
 .quiet-footer {justify-content:center;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
 .quiet-footer>span {font:500 2rem "Cormorant Garamond",Georgia,serif;color:#fffa}
 .activity-signature>span {font-variant-numeric:lining-nums tabular-nums;letter-spacing:.08em}
-.directions-card .directions-card-copy h3 {font-family:"Cormorant Garamond",Georgia,serif}
+.directions-card .directions-card-copy h3 {font-family:"EB Garamond",Georgia,serif}
 html.quiet-larger {font-size:120%}
 html.quiet-larger :is(p,label,input,textarea,select,button){font-size:max(1rem,1em)}
 html.quiet-contrast body :is(section,article,header,footer,details,summary,fieldset,.field,.directions-card-copy,.reach-directory,.quiet-footer,.signature-lock),html.quiet-contrast body :is(h1,h2,h3,p,small,em,label,legend,span,strong,a,button,select,input,textarea){color:#fff!important;background-color:#10251d!important;background-image:none!important;text-shadow:none!important}
@@ -778,3 +778,5 @@ html.quiet-contrast a{text-decoration:underline}
 .president-message::first-letter {float:left;font:600 3em/.95 "Cormorant Garamond",serif;color:#795b21;margin-right:.12em}
 .president-welcome video {width:min(100%,50rem)}
 @media(max-width:360px){.site-header .container.nav{gap:3px}.site-header .brand{gap:3px;padding-inline:3px}}
+
+#projectFilters[hidden]{display:none}

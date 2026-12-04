@@ -17,7 +17,8 @@ async function checkPage(browser, lang, center) {
     }
     await page.evaluate(fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"));
     const result = await page.evaluate(() => axe.run(document, {runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}}));
-    assert.deepEqual(result.violations.filter(v => ["critical","serious"].includes(v.impact)).map(v=>v.id), []);
+    const failures = result.violations.filter(v => ["critical","serious"].includes(v.impact));
+    assert.deepEqual(failures.map(v => ({rule:v.id, elements:v.nodes.map(n=>n.target)})), [], route + " " + browser.browserType().name() + ": " + JSON.stringify(failures.map(v=>v.nodes.map(n=>[n.target,n.failureSummary]))));
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
 }

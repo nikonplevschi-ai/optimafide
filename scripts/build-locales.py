@@ -31,6 +31,7 @@ def build(lang, center, common, extra):
     words['badgeFamily']={'ro':'Sprijin pentru familie','ru':'Поддержка семьи','en':'Family support'}[lang]
     words['direction10Text']={'ru':'Программа объединяет психологическую помощь, консультирование «равный — равному», групповые занятия, поддержку семьи и подготовку к самостоятельной жизни.','en':'The programme combines psychological support, peer counselling, group sessions, family support and preparation for independent living.','ro':'Programul reunește sprijin psihologic, consiliere de la egal la egal, sesiuni de grup, sprijin pentru familie și pregătire pentru o viață independentă.'}[lang]
     if lang=='ru':words['rh_rehab']='Реабилитационный центр'
+    words['routeBegin']={'ro':'Pornește traseul','ru':'Начать маршрут','en':'Start route'}[lang]
     page.html['lang']=lang
     for attr,target in [('data-i18n',None),('data-i18n-alt','alt'),('data-i18n-aria-label','aria-label')]:
         for node in page.find_all(attrs={attr:True}):
@@ -249,6 +250,10 @@ const center='''+str(center).lower()+'||'+anchors+'''.includes(u.hash.slice(1));
 const path="/"+(l==="ro"?"":l+"/")+(center?"center/":"");
 if(path!==u.pathname||q){u.searchParams.delete("lang");location.replace(path+u.search+u.hash)}}'''
     page.head.insert(1,redirect)
+    if not page.select_one('meta[name="theme-color"]'):
+        page.head.append(page.new_tag('meta',attrs={'name':'theme-color','content':'#102B50'}))
+    page.head.append(page.new_tag('link',rel='manifest',href='/manifest.webmanifest'))
+    page.head.append(page.new_tag('script',src='/assets/js/install-app.js',defer=''))
     save(ROOT/url.strip('/')/'index.html',str(page))
 common=json.loads((ROOT/'assets/js/languages.js').read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
 extra_source=(ROOT/'assets/js/center-languages.js').read_text(encoding='utf8')
@@ -278,6 +283,9 @@ headers="""/*
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000
 """
-csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; worker-src 'self'; connect-src 'self' https://tile.openstreetmap.org https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
 save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n")
 
+
+from offline_build import build_offline_worker
+build_offline_worker()

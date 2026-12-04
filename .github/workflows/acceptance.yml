@@ -22,7 +22,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Serve and verify the static routes
         run: |
-          python -m http.server 8080 --bind 127.0.0.1 > /tmp/optimafide-server.log 2>&1 &
+          python scripts/serve-acceptance.py > /tmp/optimafide-server.log 2>&1 &
           pnpm run check:browser
       - name: Mobile Lighthouse CI
         run: |

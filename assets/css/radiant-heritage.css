@@ -319,7 +319,7 @@ body, input, select, textarea, button { font-family: var(--font-body); }
 @media(max-width:980px) { .rh-nav-pill { display:none; } .nav-links a.is-active { background:#142f51; } }
 
 @media (min-width:1121px) {
-  .site-header .container.nav { width:min(96%,1560px); gap:12px; }
+  .site-header .container.nav { gap:12px; }
   .site-header .nav-links { gap:2px; min-width:0; }
   .site-header .nav-links a { padding-inline:clamp(7px,.7vw,12px); }
   .site-header .nav-actions { gap:8px; }
@@ -572,7 +572,25 @@ main h3, .foundation h3, .story-point h3, .day-moment h3 { font-family:var(--fon
 @media(prefers-reduced-motion:reduce) { .language-turn { display:none; } }
 /* The header overlays the same scene as the house. */
 body .site-header { position:absolute; top:0; background:transparent; box-shadow:none; border:0; backdrop-filter:none; }
-.site-header .container.nav {flex-wrap:wrap}
+.site-header .container.nav {
+  width:calc(100% - 2 * clamp(10px,1.4vw,32px));max-width:none;margin-inline:auto;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+}
+.site-header .brand {min-width:0}
+.site-header .nav-actions {white-space:nowrap;flex-wrap:nowrap}
+@media(max-width:109.99em){
+  .site-header .container.nav {grid-template-columns:minmax(0,1fr) auto}
+  .site-header .nav-actions {grid-column:2}
+  .site-header .nav-links {display:none}
+  .site-header .menu-toggle {display:inline-flex}
+  .site-header .nav-links.open {
+    display:flex;position:absolute;top:100%;inset-inline:8px;z-index:2;
+    max-height:75dvh;overflow:auto;flex-direction:column;align-items:stretch;
+    padding:10px;gap:4px;background:#fffdf7;border-radius:20px;
+  }
+  .site-header .nav-links.open a {color:#142f51;min-height:44px}
+  .site-header .nav-links.open .rh-nav-pill {display:none}
+}
 .site-header .container.nav,.site-header .nav-links:not(.open) { background:transparent; box-shadow:none; border:0; }
 .site-header .brand strong,.site-header .header-phone { color:#fffaf0; }
 .site-header .brand-emblem { background:none; padding:0; border:0; box-shadow:none; }
@@ -644,7 +662,7 @@ body .site-header { position:absolute; top:0; background:transparent; box-shadow
 @media(prefers-reduced-motion:no-preference){.rh-give details[open] .bank-body { animation:rh-menu-in .25s ease; } }
 @media(max-width:680px){.rh-give-grid{grid-template-columns:minmax(0,1fr)}.rh-give .bank-row{display:grid;grid-template-columns:minmax(0,1fr)}.rh-give .bank-details summary{flex-wrap:wrap}}
 :root { --rh-container:1320px; --rh-gutter:clamp(16px,3vw,40px); --rh-gap:clamp(24px,2.4vw,32px); }
-.site-header .container.nav,main > section > .container,.foundation .rh-wrap,.footer-inner,#recovery-center > section > .container,.recovery-tree-shell { width:min(var(--rh-container),calc(100% - 2 * var(--rh-gutter))); margin-inline:auto; }
+main > section > .container,.foundation .rh-wrap,.footer-inner,#recovery-center > section > .container,.recovery-tree-shell { width:min(var(--rh-container),calc(100% - 2 * var(--rh-gutter))); margin-inline:auto; }
 .foundation .rh-hero-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--rh-gap); padding-block:clamp(20px,3vw,52px) clamp(48px,6vw,96px); }
 .rh-hero-grid > div { grid-column:span 6; }
 .rh-hero-grid > figure { grid-column:span 6; }
@@ -810,7 +828,38 @@ html.quiet-contrast a{text-decoration:underline}
 .carousel-dots .carousel-dot.is-active::after {inset-inline:1px;background:var(--of-gold)}
 @media(max-width:860px){.carousel-dots {padding-inline:0;gap:3px}}
 @media(min-width:1121px){
- .site-header .nav-links {flex-wrap:wrap;justify-content:center}
+ .site-header .nav-links:not(.open) {flex-wrap:nowrap;justify-content:center;white-space:nowrap}
+ .site-header .nav-links a {padding-inline:clamp(5px,.45vw,10px)}
  .site-header .nav-links a.is-active {background:#fff9ec;border-radius:2rem}
 }
 .day-scene > *, .day-line > * {min-width:0;overflow-wrap:anywhere}
+
+@media(min-width:110em){
+ .site-header .container.nav {grid-template-columns:max-content minmax(0,1fr) max-content}
+ .site-header .nav-links {display:flex;flex-direction:row;flex-wrap:nowrap;white-space:nowrap}
+ .site-header .menu-toggle {display:none}
+}
+@media(min-width:1121px) and (max-width:109.99em){
+ .site-header .nav-links.open a {color:#142f51;justify-content:flex-start}
+}
+/* Shared wide layout. Continuous section backgrounds, aligned content edges and
+   a readable measure for paragraphs inside the wider grids. */
+@media(min-width:80em){
+ :root {--rh-gutter:clamp(32px,3.5vw,148px);--rh-container:100%}
+ main .container,.foundation .rh-wrap,.footer-inner,.reach .reach-wrap,
+ .rh-give .rh-give-inner,.foundation .rh-catalog,.recovery-tree-shell {
+   width:calc(100% - 2 * var(--rh-gutter));max-width:none;margin-inline:auto;
+ }
+ main :is(.story-copy,.section-head,.rh-feature,.reach-info,.rh-hero-grid,.intake-panel) p {max-inline-size:70ch}
+ .foundation .rh-building img {max-height:100%;object-fit:contain;object-position:right bottom}
+ .site-header .container.nav {width:calc(100% - 2 * clamp(20px,1.5vw,64px));min-height:80px}
+ .site-header .brand {gap:10px;padding:6px 10px}
+ .site-header .brand-emblem {width:52px;height:52px;flex-basis:52px}
+ .site-header .signature-name {font-size:clamp(23px,1.3vw,28px)}
+ .site-header .lang-switch {outline:1px solid #fff6}
+}
+@media(min-width:110em){
+ .site-header .nav-links:not(.open) {justify-self:center;width:max-content;gap:2px;padding:5px;background:#133653b3;border-radius:3rem}
+ .site-header .nav-links a {font-size:clamp(14px,.8vw,17px);font-weight:700;padding-inline:clamp(6px,.45vw,14px)}
+ .site-header .nav-links:has(.rh-nav-pill) a.is-active {background:transparent}
+}

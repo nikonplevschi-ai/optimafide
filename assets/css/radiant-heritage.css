@@ -898,3 +898,5 @@ html.quiet-contrast a{text-decoration:underline}
  .rh-mission-copy {padding-inline-start:calc(clamp(16px,3vw,36px) + 2px)}
  .site-header .nav-links:has(.rh-nav-pill) a.is-active {background:#fff9ec}
 }
+.visual-story:has(.visual-story-photo:not(:has(img))) .visual-story-photo {display:none}
+.visual-story:has(.visual-story-photo:not(:has(img))) .visual-story-grid {display:block;max-width:72ch;margin-inline:auto}

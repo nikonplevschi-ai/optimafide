@@ -1,6 +1,6 @@
 const fs=require('fs'),postcss=require('postcss');
 const css=postcss.parse(fs.readFileSync('assets/css/site.css','utf8'));
-const home=fs.readFileSync('index.html','utf8'),center=fs.readFileSync('center.html','utf8');
+const home=fs.readFileSync('templates/foundation.html','utf8'),center=fs.readFileSync('templates/center.html','utf8');
 function tokens(html){return new Set([...html.matchAll(/(?:class|id)="([^"]+)"/g)].flatMap(m=>m[1].split(/\s+/)))}
 const shared=tokens(home),local=tokens(center);
 let removed=0;

@@ -53,7 +53,7 @@ async function mountRoute(canvas,google,toggle) {
   const logo=()=>{const img=document.createElement('img');img.className='route-destination';img.src='/assets/icons/foundation-logo.webp';img.alt=words[5];return img;};
   let view,metres=0,heading=0,following=true,running=false,last=0,frame=0,arrived=false;
   const country=[[26.60,45.46],[30.17,48.50]];
-  let introduction=0;
+  let introduction=0, started=false, resumeApproach=false;
   function manual(){if(introduction)pause();following=false;}
   function announce(index){
     const steps=[[322,12],[302,11],[286,10],[188,9],[121,8],[44,7],[0,6]];
@@ -107,7 +107,7 @@ async function mountRoute(canvas,google,toggle) {
       stop(){map.stop();},
       overview(){map.fitBounds(bounds.map(reverse),{padding:[28,28]});},finish(){map.setView(reverse(destination),16);},resize(){map.invalidateSize();},remove(){map.remove();}};
   }
-  function pause(){cancelAnimationFrame(frame);running=false;introduction=0;view?.stop();last=0;play.textContent=words[metres?1:13];}
+  function pause(){cancelAnimationFrame(frame);running=false;resumeApproach=Boolean(introduction);introduction=0;view?.stop();last=0;play.textContent=words[arrived?2:started?1:13];}
   function paint(){
     const {i,xy}=sample(metres), ahead=sample(Math.min(total,metres+15)).xy;
     if(metres<total){const angle=Math.atan2((ahead[0]-xy[0])*Math.cos(xy[1]*Math.PI/180),ahead[1]-xy[1])*180/Math.PI;
@@ -125,10 +125,10 @@ async function mountRoute(canvas,google,toggle) {
     }
     frame=requestAnimationFrame(tick);
   }
-  function run(){if(reduce.matches)return finish(true);if(arrived){metres=0;arrived=false;card.hidden=true;}following=true;running=true;play.textContent=words[0];
+  function run(){if(reduce.matches)return finish(true);if(arrived){metres=0;arrived=false;started=false;resumeApproach=false;card.hidden=true;}const first=!started;started=true;following=true;running=true;play.textContent=words[0];
     const startDriving=()=>{paint();last=0;frame=requestAnimationFrame(tick);};
-    if(metres>0){startDriving();return;}
-    place.textContent=overviewLabel;view.country();introduction=1;
+    if(!first && !resumeApproach){startDriving();return;}
+    place.textContent=overviewLabel;if(first)view.country();resumeApproach=false;introduction=1;
     view.approach(()=>{if(!introduction || !running)return;introduction=0;startDriving();});}
   const play=toggle;play.textContent=words[13];
   button(words[3],()=>{pause();following=false;view.overview();});

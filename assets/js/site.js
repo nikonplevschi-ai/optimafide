@@ -583,6 +583,46 @@ const languageLinks = document.querySelectorAll("[data-lang]");
     lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
 
+    function enableCurrencyTabs() {
+      const panels = [...document.querySelectorAll("#donatii details")];
+      if (panels.length !== 3) return;
+      const tabs = document.createElement("div");
+      tabs.className = "currency-tabs";
+      tabs.setAttribute("role","tablist");
+      tabs.setAttribute("aria-label", {ru:"Валюта",ro:"Monedă",en:"Currency"}[currentLang]);
+      panels[0].before(tabs);
+      function select(index) {
+        panels.forEach((panel,i) => {
+          panel.hidden = i !== index;
+          panel.open = i === index;
+          tabs.children[i].tabIndex = i === index ? 0 : -1;
+          tabs.children[i].setAttribute("aria-selected",String(i === index));
+        });
+      }
+      panels.forEach((panel,i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = ["MDL","EUR","USD"][i];
+        button.id = "currency-tab-" + i;
+        button.setAttribute("role","tab");
+        if (!panel.id) panel.id = "currency-panel-" + i;
+        button.setAttribute("aria-controls",panel.id);
+        panel.setAttribute("role","tabpanel");
+        panel.setAttribute("aria-labelledby",button.id);
+        panel.querySelector("summary").hidden = true;
+        button.addEventListener("click",()=>select(i));
+        button.addEventListener("keydown",event => {
+          const destinations = {Home:0,End:2,ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3};
+          if (!(event.key in destinations)) return;
+          event.preventDefault();
+          const next = destinations[event.key];
+          select(next); tabs.children[next].focus();
+        });
+        tabs.append(button);
+      });
+      select(0);
+    }
+    enableCurrencyTabs();
     document.querySelectorAll("[data-bank-copy]").forEach(button => {
       button.addEventListener("click", async () => {
         const panel = button.closest("details");

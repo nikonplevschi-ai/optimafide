@@ -787,3 +787,8 @@ html.quiet-contrast a{text-decoration:underline}
 .center-page :is(.amenity-icon,.card-mark,.included-card>span,.activity-icon,.step>span){color:#614817;background:#fff7df}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}
+
+.center-page .tourism-feature-copy>.context-badge {background:#fff7df;color:#594321}
+.currency-tabs{display:flex;gap:.5rem;margin:1rem 0}
+.currency-tabs button{background:#faf7ed;color:#263c35;border:1px solid #b89e64;border-radius:2rem;min-height:44px;padding:.35rem 1.25rem;font:inherit}
+.currency-tabs [aria-selected=true]{background:#efd394;color:#182e28}

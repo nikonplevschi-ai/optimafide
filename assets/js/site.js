@@ -607,8 +607,11 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         button.setAttribute("role","tab");
         if (!panel.id) panel.id = "currency-panel-" + i;
         button.setAttribute("aria-controls",panel.id);
-        panel.setAttribute("role","tabpanel");
-        panel.setAttribute("aria-labelledby",button.id);
+        const content = panel.querySelector("[data-bank-copy]").parentElement;
+        content.id = panel.id + "-details";
+        button.setAttribute("aria-controls",content.id);
+        content.setAttribute("role","tabpanel");
+        content.setAttribute("aria-labelledby",button.id);
         panel.querySelector("summary").hidden = true;
         button.addEventListener("click",()=>select(i));
         button.addEventListener("keydown",event => {

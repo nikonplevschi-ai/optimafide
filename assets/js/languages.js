@@ -434,7 +434,10 @@ const translations = {
   "footerSupport": "Participare și sprijin",
   "dioceses": "Episcopii și conferințe episcopale",
   "healthPartners": "Instituții medicale",
-  "otherPartners": "Alte organizații partenere"
+  "otherPartners": "Alte organizații partenere",
+  "routeCopy": "Copiază adresa",
+  "teamRoleIrina": "Contabilă",
+  "socialConsent": "Sunt de acord să fiu contactat în legătură cu cererea mea."
  },
  "ru": {
   "brandSub": "Благотворительный фонд",
@@ -871,7 +874,10 @@ const translations = {
   "footerSupport": "Участие и поддержка",
   "dioceses": "Епархии и епископские конференции",
   "healthPartners": "Медицинские учреждения",
-  "otherPartners": "Другие партнёрские организации"
+  "otherPartners": "Другие партнёрские организации",
+  "routeCopy": "Скопировать адрес",
+  "teamRoleIrina": "Бухгалтер",
+  "socialConsent": "Я согласен на обратную связь по моему обращению."
  },
  "en": {
   "brandSub": "Charitable foundation",
@@ -1308,6 +1314,9 @@ const translations = {
   "footerSupport": "Get involved and support us",
   "dioceses": "Dioceses and bishops’ conferences",
   "healthPartners": "Healthcare institutions",
-  "otherPartners": "Other partner organisations"
+  "otherPartners": "Other partner organisations",
+  "routeCopy": "Copy address",
+  "teamRoleIrina": "Accountant",
+  "socialConsent": "I agree to be contacted about my request."
  }
 };

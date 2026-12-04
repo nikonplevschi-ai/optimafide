@@ -14,9 +14,9 @@ const languageLinks = document.querySelectorAll("[data-lang]");
 
 
 
-    translations.ro.routeCopy = "Copiază adresa";
-    translations.ru.routeCopy = "Скопировать адрес";
-    translations.en.routeCopy = "Copy address";
+
+
+
 
 
 
@@ -156,12 +156,12 @@ const languageLinks = document.querySelectorAll("[data-lang]");
 
 
 
-    translations.ro.teamRoleIrina = "Contabilă";
-    translations.ru.teamRoleIrina = "Бухгалтер";
-    translations.en.teamRoleIrina = "Accountant";
-    translations.ro.socialConsent = "Sunt de acord să fiu contactat în legătură cu cererea mea.";
-    translations.ru.socialConsent = "Я согласен на обратную связь по моему обращению.";
-    translations.en.socialConsent = "I agree to be contacted about my request.";
+
+
+
+
+
+
 
 
 
@@ -986,7 +986,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
 const projectFilters = document.getElementById("projectFilters");
 const filterNames = ["area", "status", "year"];
 function restoreProjectFilters() {
-  if (!projectFilters) return;
+  if (!projectFilters || projectFilters.hidden) return;
   const params = new URLSearchParams(location.search);
   for (const name of filterNames) projectFilters.elements[name].value = params.get(name) || "";
   const entries = document.querySelectorAll(".rh-project-entry");

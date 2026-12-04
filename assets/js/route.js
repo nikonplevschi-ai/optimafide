@@ -17,13 +17,13 @@
   async function initialize() {
     if (!window.L) {
       const css = document.createElement("link");
-      css.rel = "stylesheet"; css.href = "assets/vendor/leaflet/leaflet.css"; document.head.append(css);
+      css.rel = "stylesheet"; css.href = "/assets/vendor/leaflet/leaflet.css"; document.head.append(css);
       await new Promise((resolve,reject) => {
         const script = document.createElement("script");
-        script.onload = resolve; script.onerror = reject; script.src = "assets/vendor/leaflet/leaflet.js"; document.head.append(script);
+        script.onload = resolve; script.onerror = reject; script.src = "/assets/vendor/leaflet/leaflet.js"; document.head.append(script);
       });
     }
-    const response = await fetch("assets/js/chisinau-route.json");
+    const response = await fetch("/assets/js/chisinau-route.json");
     if (!response.ok) throw Error("route");
     const points = await response.json();
     const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,7 +31,7 @@
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
     const line = L.polyline(points,{color:"#087e68",weight:5}).addTo(map);
     startMarker = L.circleMarker(points[0],{radius:6,color:"#142f51",fillOpacity:1}).addTo(map).bindPopup(dictionary.routeStart);
-    L.marker([47.1198136,28.8964502],{title:"Optima Fide Fond",icon:L.divIcon({className:"route-marker",html:'<img src="assets/icons/foundation-logo.webp" alt="">',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(map).bindPopup("Optima Fide Fond");
+    L.marker([47.1198136,28.8964502],{title:"Optima Fide Fond",icon:L.divIcon({className:"route-marker",html:'<img src="/assets/icons/foundation-logo.webp" alt="">',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(map).bindPopup("Optima Fide Fond");
     map.fitBounds(line.getBounds(),{padding:[24,24]});
     if (motion && line.getElement()?.animate) {
       const path = line.getElement(), length = path.getTotalLength();

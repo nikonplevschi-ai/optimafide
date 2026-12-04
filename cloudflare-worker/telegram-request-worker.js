@@ -32,11 +32,27 @@ function json(origin, data, status = 200) {
   });
 }
 
-function clean(value, max = 1500) {
-  return String(value || "")
-    .replace(/[<>]/g, "")
-    .trim()
-    .slice(0, max);
+async function readJson(request) {
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  try {
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      size += chunk.value.byteLength;
+      if (size > 20000) {
+        await reader.cancel();
+        throw new RangeError();
+      }
+      text += decoder.decode(chunk.value, {stream:true});
+    }
+    return JSON.parse(text + decoder.decode());
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 export default {
@@ -59,52 +75,36 @@ export default {
       return json(origin, { ok: false, error: "Method not allowed" }, 405);
     }
 
+    if (env.FORMS_ENABLED !== "true" || !env.CONSENT_VERSION || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID)
+      return json(origin,{ok:false,error:"Submissions closed"},503);
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > 20_000) {
       return json(origin, { ok: false, error: "Request too large" }, 413);
     }
 
+    // Preview pages never deliver to the staff chat, even if a legacy client submits.
+    if (!ALLOWED_ORIGINS.has(origin)) return json(origin, {ok:false, error:"Preview only"}, 403);
+    if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json")
+      return json(origin, {ok:false, error:"JSON required"}, 415);
+    if (!env.SUBMISSIONS_LIMITER) return json(origin, {ok:false, error:"Temporarily unavailable"}, 503);
+    const limit = await env.SUBMISSIONS_LIMITER.limit({key:request.headers.get("CF-Connecting-IP") || "unknown"});
+    if (!limit.success) return json(origin, {ok:false, error:"Please try later"}, 429);
     let data;
-    try {
-      data = await request.json();
-    } catch {
-      return json(origin, { ok: false, error: "Invalid JSON" }, 400);
+    try { data = await readJson(request); }
+    catch (error) { return json(origin, {ok:false,error:"Invalid request"}, error instanceof RangeError ? 413 : 400); }
+    if (!data || typeof data !== "object" || Array.isArray(data)) return json(origin,{ok:false,error:"Invalid request"},400);
+    if (data.website) return json(origin,{ok:true});
+    if (typeof data.contact !== "string" || !data.contact.trim() || data.contact.length > 160)
+      return json(origin,{ok:false,error:"Contact required"},400);
+    for (const [key,max] of Object.entries({name:120,message:1500})) {
+      if (data[key] != null && (typeof data[key] !== "string" || data[key].length > max))
+        return json(origin,{ok:false,error:"Check your request"},400);
     }
-
-    if (data.website) {
-      return json(origin, { ok: true });
-    }
-
-    const name = clean(data.name, 120) || "\u041d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u043e";
-    const contact = clean(data.contact, 160) || "\u041d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d";
-    const message = clean(data.message, 1500);
-    const lang = clean(data.lang, 10) || "unknown";
-    const page = clean(data.page, 300);
-    const userAgent = clean(data.userAgent, 300);
-    const createdAt = clean(data.createdAt, 80) || new Date().toISOString();
-
-    if (message.length < 2) {
-      return json(origin, { ok: false, error: "Message too short" }, 400);
-    }
-
-    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-      return json(origin, { ok: false, error: "Worker is not configured" }, 500);
-    }
-
-    const text =
-`\u041d\u043e\u0432\u0430\u044f \u0437\u0430\u044f\u0432\u043a\u0430 \u0441 \u0441\u0430\u0439\u0442\u0430 Optima Fide
-
-\u0418\u043c\u044f: ${name}
-\u041a\u043e\u043d\u0442\u0430\u043a\u0442: ${contact}
-\u042f\u0437\u044b\u043a: ${lang}
-\u0412\u0440\u0435\u043c\u044f: ${createdAt}
-
-\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435:
-${message}
-
-\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430: ${page}
-Browser: ${userAgent}`;
-
+    if (data.consent !== true || data.consentVersion !== env.CONSENT_VERSION) return json(origin,{ok:false,error:"Permission to reply required"},400);
+    if (!["ro","ru","en"].includes(data.lang)) return json(origin,{ok:false,error:"Invalid language"},400);
+    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID)
+      return json(origin,{ok:false,error:"Temporarily unavailable"},503);
+    const text = ["Optima Fide",data.name?.trim(),data.contact.trim(),data.lang,data.message?.trim(),"Consent: "+env.CONSENT_VERSION+" "+new Date().toISOString()].filter(Boolean).join("\n");
     const telegramUrl = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`;
     const telegramResponse = await fetch(telegramUrl, {
       method: "POST",

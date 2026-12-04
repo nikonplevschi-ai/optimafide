@@ -4,17 +4,8 @@
     if (!section) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const branches = section.querySelectorAll(".tree-branch");
-
-    branches.forEach((path) => {
-      const length = typeof path.getTotalLength === "function" ? path.getTotalLength() : 520;
-      path.style.setProperty("--path-length", `${Math.ceil(length)}`);
-    });
-
-
-
     const showTree = () => {
-      section.classList.add("is-ready", "is-visible");
+      section.classList.add("is-visible");
     };
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -22,6 +13,7 @@
       return;
     }
 
+    section.classList.add("is-ready");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -29,7 +21,7 @@
         observer.unobserve(section);
       });
     }, {
-      threshold: 0.35,
+      threshold: 0.08,
       rootMargin: "0px 0px -10% 0px"
     });
 

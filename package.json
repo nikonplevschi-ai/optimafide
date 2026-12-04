@@ -1,0 +1,1 @@
+{"private":true,"name":"optimafide-site-checks","scripts":{"build:css":"node scripts/build-foundation-css.cjs","check:browser":"node scripts/check-pages.cjs"},"devDependencies":{"@lhci/cli":"0.15.1","axe-core":"4.14.1","playwright":"1.65.1","postcss":"8.5.34"}}

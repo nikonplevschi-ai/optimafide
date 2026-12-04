@@ -783,3 +783,7 @@ html.quiet-contrast a{text-decoration:underline}
 
 .rh-building picture{display:contents}
 @supports (content-visibility:auto){main > .foundation:not(:first-child),main > #contacte,main > #gallery{content-visibility:auto;contain-intrinsic-size:auto 760px}}
+
+.center-page :is(.amenity-icon,.card-mark,.included-card>span,.activity-icon,.step>span){color:#614817;background:#fff7df}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}

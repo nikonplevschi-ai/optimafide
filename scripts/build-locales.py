@@ -52,6 +52,22 @@ def build(lang, center, common, extra):
         link['href']=route(link['data-lang'],center)
         if link['data-lang']==lang:link['aria-current']='page'
         link['class']=['active'] if link['data-lang']==lang else []
+    # Categories and staff contact publication require the owner's written confirmation.
+    headings=page.select('.partner-group')
+    grids=page.select('.partners-grid')
+    for heading in headings:heading.decompose()
+    if grids:
+        for grid in grids[1:]:
+            for card in list(grid.select('.partner-card')):grids[0].append(card.extract())
+            grid.decompose()
+    for contact in page.select('.team-card a[href^="mailto:"],.team-card a[href^="tel:"]'):
+        contact.decompose()
+    for area in page.select('#telegramRequestMessage'):
+        area.attrs.pop('required',None);area.attrs.pop('minlength',None)
+        page.select_one('label[for="telegramRequestMessage"]').string={'ru':'Сообщение (по желанию)','ro':'Mesaj (opțional)','en':'Message (optional)'}[lang]
+    for link in page.select('a[target="_blank"]'):link['rel']='noopener noreferrer'
+    for other,locale in {'ro':'ro_MD','ru':'ru_MD','en':'en_US'}.items():
+        if other!=lang:page.head.append(page.new_tag('meta',property='og:locale:alternate',content=locale))
     for form in page.select('#contactForm,#intakeForm,#telegramRequestForm'):
         note=page.new_tag('p',attrs={'class':'privacy-note'});note.string=NOTICES[lang]
         form.select_one('[type=submit]').insert_before(note)
@@ -63,7 +79,7 @@ def build(lang, center, common, extra):
         trap['autocomplete']='off'
         trap.parent['hidden']=''
     voices=page.select_one('#voices')
-    if voices: voices.clear();voices['hidden']=''
+    if voices: voices.decompose()
     for a in page.select('a[href$="#voices"]'):a['href']=route(lang,True)+'#familie'
     loader=page.select_one('script[src$="/languages.js"]')
     loader['src']=f'/assets/js/locales/{lang}-'+('center' if center else 'fund')+'.js'

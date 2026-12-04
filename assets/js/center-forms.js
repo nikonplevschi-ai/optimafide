@@ -17,7 +17,7 @@
           message: {ro:"Vă rog să mă contactați.",ru:"Прошу связаться со мной.",en:"Please contact me."}[currentLang],
           website: ""
         });
-        note.textContent = translations[currentLang].formSuccess;
+        note.textContent = liveForms ? translations[currentLang].formSuccess : previewNote;
         form.reset();
       } catch {
         note.innerHTML = translations[currentLang].telegramFormError;
@@ -36,13 +36,13 @@
 
       const data = new FormData(form);
       const website = String(data.get("website") || "").trim();
-      const message = String(data.get("message") || "").trim();
+      const message = String(data.get("message") || "").trim() || translations[currentLang].formDefaultMessage;
       if (message.length < 2) {
         form.querySelector('[name="message"]').focus();
         return;
       }
       if (website) {
-        telegramRequestNote.textContent = translations[currentLang].telegramFormSuccess;
+        telegramRequestNote.textContent = liveForms ? translations[currentLang].telegramFormSuccess : previewNote;
         form.reset();
         return;
       }
@@ -57,7 +57,7 @@
           message,
           website
         });
-        telegramRequestNote.textContent = translations[currentLang].telegramFormSuccess;
+        telegramRequestNote.textContent = liveForms ? translations[currentLang].telegramFormSuccess : previewNote;
         form.reset();
       } catch {
         telegramRequestNote.innerHTML = translations[currentLang].telegramFormError;

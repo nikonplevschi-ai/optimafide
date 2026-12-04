@@ -372,10 +372,12 @@ const languageLinks = document.querySelectorAll("[data-lang]");
           cards.forEach((card) => {
             card.classList.remove("is-active", "is-prev", "is-next", "is-far-prev", "is-far-next");
             card.setAttribute("aria-hidden", "true");
+            card.inert = true;
           });
 
           cards[activeIndex]?.classList.add("is-active");
           cards[activeIndex]?.removeAttribute("aria-hidden");
+          cards[activeIndex].inert = false;
           cards[normalize(activeIndex - 1)]?.classList.add("is-prev");
           cards[normalize(activeIndex + 1)]?.classList.add("is-next");
 
@@ -471,10 +473,12 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         slides.forEach((slide) => {
           slide.classList.remove("is-active", "is-prev", "is-next", "is-far-prev", "is-far-next");
           slide.setAttribute("aria-hidden", "true");
+          slide.inert = true;
         });
 
         slides[activeIndex]?.classList.add("is-active");
         slides[activeIndex]?.removeAttribute("aria-hidden");
+        slides[activeIndex].inert = false;
         slides[normalize(activeIndex - 1)]?.classList.add("is-prev");
         slides[normalize(activeIndex + 1)]?.classList.add("is-next");
 
@@ -598,7 +602,11 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       return `${prefix}%0A${[...data.entries()].map(([k, v]) => `${k}: ${v}`).join("%0A")}`;
     }
 
+    const liveForms = location.hostname === "optimafide.pages.dev";
+    const previewNote = {ro:"Previzualizare: formular verificat. Mesajul nu a fost trimis.",ru:"Предпросмотр: форма проверена. Сообщение не отправлено.",en:"Preview: form checked. Your message was not sent."}[currentLang];
     async function sendTelegramRequest(payload) {
+      if (!liveForms) return;
+
       const response = await fetch(TELEGRAM_WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -634,7 +642,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
           message: translations[currentLang][data.get("topic")] + ": " + (String(data.get("message") || "").trim() || translations[currentLang].formDefaultMessage),
           website: ""
         });
-        formNote.textContent = translations[currentLang].formSuccess;
+        formNote.textContent = liveForms ? translations[currentLang].formSuccess : previewNote;
         contactForm.reset();
       } catch {
         formNote.innerHTML = translations[currentLang].telegramFormError;
@@ -1044,8 +1052,11 @@ document.getElementById("copyCard").addEventListener("click", async event => {
   } catch { status.textContent = translations[currentLang].rhCopyManual; }
 });
 document.querySelectorAll("[data-reading]").forEach(button => {
+  const key = "quiet-" + button.dataset.reading;
+  try { if (localStorage.getItem(key) === "true") {document.documentElement.classList.add(key); button.setAttribute("aria-pressed","true");} } catch {}
   button.addEventListener("click", () => {
-    const active = document.documentElement.classList.toggle("quiet-" + button.dataset.reading);
+    const active = document.documentElement.classList.toggle(key);
+    try { localStorage.setItem(key,String(active)); } catch {}
     button.setAttribute("aria-pressed", String(active));
   });
 });

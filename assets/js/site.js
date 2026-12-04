@@ -1566,6 +1566,9 @@
     Object.assign(translations.ro, {"reachTitle": "Suntem mereu aproape", "reachAccent": "Fiecare întâlnire începe cu o conversație", "reachForm": "Scrieți-ne", "reachTopic": "Tema mesajului", "reachContact": "Telefon, e-mail sau mesagerie", "reachMap": "Cum ne găsiți", "reachAddress": "Adresa fundației", "reachRehab": "Descoperiți programul rezidențial, sprijinul pentru familie și consultațiile.", "reachCentre": "Centrul de recuperare", "reachInvalid": "Verificați câmpurile obligatorii și acordul de contact.", "reachTopic0": "Ajutor social", "reachTopic1": "Recuperare și consultații", "reachTopic2": "Cooperare internațională", "reachTopic3": "Propunere de proiect", "reachTopic4": "Voluntariat", "reachTopic5": "Donații", "reachTopic6": "Alte întrebări"});
     Object.assign(translations.ru, {"reachTitle": "Мы всегда рядом", "reachAccent": "Каждая встреча начинается с разговора", "reachForm": "Напишите нам", "reachTopic": "Тема обращения", "reachContact": "Телефон, почта или мессенджер", "reachMap": "Как нас найти", "reachAddress": "Адрес фонда", "reachRehab": "Откройте программу центра, поддержку для семьи и консультации.", "reachCentre": "Реабилитационный центр", "reachInvalid": "Проверьте обязательные поля и согласие на обратную связь.", "reachTopic0": "Социальная помощь", "reachTopic1": "Реабилитация и консультация", "reachTopic2": "Международное сотрудничество", "reachTopic3": "Предложение проекта", "reachTopic4": "Волонтёрство", "reachTopic5": "Благотворительность", "reachTopic6": "Другие вопросы"});
     Object.assign(translations.en, {"reachTitle": "We’re always here", "reachAccent": "Every meeting starts with a conversation", "reachForm": "Write to us", "reachTopic": "Enquiry topic", "reachContact": "Phone, email or messaging account", "reachMap": "How to find us", "reachAddress": "Foundation address", "reachRehab": "Explore the residential programme, family support and consultations.", "reachCentre": "Recovery centre", "reachInvalid": "Check the required fields and consent to be contacted.", "reachTopic0": "Social assistance", "reachTopic1": "Recovery and consultations", "reachTopic2": "International cooperation", "reachTopic3": "Project proposal", "reachTopic4": "Volunteering", "reachTopic5": "Charitable giving", "reachTopic6": "Other questions"});
+    Object.assign(translations.ro, {"quietVoice1": "Uneori, o viață nouă începe", "quietVoice2": "cu o singură conversație."});
+    Object.assign(translations.ru, {"quietVoice1": "Иногда новая жизнь начинается", "quietVoice2": "с одного разговора."});
+    Object.assign(translations.en, {"quietVoice1": "Sometimes a new life begins", "quietVoice2": "with a single conversation."});
     let currentLang = "ro";
     try { currentLang = localStorage.getItem("optimaLang") || "ro"; } catch {}
     const requestedLanguage = new URLSearchParams(location.search).get("lang");
@@ -2406,6 +2409,7 @@
         try {
           await navigator.clipboard.writeText([panel.querySelector("summary span").textContent, ...rows].join("\n"));
           status.textContent = translations[currentLang].copied;
+          status.classList.add("copy-confirmed");
         } catch { status.textContent = translations[currentLang].rhCopyManual; }
       });
     });
@@ -2857,14 +2861,6 @@
       standardCounters.forEach((counter) => counterObserver.observe(counter));
     })();
 
-    const heroSection = document.getElementById("home");
-    if (heroSection && "IntersectionObserver" in window) {
-      const heroObserver = new IntersectionObserver(([entry]) => {
-        document.body.classList.toggle("hero-visible", entry.isIntersecting);
-      }, { threshold: .08 });
-      heroObserver.observe(heroSection);
-    }
-
     function openActivity() {
       const match = /^#activity-(10|[1-9])$/.exec(location.hash);
       if (!match) return;
@@ -2873,6 +2869,10 @@
     }
     window.addEventListener("hashchange", openActivity);
     setLanguage(currentLang);
+    const signature = document.querySelector(".signature-lock");
+    signature.querySelector('[lang="' + currentLang + '"]')?.classList.add("active-intro");
+    signature.classList.add("intro");
+    setTimeout(() => signature.classList.remove("intro"), 2600);
     openActivity();
 
 const projectFilters = document.getElementById("projectFilters");

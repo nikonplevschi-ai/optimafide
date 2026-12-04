@@ -68,6 +68,29 @@ def build(lang, center, common, extra):
     for link in page.select('a[target="_blank"]'):link['rel']='noopener noreferrer'
     for other,locale in {'ro':'ro_MD','ru':'ru_MD','en':'en_US'}.items():
         if other!=lang:page.head.append(page.new_tag('meta',property='og:locale:alternate',content=locale))
+    page.select_one('link[href="/assets/fonts/fonts.css"]')['href']='/assets/fonts/site-fonts.css'
+    preload=page.select_one('link[as=font]')
+    if preload:preload.decompose()
+    for form in page.select('#contactForm,#intakeForm,#telegramRequestForm'):
+        for optional in form.select('[name=name],textarea'):
+            optional.attrs.pop('required',None)
+            optional.attrs.pop('minlength',None)
+        contact=form.select_one('[name=phone],[name=contact]')
+        contact['required']=''
+        if contact.get('id')=='telegramRequestContact':
+            page.select_one('label[for=telegramRequestContact]').string={'ru':'Контакт для ответа','ro':'Contact pentru răspuns','en':'Contact for a reply'}[lang]
+        consent=form.select_one('[type=checkbox]')
+        if consent is None:
+            label=page.new_tag('label',attrs={'class':'consent'})
+            consent=page.new_tag('input',type='checkbox')
+            label.append(consent);label.append(words['socialConsent'])
+            form.select_one('[type=submit]').insert_before(label)
+        consent['name']='consent';consent['required']=''
+    qiwi=page.select_one('[data-i18n=donationQiwiText]')
+    if qiwi:
+        qiwi.string={'ru':'Доступность оплаты через QIWI уточняйте у фонда.','ro':'Verificați disponibilitatea plății prin QIWI cu fundația.','en':'Please check QIWI payment availability with the foundation.'}[lang]
+        if not json.loads((ROOT/'templates/settings.json').read_text())['showQiwi']:
+            qiwi.find_parent('article').decompose()
     for form in page.select('#contactForm,#intakeForm,#telegramRequestForm'):
         note=page.new_tag('p',attrs={'class':'privacy-note'});note.string=NOTICES[lang]
         form.select_one('[type=submit]').insert_before(note)
@@ -101,8 +124,11 @@ extra_source=(ROOT/'assets/js/center-languages.js').read_text(encoding='utf8')
 for lang in LANGS:
     extra=json.loads(re.search(r'Object.assign\(translations\.'+lang+r', (.*?)\);',extra_source,re.S)[1])
     for center in (False,True):build(lang,center,common[lang],extra)
-urls=''.join('<url><loc>'+HOST+route(lang,center)+'</loc></url>\n' for lang in LANGS for center in (False,True))
-save(ROOT/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
+urls=[]
+for center in (False,True):
+    alternatives=''.join('<xhtml:link rel="alternate" hreflang="'+other+'" href="'+HOST+route(other if other in LANGS else 'ro',center)+'"/>' for other in (*LANGS,'x-default'))
+    urls.extend('<url><loc>'+HOST+route(lang,center)+'</loc>'+alternatives+'</url>' for lang in LANGS)
+save(ROOT/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(urls)+'</urlset>')
 
 # Only the exact compatibility scripts emitted above may execute inline.
 import hashlib, base64

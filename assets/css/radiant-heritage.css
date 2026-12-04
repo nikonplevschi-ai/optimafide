@@ -792,3 +792,5 @@ html.quiet-contrast a{text-decoration:underline}
 .currency-tabs{display:flex;gap:.5rem;margin:1rem 0}
 .currency-tabs button{background:#faf7ed;color:#263c35;border:1px solid #b89e64;border-radius:2rem;min-height:44px;padding:.35rem 1.25rem;font:inherit}
 .currency-tabs [aria-selected=true]{background:#efd394;color:#182e28}
+
+.quiet-larger .footer-column{min-inline-size:0}.quiet-larger .footer-column h2{overflow-wrap:anywhere}

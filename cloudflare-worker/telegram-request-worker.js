@@ -92,15 +92,17 @@ export default {
     catch (error) { return json(origin, {ok:false,error:"Invalid request"}, error instanceof RangeError ? 413 : 400); }
     if (!data || typeof data !== "object" || Array.isArray(data)) return json(origin,{ok:false,error:"Invalid request"},400);
     if (data.website) return json(origin,{ok:true});
-    const fields = {name:120,contact:160,message:1500};
-    for (const [key,max] of Object.entries(fields)) {
-      if (typeof data[key] !== "string" || !data[key].trim() || data[key].length > max)
+    if (typeof data.contact !== "string" || !data.contact.trim() || data.contact.length > 160)
+      return json(origin,{ok:false,error:"Contact required"},400);
+    for (const [key,max] of Object.entries({name:120,message:1500})) {
+      if (data[key] != null && (typeof data[key] !== "string" || data[key].length > max))
         return json(origin,{ok:false,error:"Check your request"},400);
     }
+    if (data.consent !== true) return json(origin,{ok:false,error:"Permission to reply required"},400);
     if (!["ro","ru","en"].includes(data.lang)) return json(origin,{ok:false,error:"Invalid language"},400);
     if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID)
       return json(origin,{ok:false,error:"Temporarily unavailable"},503);
-    const text = ["Optima Fide",data.name.trim(),data.contact.trim(),data.lang,data.message.trim()].join("\n");
+    const text = ["Optima Fide",data.name?.trim(),data.contact.trim(),data.lang,data.message?.trim()].filter(Boolean).join("\n");
     const telegramUrl = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`;
     const telegramResponse = await fetch(telegramUrl, {
       method: "POST",

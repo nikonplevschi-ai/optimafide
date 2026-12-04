@@ -680,6 +680,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       formNote.textContent = "";
       try {
         await sendTelegramRequest({
+          consent: data.get("consent") === "on",
           name: String(data.get("name") || "").trim(),
           contact: String(data.get("phone") || "").trim(),
           message: translations[currentLang][data.get("topic")] + ": " + (String(data.get("message") || "").trim() || translations[currentLang].formDefaultMessage),

@@ -572,6 +572,7 @@ main h3, .foundation h3, .story-point h3, .day-moment h3 { font-family:var(--fon
 @media(prefers-reduced-motion:reduce) { .language-turn { display:none; } }
 /* The header overlays the same scene as the house. */
 body .site-header { position:absolute; top:0; background:transparent; box-shadow:none; border:0; backdrop-filter:none; }
+.site-header .container.nav {flex-wrap:wrap}
 .site-header .container.nav,.site-header .nav-links:not(.open) { background:transparent; box-shadow:none; border:0; }
 .site-header .brand strong,.site-header .header-phone { color:#fffaf0; }
 .site-header .brand-emblem { background:none; padding:0; border:0; box-shadow:none; }

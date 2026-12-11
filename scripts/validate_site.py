@@ -44,8 +44,15 @@ def main() -> int:
         css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
         html += css.replace("../", "assets/")
         html += (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
+        # Translations live in separate locale files since the i18n split.
+        for script in sorted((ROOT / "assets/js").glob("languages.js")) + sorted(
+            (ROOT / "assets/js/locales").glob("*.js")
+        ):
+            html += script.read_text(encoding="utf-8")
         for ref in sorted(local_refs(html)):
-            if not (ROOT / ref).exists():
+            # Site paths are root-relative ("/assets/..."); resolve them from
+            # the project root instead of the filesystem root.
+            if not (ROOT / ref.lstrip("/")).exists():
                 errors.append(f"missing referenced file: {ref}")
 
         for lang in ('"ro":', '"ru":', '"en":'):
@@ -68,7 +75,9 @@ def main() -> int:
             'direction8Detail:',
             'direction10ImageAlt:',
         ):
-            if required_direction_marker not in html:
+            # Locale files are JSON-style ("key":), older inline blocks were key:.
+            quoted = '"' + required_direction_marker.replace(":", '":')
+            if required_direction_marker not in html and quoted not in html:
                 errors.append(f"missing directions update marker: {required_direction_marker}")
 
         for required in (

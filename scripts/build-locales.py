@@ -76,6 +76,8 @@ def build(lang, center, common, extra):
             for card in list(grid.select('.partner-card')):grids[0].append(card.extract())
             grid.decompose()
     for contact in page.select('.team-card a[href^="mailto:"],.team-card a[href^="tel:"]'):
+        # Contacts the owner has explicitly approved for publication stay visible.
+        if contact.find_parent(attrs={'data-contact-approved':True}):continue
         contact.decompose()
     for area in page.select('#telegramRequestMessage'):
         area.attrs.pop('required',None);area.attrs.pop('minlength',None)

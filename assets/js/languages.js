@@ -437,7 +437,11 @@ const translations = {
   "otherPartners": "Alte organizații partenere",
   "routeCopy": "Copiază adresa",
   "teamRoleIrina": "Contabilă",
-  "socialConsent": "Sunt de acord să fiu contactat în legătură cu cererea mea."
+  "socialConsent": "Sunt de acord să fiu contactat în legătură cu cererea mea.",
+  "teamVictoriaName": "Victoria Frunza",
+  "teamRoleVictoria": "Asistent social și administrator al Centrului multifuncțional din Goianul Nou",
+  "teamFunctionVictoria": "Oferă asistență socială participanților și familiilor și coordonează activitatea administrativă a centrului.",
+  "bankCurrency": "Valuta contului"
  },
  "ru": {
   "brandSub": "Благотворительный фонд",
@@ -877,7 +881,11 @@ const translations = {
   "otherPartners": "Другие партнёрские организации",
   "routeCopy": "Скопировать адрес",
   "teamRoleIrina": "Бухгалтер",
-  "socialConsent": "Я согласен на обратную связь по моему обращению."
+  "socialConsent": "Я согласен на обратную связь по моему обращению.",
+  "teamVictoriaName": "Виктория Фрунза",
+  "teamRoleVictoria": "Социальный ассистент и администратор многофункционального центра в Гоянул Ноу",
+  "teamFunctionVictoria": "Оказывает социальную помощь участникам и их семьям и координирует административную работу центра.",
+  "bankCurrency": "Валюта счёта"
  },
  "en": {
   "brandSub": "Charitable foundation",
@@ -1317,6 +1325,10 @@ const translations = {
   "otherPartners": "Other partner organisations",
   "routeCopy": "Copy address",
   "teamRoleIrina": "Accountant",
-  "socialConsent": "I agree to be contacted about my request."
+  "socialConsent": "I agree to be contacted about my request.",
+  "teamVictoriaName": "Victoria Frunza",
+  "teamRoleVictoria": "Social assistant and administrator of the multifunctional center in Goianul Nou",
+  "teamFunctionVictoria": "Provides social assistance to participants and families and coordinates the administrative work of the center.",
+  "bankCurrency": "Account currency"
  }
 };

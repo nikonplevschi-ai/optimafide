@@ -50,7 +50,7 @@ async function mountRoute(canvas,google,toggle) {
   const bounds=[[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1]))],[Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]];
   const attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   const arrow=()=>{const el=document.createElement('div');el.className='route-vehicle';el.innerHTML='<svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M15 2 27 28 15 22 3 28Z" fill="#19634d" stroke="#e4c078" stroke-width="2"/></svg>';return el;};
-  const logo=()=>{const img=document.createElement('img');img.className='route-destination';img.src='/assets/icons/foundation-logo.webp';img.alt=words[5];return img;};
+  const logo=()=>{const img=document.createElement('img');img.className='route-destination';img.src='/assets/icons/app-512-any.png';img.alt=words[5];return img;};
   let view,metres=0,heading=0,following=true,running=false,last=0,frame=0,arrived=false;
   const country=[[26.60,45.46],[30.17,48.50]];
   let introduction=0, started=false, resumeApproach=false;

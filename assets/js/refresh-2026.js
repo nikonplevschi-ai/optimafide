@@ -145,22 +145,43 @@
       .filter(el => !el.closest(skip) && !el.closest(".section-head .section-head"));
     const unique = heads.filter(el => !heads.some(other => other !== el && other.contains(el)));
     const media = [...document.querySelectorAll("main section img, main section video")]
-      .filter(el => !el.closest(skip) && !el.closest(".partner-card, .team-card, .directions-card, .tourism-card, .route-arrival, #routeCanvas, .reach-map-heading, button, .rh-method-symbol") && el.getBoundingClientRect().width > 160);
+      .filter(el => !el.closest(skip) && !el.closest(".partner-card, .team-card, .directions-card, .tourism-card, .route-arrival, #routeCanvas, .reach-map-heading, button, .rh-method-symbol, .reach, #contacte") && el.getBoundingClientRect().width > 160);
     const items = [...unique.map(el => [el, "of-rv-head"]), ...media.map(el => [el, "of-rv-media"])]
       .filter(([el]) => el.getBoundingClientRect().top > innerHeight * .9);
     items.forEach(([el, kind]) => el.classList.add("of-rv", kind));
+    /* A hidden photo is never fetched by lazy loading, so photos are watched through
+       their frame: when the frame comes near, the photo is loaded, then uncovered. */
+    const watched = new Map();
+    const finish = el => setTimeout(() => { el.classList.remove("of-rv", "of-rv-in", "of-rv-head", "of-rv-media"); el.style.removeProperty("--of-d"); }, 1900);
+    const reveal = (el, delay) => {
+      el.style.setProperty("--of-d", delay + "ms");
+      requestAnimationFrame(() => el.classList.add("of-rv-in"));
+      finish(el);
+    };
     const io = new IntersectionObserver(entries => {
       let order = 0;
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        const el = entry.target;
-        io.unobserve(el);
-        el.style.setProperty("--of-d", Math.min(order++, 4) * 80 + "ms");
-        requestAnimationFrame(() => el.classList.add("of-rv-in"));
-        setTimeout(() => { el.classList.remove("of-rv", "of-rv-in", "of-rv-head", "of-rv-media"); el.style.removeProperty("--of-d"); }, 1900);
+        const el = watched.get(entry.target) || entry.target;
+        io.unobserve(entry.target);
+        const delay = Math.min(order++, 4) * 80;
+        if (el.tagName === "IMG") {
+          el.loading = "eager";
+          const go = () => reveal(el, delay);
+          if (el.complete && el.naturalWidth) go();
+          else {
+            el.addEventListener("load", go, { once: true });
+            el.addEventListener("error", go, { once: true });
+            setTimeout(go, 2500);
+          }
+        } else reveal(el, delay);
       });
     }, { threshold: .15, rootMargin: "0px 0px -6% 0px" });
-    items.forEach(([el]) => io.observe(el));
+    items.forEach(([el, kind]) => {
+      const target = kind === "of-rv-media" && el.parentElement ? el.parentElement : el;
+      watched.set(target, el);
+      io.observe(target);
+    });
 
     const hero = document.querySelector(".foundation #home");
     if (hero && matchMedia("(min-width: 861px)").matches) {

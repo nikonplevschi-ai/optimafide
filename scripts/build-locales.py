@@ -63,6 +63,9 @@ def build(lang, center, common, extra):
             elif value.startswith('center.html'):node[attr]=route(lang,True)+value[len('center.html'):]
             elif value.startswith('./'):node[attr]=route(lang,False)+value[2:]
             elif value and not value.startswith(('/','#','?')) and not urlsplit(value).scheme:node[attr]='/'+value
+    for link in page.select('[data-page-link]'):
+        # Links to standalone pages (directions, Weekend Together) stay in the page's language.
+        link['href']=route(lang,False)+link['data-page-link']
     for link in page.select('[data-lang]'):
         link['href']=route(link['data-lang'],center)
         if link['data-lang']==lang:link['aria-current']='page'
@@ -291,3 +294,7 @@ save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n")
 
 from offline_build import build_offline_worker
 build_offline_worker()
+
+# Standalone pages for each area of work and for Weekend Together.
+from build_pages import build_pages
+build_pages()

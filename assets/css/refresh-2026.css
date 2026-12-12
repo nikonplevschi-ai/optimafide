@@ -889,3 +889,12 @@ body { container-type: inline-size; }
   .foundation #home .of-hero-stats dt { font-size: clamp(2.3rem, 3cqw, 2.9rem); }
   .foundation #home .of-hero-stats dd { font-size: 12px; margin-top: 6px; }
 }
+
+/* ---------- 18. Menu highlight: one calm glide ---------- */
+.site-header .rh-nav-pill {
+  transition: transform .6s cubic-bezier(.22,.61,.36,1), width .6s cubic-bezier(.22,.61,.36,1), height .6s cubic-bezier(.22,.61,.36,1);
+  will-change: transform, width;
+  box-shadow: 0 4px 14px -6px rgba(201,163,90,.6);
+}
+.site-header .nav-links a { transition: color .45s ease .08s; }
+@media (prefers-reduced-motion: reduce) { .site-header .rh-nav-pill { transition: none; } }

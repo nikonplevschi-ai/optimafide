@@ -839,6 +839,13 @@ body { container-type: inline-size; }
 }
 
 /* ---------- 16. Hero figures: engraved gold numerals ---------- */
+/* The compact site fonts drop lining figures; the full Cormorant italic has them.
+   Loaded for digits only, so it adds little weight. */
+@font-face {
+  font-family: "OF Figures"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+  unicode-range: U+0020, U+0030-0039, U+00A0, U+202F;
+}
 .foundation #home .of-hero-stats {
   display: flex; flex-wrap: nowrap; gap: 0; padding: 22px 0 0; margin-top: clamp(26px, 3cqw, 40px);
   border-top: 1px solid rgba(154,115,48,.3);
@@ -850,7 +857,7 @@ body { container-type: inline-size; }
   background: linear-gradient(180deg, transparent, rgba(185,140,55,.65), transparent);
 }
 .foundation #home .of-hero-stats dt {
-  font: italic 600 clamp(2.9rem, 4cqw, 3.9rem)/.95 "Cormorant Garamond", Georgia, serif;
+  font: italic 600 clamp(2.9rem, 4cqw, 3.9rem)/.95 "OF Figures", "Cormorant Garamond", Georgia, serif;
   font-feature-settings: "lnum" 1, "tnum" 1; font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -.01em;
   background: linear-gradient(175deg, #dcae4c 0%, #b07a1c 50%, #7a5210 100%);
@@ -866,4 +873,19 @@ body { container-type: inline-size; }
   .foundation #home .of-hero-stats > div { padding: 0 10px; }
   .foundation #home .of-hero-stats dt { font-size: clamp(2.5rem, 11cqw, 3rem); }
   .foundation #home .of-hero-stats dd { font-size: 11px; letter-spacing: .1em; }
+}
+
+/* ---------- 17. First screen fits one view on a desktop monitor ---------- */
+@media (min-width: 861px) {
+  .foundation #home.rh-hero { padding-top: clamp(96px, 7.5cqw, 118px); padding-bottom: clamp(48px, 4cqw, 70px); }
+  .foundation #home .rh-over { margin-bottom: 10px; }
+  .foundation #home h1 { font-size: clamp(3.2rem, 5cqw, 4.6rem); line-height: 1.02; }
+  .foundation #home .rh-script { font-size: clamp(1.6rem, 2.1cqw, 2.1rem); margin: 10px 0 8px; }
+  .foundation #home .rh-hero-copy { font-size: 16.5px; line-height: 1.6; margin: 8px 0 20px; max-width: 32rem; }
+  .foundation #home .rh-actions { gap: 10px; }
+  .foundation #home .rh-btn { font-size: 14.5px; padding: .7em 1.25em; }
+  .foundation #home .rh-hero-grid > div { max-width: min(36rem, 44%); }
+  .foundation #home .of-hero-stats { margin-top: 22px; padding-top: 16px; }
+  .foundation #home .of-hero-stats dt { font-size: clamp(2.3rem, 3cqw, 2.9rem); }
+  .foundation #home .of-hero-stats dd { font-size: 12px; margin-top: 6px; }
 }

@@ -46,7 +46,7 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 }
 .site-header .signature-lock { text-align: left; gap: 3px; }
 .site-header .signature-name {
-  font: 600 clamp(25px,1.9vw,31px)/1 "Cormorant Garamond",Georgia,serif;
+  font: 600 clamp(25px,1.9cqw,31px)/1 "Cormorant Garamond",Georgia,serif;
   letter-spacing: .085em; color: #fffaf0;
 }
 .site-header .signature-name b { --signature-ink: #fffaf0; color: #fffaf0; }
@@ -78,8 +78,10 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 
 .foundation #home.rh-hero {
   position: relative; display: block; overflow: hidden; isolation: isolate;
-  min-height: clamp(620px, 47vw, 900px);
-  padding: clamp(120px, 10vw, 160px) 0 clamp(80px, 7vw, 120px);
+  /* The first screen grows with the photo, so the building is always whole. */
+  min-height: max(620px, calc(min(66cqw, calc(100cqw - 300px), calc((100vh / var(--of-z, 1) - 90px) * 1.41)) * .71 + 70px));
+  display: flex; align-items: center;
+  padding: clamp(110px, 8cqw, 150px) 0 clamp(70px, 6cqw, 110px);
   background:
     radial-gradient(70% 90% at 10% 40%, #fffdf8 0%, rgba(255,253,248,0) 70%),
     linear-gradient(115deg, #fbf7ee 0%, #f5eddd 55%, #eee3cc 100%);
@@ -92,7 +94,7 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 }
 .foundation #home .rh-building {
   position: absolute; z-index: -1; inset: auto 0 0 auto;
-  width: min(68%, calc(100% - 300px), 1120px); height: auto; max-width: none;
+  width: min(66cqw, calc(100cqw - 300px), calc((100vh / var(--of-z, 1) - 90px) * 1.41)); height: auto; max-width: none;
   margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none;
   display: block; overflow: visible;
 }
@@ -108,16 +110,17 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 }
 .foundation #home .rh-wrap {
   position: relative; z-index: 1;
-  width: min(1360px, calc(100% - 48px)); max-width: none; margin-inline: auto;
+  /* Text aligns with the logo edge on every screen width. */
+  width: calc(100% - 2 * clamp(24px, 3.2cqw, 96px)); max-width: none; margin-inline: auto;
 }
 .foundation #home .rh-hero-grid { display: block; padding: 0; }
-.foundation #home .rh-hero-grid > div { max-width: min(40rem, 46%); }
+.foundation #home .rh-hero-grid > div { max-width: min(46rem, 44%); }
 
 /* Headline: big and bright, with the gold handwritten accents. */
 .foundation #home .rh-over { color: #9a7330; letter-spacing: .22em; font-size: 12px; }
 .foundation #home h1 {
   color: var(--of-navy);
-  font-size: clamp(3.4rem, 7vw, 7rem); line-height: 1.02; letter-spacing: -.03em;
+  font-size: clamp(3.4rem, 7cqw, 7rem); line-height: 1.02; letter-spacing: -.03em;
   text-shadow: 0 1px 0 rgba(255,255,255,.6);
 }
 .foundation #home h1 em, .foundation #home .rh-gold {
@@ -129,10 +132,10 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 .foundation #home h1 em::after { background: linear-gradient(90deg, #c9a35a, rgba(201,163,90,0)); height: 2px; }
 .foundation #home .rh-script {
   color: #b07d22;
-  font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.15; margin: 14px 0 10px;
+  font-size: clamp(2rem, 3.4cqw, 3.1rem); line-height: 1.15; margin: 14px 0 10px;
   text-shadow: 0 1px 0 rgba(255,255,255,.7);
 }
-.foundation #home .rh-hero-copy { color: #33454f; font-size: clamp(17px, 1.25vw, 19px); }
+.foundation #home .rh-hero-copy { color: #33454f; font-size: clamp(17px, 1.25cqw, 19px); }
 .foundation #home .rh-outline {
   color: var(--of-navy); border-color: rgba(20,47,81,.45); background: rgba(255,255,255,.6);
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
@@ -159,8 +162,8 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
   }
-  .foundation #home h1 { font-size: clamp(2.9rem, 12vw, 4.4rem); }
-  .foundation #home .rh-script { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+  .foundation #home h1 { font-size: clamp(2.9rem, 12cqw, 4.4rem); }
+  .foundation #home .rh-script { font-size: clamp(1.7rem, 7cqw, 2.3rem); }
 }
 @media (max-width: 560px) {
   .foundation #home.rh-hero { padding-top: 88px; }
@@ -277,7 +280,7 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
   margin: 18px auto 10px;
 }
 .rh-give .rh-give-method { padding: 26px 24px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.rh-give .rh-give-method h3 { font-size: clamp(1.5rem,2.2vw,1.9rem); margin: 0; }
+.rh-give .rh-give-method h3 { font-size: clamp(1.5rem,2.2cqw,1.9rem); margin: 0; }
 .rh-give .rh-give-method p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
 .rh-give .rh-give-method .rh-gold-action { margin-top: auto; }
 
@@ -297,7 +300,7 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
   box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 24px 48px -20px rgba(0,0,0,.45);
 }
 #donatii details.bank-details > summary { display: none; }
-#donatii .bank-body { background: transparent; border-top: 0; display: block; padding: 10px clamp(16px,3vw,28px) 22px; }
+#donatii .bank-body { background: transparent; border-top: 0; display: block; padding: 10px clamp(16px,3cqw,28px) 22px; }
 #donatii .bank-row {
   display: grid; grid-template-columns: minmax(0,1fr) auto;
   align-items: center; gap: 4px 16px;
@@ -314,11 +317,11 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
   user-select: all; -webkit-user-select: all;
 }
 #donatii .bank-row.is-code > strong {
-  font: 600 clamp(16px,2.1vw,20px)/1.35 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font: 600 clamp(16px,2.1cqw,20px)/1.35 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   letter-spacing: .04em; color: #0f2747;
 }
 #donatii .bank-row.is-iban { background: linear-gradient(90deg,rgba(233,207,149,.18),transparent 70%); margin-inline: -12px; padding-inline: 12px; border-radius: 12px; border-bottom-color: transparent; }
-#donatii .bank-row.is-iban > strong { font-size: clamp(17px,2.4vw,23px); }
+#donatii .bank-row.is-iban > strong { font-size: clamp(17px,2.4cqw,23px); }
 
 .of-copy {
   display: inline-flex; align-items: center; gap: 6px;
@@ -417,13 +420,13 @@ body.center-page .site-header { position: sticky; top: 0; }
 /* ---------- 8. First screen: line reveal, figures, reading progress ---------- */
 
 .foundation #home .of-hero-stats {
-  display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 44px);
-  margin: clamp(26px, 3vw, 40px) 0 0; padding: 20px 0 0;
+  display: flex; flex-wrap: wrap; gap: clamp(18px, 3cqw, 44px);
+  margin: clamp(26px, 3cqw, 40px) 0 0; padding: 20px 0 0;
   border-top: 1px solid rgba(154,115,48,.28);
 }
 .foundation #home .of-hero-stats div { min-width: 0; }
 .foundation #home .of-hero-stats dt {
-  font: 700 clamp(1.7rem, 2.4vw, 2.3rem)/1 Manrope, Arial, sans-serif; letter-spacing: -.02em;
+  font: 700 clamp(1.7rem, 2.4cqw, 2.3rem)/1 Manrope, Arial, sans-serif; letter-spacing: -.02em;
   color: var(--of-navy); font-variant-numeric: lining-nums tabular-nums;
 }
 .foundation #home .of-hero-stats dd {
@@ -499,7 +502,7 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
   position: relative; overflow: hidden; isolation: isolate;
   min-height: clamp(460px, 62vh, 720px);
   display: flex; align-items: flex-end;
-  padding: 130px max(24px, calc((100% - 1240px) / 2)) clamp(40px, 5vw, 72px);
+  padding: 130px max(24px, calc((100% - 1240px) / 2)) clamp(40px, 5cqw, 72px);
   color: #fffaf0; background: var(--of-dark);
 }
 .of-sub-media { position: absolute; inset: 0; z-index: -1; margin: 0; }
@@ -512,7 +515,7 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 .of-sub-hero-copy { max-width: 52rem; }
 .of-sub-hero .rh-over { color: #f6dda1; font: 800 12px/1.4 Manrope, sans-serif; letter-spacing: .2em; text-transform: uppercase; margin: 18px 0 12px; }
 .of-sub-hero h1 {
-  margin: 0; color: #fff; font: 600 clamp(2.6rem, 5.5vw, 5rem)/1.04 "Cormorant Garamond", Georgia, serif; letter-spacing: -.02em;
+  margin: 0; color: #fff; font: 600 clamp(2.6rem, 5.5cqw, 5rem)/1.04 "Cormorant Garamond", Georgia, serif; letter-spacing: -.02em;
   text-shadow: 0 2px 24px rgba(0,0,0,.25);
 }
 .of-back {
@@ -524,12 +527,12 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 }
 .of-back:hover { background: rgba(255,255,255,.26); }
 .of-sub-body {
-  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: clamp(24px, 4vw, 64px);
-  width: min(1240px, calc(100% - 48px)); margin: clamp(40px, 6vw, 84px) auto;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: clamp(24px, 4cqw, 64px);
+  width: min(1240px, calc(100% - 48px)); margin: clamp(40px, 6cqw, 84px) auto;
   align-items: start;
 }
-.of-sub-text p { margin: 0 0 1.1em; color: #33454f; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.7; max-width: 62ch; }
-.of-sub-text .of-sub-lead { color: var(--of-navy); font: 500 clamp(1.5rem, 2.4vw, 2.1rem)/1.35 "Cormorant Garamond", Georgia, serif; }
+.of-sub-text p { margin: 0 0 1.1em; color: #33454f; font-size: clamp(17px, 1.3cqw, 19px); line-height: 1.7; max-width: 62ch; }
+.of-sub-text .of-sub-lead { color: var(--of-navy); font: 500 clamp(1.5rem, 2.4cqw, 2.1rem)/1.35 "Cormorant Garamond", Georgia, serif; }
 .of-sub-help {
   padding: 28px; border-radius: 22px; border: 1px solid var(--of-edge);
   background: var(--of-face); box-shadow: var(--of-shadow);
@@ -543,7 +546,7 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 .of-sub-help-links a:hover { color: #9a7330; }
 .of-sub-nav {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-  width: min(1240px, calc(100% - 48px)); margin: 0 auto clamp(56px, 7vw, 96px);
+  width: min(1240px, calc(100% - 48px)); margin: 0 auto clamp(56px, 7cqw, 96px);
 }
 .of-sub-neighbour {
   display: grid; gap: 8px; padding: 22px 24px; border-radius: 20px; text-decoration: none; color: var(--of-navy);
@@ -576,16 +579,16 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 #directionDetail .direction-detail-copy { min-height: 0; }
 #directionDetail.direction-detail {
   grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(18px, 2vw, 28px);
+  margin-top: clamp(18px, 2cqw, 28px);
   border-radius: 22px;
 }
 #directionDetail .direction-detail-copy {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
-  gap: 6px clamp(20px, 3vw, 48px);
-  padding: clamp(20px, 2.4vw, 32px) clamp(20px, 3vw, 40px);
+  gap: 6px clamp(20px, 3cqw, 48px);
+  padding: clamp(20px, 2.4cqw, 32px) clamp(20px, 3cqw, 40px);
 }
 #directionDetail .direction-detail-copy > :not(.of-detail-actions) { grid-column: 1; }
-#directionDetail .direction-detail-copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); margin: 0; }
+#directionDetail .direction-detail-copy h3 { font-size: clamp(1.6rem, 2.6cqw, 2.3rem); margin: 0; }
 #directionDetail .direction-detail-copy p { margin: 6px 0 0; max-width: 70ch; }
 #directionDetail .of-detail-actions {
   grid-column: 2; grid-row: 1 / span 3; align-self: center;
@@ -599,13 +602,13 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 }
 
 /* ---------- 12. Projects and partnership: compact two columns, living letters ---------- */
-.foundation #projects.of-projects { padding: clamp(56px, 6vw, 88px) 0; }
+.foundation #projects.of-projects { padding: clamp(56px, 6cqw, 88px) 0; }
 .foundation #projects .of-projects-grid {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(28px, 4vw, 64px); align-items: center;
+  gap: clamp(28px, 4cqw, 64px); align-items: center;
 }
-.foundation #projects .of-projects-intro h2 { margin: 0; font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
-.foundation #projects .of-projects-intro .rh-script { margin: 10px 0 12px; font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.foundation #projects .of-projects-intro h2 { margin: 0; font-size: clamp(2.6rem, 4.6cqw, 4.2rem); }
+.foundation #projects .of-projects-intro .rh-script { margin: 10px 0 12px; font-size: clamp(1.6rem, 2.4cqw, 2.2rem); }
 .foundation #projects .of-projects-intro p:not(.rh-over):not(.rh-script) { color: #e6edf5; font-size: 17px; max-width: 46ch; margin: 0; }
 .foundation #projects .of-projects-intro .rh-actions { margin-top: 22px; }
 .foundation #projects .of-projects-side { display: grid; gap: 16px; }
@@ -619,7 +622,7 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
   transition: translate .5s var(--of-ease), border-color .5s var(--of-ease), box-shadow .5s var(--of-ease);
 }
 .foundation #projects .rh-project-entry { border-left: 3px solid #d4ad65; }
-.foundation #projects :is(.of-projects-tile, .rh-project-entry) h3 { margin: 0 0 6px; color: #fff; font-size: clamp(1.5rem, 2vw, 1.9rem); }
+.foundation #projects :is(.of-projects-tile, .rh-project-entry) h3 { margin: 0 0 6px; color: #fff; font-size: clamp(1.5rem, 2cqw, 1.9rem); }
 .foundation #projects :is(.of-projects-tile, .rh-project-entry) p { margin: 0; color: #dfe7f0; }
 .foundation #projects :is(.of-projects-tile, .rh-project-entry) a {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 0; min-height: 0;
@@ -664,10 +667,10 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 
 /* ---------- 13. Four invitation panels: compact, premium, expanding in place ---------- */
 .rh-grid { gap: 0; }
-.rh-grid > .rh-panel { padding: clamp(30px, 3.6vw, 52px) clamp(24px, 4vw, 64px); display: flex; }
+.rh-grid > .rh-panel { padding: clamp(30px, 3.6cqw, 52px) clamp(24px, 4cqw, 64px); display: flex; }
 .rh-grid > .rh-panel > div { max-width: 36rem; margin: 0; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
 .rh-grid > .rh-panel:nth-child(2n) > div { margin-left: 0; }
-.rh-grid .rh-panel h2 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); margin: 0 0 10px; }
+.rh-grid .rh-panel h2 { font-size: clamp(2.2rem, 3.4cqw, 3.2rem); margin: 0 0 10px; }
 .rh-grid .rh-panel p { margin: 0 0 18px; font-size: 16.5px; line-height: 1.6; max-width: 46ch; }
 .rh-grid .rh-panel > div > a, .rh-grid .of-ask {
   display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin: 0 10px 10px 0;
@@ -739,3 +742,22 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
 .rh-grid > .rh-panel { align-items: center; }
 .rh-grid > .rh-panel > div { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .rh-grid > .rh-panel > div > :is(h2, p, .of-ask-panel, article) { flex: 0 0 100%; }
+/* Large monitors: the words grow with the photo so the first screen stays balanced. */
+@media (min-width: 99999px) {
+  .foundation #home h1 { font-size: clamp(7rem, 5.4cqw, 10rem); }
+  .foundation #home .rh-script { font-size: clamp(3rem, 2.3cqw, 4.2rem); }
+  .foundation #home .rh-over { font-size: clamp(12px, .72cqw, 16px); }
+  .foundation #home .rh-hero-copy { font-size: clamp(19px, 1.05cqw, 24px); max-width: 38rem; }
+  .foundation #home .rh-btn { font-size: clamp(15px, .8cqw, 19px); padding: .85em 1.5em; }
+  .foundation #home .rh-hero-grid > div { max-width: min(52rem, 42%); }
+}
+
+/* ---------- 14. One desktop layout for every monitor ----------
+   From 1200px wide the page is laid out as a 1440px design and scaled as one piece
+   to the screen width (arrive.js sets the zoom before the first paint), so blocks
+   never stretch apart or shrink on large or small monitors. Phones and tablets keep
+   their own layout. */
+/* Widths that used to follow the window (vw) follow the page (cqw), so they scale
+   with the layout instead of growing on top of the zoom. */
+body { container-type: inline-size; }
+.foundation { container-type: inline-size; }

@@ -1,7 +1,7 @@
 .recovery-tree-section {
   position: relative;
   overflow: hidden;
-  padding: clamp(64px, 8vw, 112px) 0;
+  padding: clamp(64px, 8cqw, 112px) 0;
   background:
     radial-gradient(circle at 18% 8%, rgba(217, 184, 108, .14), transparent 34%),
     linear-gradient(180deg, rgba(255, 250, 241, .96), rgba(247, 240, 224, .86));
@@ -13,11 +13,11 @@
   display: grid;
   grid-template-columns: minmax(0, .88fr) minmax(360px, 1.12fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
+  gap: clamp(28px, 5cqw, 72px);
   width: min(100% - 32px, 1120px);
   min-height: 430px;
   margin-inline: auto;
-  padding: clamp(30px, 5vw, 64px);
+  padding: clamp(30px, 5cqw, 64px);
   border: 1px solid rgba(16, 37, 31, .10);
   border-radius: 34px;
   background:
@@ -47,7 +47,7 @@
   margin-top: 12px;
   color: var(--of-green-950, #06261f);
   font-family: var(--font-heading, Georgia, serif);
-  font-size: clamp(2.35rem, 4.8vw, 4.8rem);
+  font-size: clamp(2.35rem, 4.8cqw, 4.8rem);
   font-weight: 500;
   line-height: .96;
 }
@@ -55,7 +55,7 @@
 .recovery-tree-copy p:last-child {
   margin-top: 20px;
   color: var(--of-muted, #6a746d);
-  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  font-size: clamp(1rem, 1.2cqw, 1.12rem);
   line-height: 1.68;
 }
 
@@ -234,7 +234,7 @@
   }
 
   .recovery-tree-visual {
-    min-height: clamp(280px, 78vw, 340px);
+    min-height: clamp(280px, 78cqw, 340px);
     border-radius: 24px;
   }
 
@@ -261,7 +261,7 @@
   }
 
   .recovery-tree-copy h2 {
-    font-size: clamp(2.2rem, 12vw, 3.1rem);
+    font-size: clamp(2.2rem, 12cqw, 3.1rem);
   }
 
   .recovery-tree-copy p:last-child {

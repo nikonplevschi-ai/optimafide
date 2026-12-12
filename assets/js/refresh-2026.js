@@ -88,11 +88,20 @@
     const name = label.textContent.trim();
     if (/^IBAN/i.test(name)) {
       row.classList.add("is-code", "is-iban");
-      value.textContent = raw.replace(/\s+/g, "").replace(/(.{4})(?=.)/g, "$1 ");
+      const currency = (name.match(/\((MDL|EUR|USD)\)/i) || [])[1];
+      const iban = raw.replace(/\s+/g, "").replace(/(MDL|EUR|USD)$/i, "");
+      value.textContent = iban.replace(/(.{4})(?=.)/g, "$1 ");
+      if (currency) {
+        const tag = document.createElement("span");
+        tag.className = "of-iban-cur";
+        tag.textContent = currency.toUpperCase();
+        value.append(" ", tag);
+      }
+      value.dataset.raw = currency ? iban + " " + currency.toUpperCase() : iban;
     } else if (/^SWIFT/i.test(name)) {
       row.classList.add("is-code");
     }
-    value.dataset.raw = raw.replace(/\s+/g, /^IBAN/i.test(name) ? "" : " ");
+    if (!value.dataset.raw) value.dataset.raw = raw.replace(/\s+/g, " ");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "of-copy";
@@ -169,4 +178,157 @@
       paint();
     }
   }
+})();
+
+/* 5. Reading progress, hero figures, arrows on buttons, impact lines. */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bar = document.createElement("div");
+  bar.className = "of-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.append(bar);
+  let pending = false;
+  const progress = () => {
+    pending = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty("--of-progress", max > 0 ? Math.min(scrollY / max, 1).toFixed(4) : 0);
+  };
+  addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(progress); } }, { passive: true });
+  addEventListener("resize", progress);
+  progress();
+
+  const format = (value, lang) => value >= 1000 ? value.toLocaleString(lang === "en" ? "en-US" : "fr-FR").replace(/[\u202f\u00a0,]/g, " ") : String(value);
+  const lang = document.documentElement.lang || "ro";
+  document.querySelectorAll("[data-of-count]").forEach(node => {
+    const target = Number(node.dataset.ofCount);
+    if (reduce || !target) { node.textContent = format(target, lang); return; }
+    const start = performance.now() + 450, duration = 1500;
+    node.textContent = "0";
+    const tick = now => {
+      const t = Math.min(Math.max((now - start) / duration, 0), 1);
+      const eased = 1 - Math.pow(1 - t, 4);
+      node.textContent = format(Math.round(target * eased), lang);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  /* Wrap a trailing arrow so it can glide on hover. */
+  const arrowRe = /\s*([↗→])\s*$/;
+  document.querySelectorAll("a, button").forEach(el => {
+    if (el.querySelector(".of-arrow")) return;
+    const last = [...el.childNodes].reverse().find(n => n.nodeType === 3 ? n.textContent.trim() : true);
+    if (!last) return;
+    if (last.nodeType === 3 && arrowRe.test(last.textContent)) {
+      const symbol = last.textContent.match(arrowRe)[1];
+      last.textContent = last.textContent.replace(arrowRe, " ");
+      const span = document.createElement("span");
+      span.className = "of-arrow" + (symbol === "↗" ? " is-diagonal" : "");
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = symbol;
+      el.append(span);
+    } else if (last.nodeType === 1 && last.getAttribute("aria-hidden") === "true" && /^[↗→]$/.test(last.textContent.trim())) {
+      last.classList.add("of-arrow");
+      if (last.textContent.trim() === "↗") last.classList.add("is-diagonal");
+    }
+  });
+
+  /* A gold line grows under each figure when "in numbers" comes into view. */
+  const cards = document.querySelectorAll(".impact-card");
+  cards.forEach(card => {
+    const number = card.querySelector("[data-count-to]");
+    if (!number || card.querySelector(".of-impact-line")) return;
+    const line = document.createElement("span");
+    line.className = "of-impact-line";
+    line.setAttribute("aria-hidden", "true");
+    number.after(line);
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("of-impact-on"); io.unobserve(entry.target); }
+    }), { threshold: .3 });
+    cards.forEach(card => io.observe(card));
+  } else cards.forEach(card => card.classList.add("of-impact-on"));
+})();
+
+/* 6. Direction detail panel: action and "more" link side by side, kept in sync with the selected card. */
+(() => {
+  const panel = document.getElementById("directionDetail");
+  const action = document.getElementById("directionAction");
+  const title = document.getElementById("directionDetailTitle");
+  if (!panel || !action || !title) return;
+  const box = document.createElement("div");
+  box.className = "of-detail-actions";
+  action.before(box);
+  box.append(action);
+  const more = document.createElement("a");
+  more.className = "of-more";
+  box.append(more);
+  const sync = () => {
+    const card = document.querySelector(".directions-card.is-selected") || document.querySelector(".directions-card");
+    const source = card && card.querySelector(".of-more");
+    more.hidden = !source;
+    if (source) { more.href = source.href; more.innerHTML = source.innerHTML; }
+  };
+  sync();
+  new MutationObserver(sync).observe(title, { childList: true, characterData: true, subtree: true });
+})();
+
+/* 7. Living letters in the projects block (and any element marked the same way). */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const section = document.querySelector("#projects.of-projects");
+  if (!section) return;
+  const over = section.querySelector(".of-projects-intro .rh-over");
+  const title = section.querySelector(".of-projects-intro h2");
+  const script = section.querySelector(".of-projects-intro .rh-script");
+  if (over && !reduce) {
+    const text = over.textContent;
+    over.setAttribute("aria-label", text);
+    over.textContent = "";
+    [...text].forEach((ch, i) => {
+      const s = document.createElement("span");
+      s.className = "of-letter"; s.textContent = ch; s.style.setProperty("--i", i);
+      s.setAttribute("aria-hidden", "true");
+      over.append(s);
+    });
+    over.classList.add("of-type");
+  }
+  title && title.classList.add("of-shine");
+  script && script.classList.add("of-write");
+  const items = [over, title, script].filter(Boolean);
+  const on = () => items.forEach(el => el.classList.add("is-on"));
+  if (reduce || !("IntersectionObserver" in window)) return on();
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { on(); io.disconnect(); }
+  }, { threshold: .35 });
+  io.observe(section.querySelector(".of-projects-intro"));
+})();
+
+/* 8. Invitation panels: buttons open a short guide with contact options in place. */
+(() => {
+  document.querySelectorAll(".of-ask").forEach(button => {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    if (!panel) return;
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      if (open) {
+        panel.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("is-open")));
+      } else {
+        panel.classList.remove("is-open");
+        setTimeout(() => { if (button.getAttribute("aria-expanded") !== "true") panel.hidden = true; }, 500);
+      }
+    });
+  });
+  const done = { ro: "Copiat", ru: "Скопировано", en: "Copied" }[document.documentElement.lang] || "Copied";
+  document.querySelectorAll(".of-ask-copy").forEach(button => {
+    button.addEventListener("click", async () => {
+      const label = button.textContent;
+      try { await navigator.clipboard.writeText(button.dataset.copy); } catch { return; }
+      button.classList.add("is-done"); button.textContent = done;
+      setTimeout(() => { button.classList.remove("is-done"); button.textContent = label; }, 1800);
+    });
+  });
 })();

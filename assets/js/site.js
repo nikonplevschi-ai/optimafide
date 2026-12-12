@@ -311,29 +311,44 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         });
       };
 
-      navItems.forEach((link) => link.addEventListener("click", () => setActive(link)));
+      // While the page glides to a clicked section, sections passed on the way must not
+      // pull the highlight back and forth. The click choice holds until scrolling ends.
+      let lockedUntil = 0;
+      let settleTimer = 0;
+      const unlockSoon = () => {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => { lockedUntil = 0; }, 450);
+      };
+      navItems.forEach((link) => link.addEventListener("click", () => {
+        lockedUntil = performance.now() + 4000;
+        setActive(link);
+      }));
+      window.addEventListener("scroll", () => { if (lockedUntil) unlockSoon(); }, { passive: true });
       setActive(centreLink || sections[0].link);
       if (centreLink) return;
 
-      if (!("IntersectionObserver" in window)) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-          if (!visible) return;
-          const item = sections.find(({ section }) => section === visible.target);
-          if (item) setActive(item.link);
-        },
-        {
-          root: null,
-          threshold: [.18, .28, .42],
-          rootMargin: "-22% 0px -58% 0px"
+      // Follow the reading line: the section crossing the middle of the screen is
+      // the current one. Works for tall and short sections alike, checked once per frame.
+      let pendingTimer = 0;
+      let frame = 0;
+      const ordered = sections.slice().sort((x, y) =>
+        x.section.compareDocumentPosition(y.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      const follow = () => {
+        frame = 0;
+        if (lockedUntil && performance.now() < lockedUntil) return;
+        const line = window.innerHeight * .5;
+        let current = null;
+        for (const item of ordered) {
+          const box = item.section.getBoundingClientRect();
+          if (box.height && box.top <= line) current = item;
         }
-      );
-
-      sections.forEach(({ section }) => observer.observe(section));
+        if (!current) current = ordered[0];
+        if (current.link.classList.contains("is-active")) { clearTimeout(pendingTimer); return; }
+        clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(() => setActive(current.link), 80);
+      };
+      window.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(follow); }, { passive: true });
+      window.addEventListener("resize", () => { if (!frame) frame = requestAnimationFrame(follow); });
     })();
 
     (function initPremiumCarousels() {

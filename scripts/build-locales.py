@@ -176,7 +176,7 @@ def build(lang, center, common, extra):
         if motto.get('lang')!=lang:motto.decompose()
     for node in page.select('.team-function,[data-i18n=illustrativeNote]'):node.decompose()
     for photo in page.select('img[src]'):
-        if photo['src'].split('/')[-1] in {'community-life.webp','group-session.webp','personal-consultation.webp','wellness-activity.webp','spaces-yard.webp','family-support.webp','outdoor-recovery.webp'}:
+        if '/visual/' in photo['src'] and photo['src'].split('/')[-1] in {'community-life.webp','group-session.webp','personal-consultation.webp','wellness-activity.webp','spaces-yard.webp','family-support.webp','outdoor-recovery.webp'}:
             photo.decompose()
     counter=page.select_one('#projectCount')
     if counter and len(page.select('.rh-project-entry'))<=1:counter.parent['hidden']=''

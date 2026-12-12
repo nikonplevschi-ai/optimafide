@@ -79,7 +79,7 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 .foundation #home.rh-hero {
   position: relative; display: block; overflow: hidden; isolation: isolate;
   /* The first screen grows with the photo, so the building is always whole. */
-  min-height: max(620px, calc(min(66cqw, calc(100cqw - 300px), calc((100vh / var(--of-z, 1) - 90px) * 1.41)) * .71 + 70px));
+  min-height: max(620px, calc(min(66cqw, calc(100cqw - 300px), calc((100vh - 90px) * 1.41)) * .71 + 70px));
   display: flex; align-items: center;
   padding: clamp(110px, 8cqw, 150px) 0 clamp(70px, 6cqw, 110px);
   background:
@@ -94,7 +94,7 @@ body .site-header { background: linear-gradient(180deg,#0e2443,#132e52); box-sha
 }
 .foundation #home .rh-building {
   position: absolute; z-index: -1; inset: auto 0 0 auto;
-  width: min(66cqw, calc(100cqw - 300px), calc((100vh / var(--of-z, 1) - 90px) * 1.41)); height: auto; max-width: none;
+  width: min(66cqw, calc(100cqw - 300px), calc((100vh - 90px) * 1.41)); height: auto; max-width: none;
   margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none;
   display: block; overflow: visible;
 }
@@ -752,13 +752,8 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
   .foundation #home .rh-hero-grid > div { max-width: min(52rem, 42%); }
 }
 
-/* ---------- 14. One desktop layout for every monitor ----------
-   From 1200px wide the page is laid out as a 1440px design and scaled as one piece
-   to the screen width (arrive.js sets the zoom before the first paint), so blocks
-   never stretch apart or shrink on large or small monitors. Phones and tablets keep
-   their own layout. */
-/* Widths that used to follow the window (vw) follow the page (cqw), so they scale
-   with the layout instead of growing on top of the zoom. */
+/* ---------- 14. Containers ----------
+   Widths follow the page (cqw on the body container), the layout is plain responsive CSS. */
 body { container-type: inline-size; }
 .foundation { container-type: inline-size; }
 
@@ -898,3 +893,67 @@ body { container-type: inline-size; }
 }
 .site-header .nav-links a { transition: color .45s ease .08s; }
 @media (prefers-reduced-motion: reduce) { .site-header .rh-nav-pill { transition: none; } }
+
+/* ---------- 19. Desktop proportions (no page zoom) ----------
+   Targets at 1920 x 1080, browser at 100%: header ~76px, logo ~50px, section titles
+   48-54px, first-screen title 64-74px, buttons 42-46px, content up to 1440px,
+   section spacing 56-80px. Values flow down smoothly to laptop widths. */
+@media (min-width: 1121px) {
+  .site-header .container.nav { min-height: 72px; }
+  .site-header .brand { padding-block: 2px; }
+  body .site-header { min-height: 76px; height: auto; }
+  .site-header .container.nav { padding-top: 8px; padding-bottom: 8px; }
+  .site-header .brand-emblem, .site-header .brand .brand-emblem { width: 50px; height: 50px; flex-basis: 50px; }
+  html.of-scrolled body .site-header .brand-emblem { width: 44px; height: 44px; flex-basis: 44px; }
+  html.of-scrolled body .site-header .container.nav { min-height: 64px; }
+  .site-header .signature-name { font-size: clamp(20px, 1.25cqw, 24px); }
+  .site-header .signature-motto { font-size: 14px; }
+  .site-header .nav-links a { font-size: clamp(14px, .82cqw, 15.5px); }
+  .site-header .btn.gold { min-height: 44px; padding-block: 0; display: inline-flex; align-items: center; font-size: 15px; }
+  .site-header .header-phone { font-size: 15px; }
+}
+@media (min-width: 861px) {
+  /* First screen */
+  .foundation #home h1 { font-size: clamp(3.5rem, 3.85cqw, 4.6rem); }
+  .foundation #home .rh-script { font-size: clamp(1.55rem, 1.75cqw, 2.1rem); }
+  .foundation #home .rh-btn { min-height: 44px; font-size: 15px; padding: 0 1.3em; display: inline-flex; align-items: center; }
+  .foundation #home .of-hero-stats dt { font-size: clamp(2.2rem, 2.3cqw, 2.8rem); }
+  .foundation #home.rh-hero { padding-top: clamp(100px, 6.4cqw, 120px); padding-bottom: clamp(44px, 3.4cqw, 64px); }
+
+  /* Section rhythm */
+  main section.section, .foundation .rh-section, .foundation .rh-dark, .foundation #projects.of-projects,
+  main #gallery, main #documents, main #acreditare, main .weekend-offer {
+    padding-top: clamp(56px, 4.2cqw, 80px); padding-bottom: clamp(56px, 4.2cqw, 80px);
+  }
+  #donatii.rh-give { padding-top: clamp(70px, 5cqw, 92px); padding-bottom: clamp(56px, 4.2cqw, 80px); }
+
+  /* Section titles */
+  main section:not(.rh-panel):not(#home) h2,
+  #donatii h2, .reach-banner h2, .reach-banner h1 { font-size: clamp(2.5rem, 2.8cqw, 3.35rem); line-height: 1.08; }
+  main .section-head { margin-bottom: clamp(22px, 2cqw, 34px); }
+  main .section-head p { margin-top: 10px; }
+
+  /* Content width */
+  main .container, .foundation .rh-wrap:not(#home .rh-wrap), .reach .reach-wrap, .rh-give .rh-give-inner,
+  .footer-inner, .foundation .rh-catalog {
+    max-inline-size: 1440px;
+  }
+
+  /* Areas of work: heading, toggle and carousel close together */
+  #directions .section-head { margin-bottom: 16px; }
+  #directions .rh-index { margin-top: 6px; margin-bottom: 14px; }
+  #directions .directions-carousel { margin-top: 10px; padding-top: 18px; padding-bottom: 22px; }
+
+}
+@media (min-width: 861px) {
+  main #directions.section { padding-top: clamp(56px, 4.2cqw, 80px); padding-bottom: clamp(56px, 4.2cqw, 80px); }
+  .foundation #projects .of-projects-intro h2, main #documents h2 { font-size: clamp(2.5rem, 2.8cqw, 3.35rem); }
+}
+@media (min-width: 861px) {
+  /* Same first-title scale on every page */
+  .center-page main h1, .of-sub-hero h1, .of-weekend-page #weekend-title {
+    font-size: clamp(3.4rem, 3.85cqw, 4.6rem); line-height: 1.04;
+  }
+  .of-sub-hero { min-height: clamp(420px, 52vh, 600px); }
+  .center-page main section:not(.rh-panel) h2 { font-size: clamp(2.5rem, 2.8cqw, 3.35rem); }
+}

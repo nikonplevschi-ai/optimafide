@@ -863,7 +863,7 @@ body { container-type: inline-size; }
 
   /* Section rhythm */
   main section.section, main #directions.section, .foundation .rh-section, .foundation .rh-dark,
-  .foundation #projects.of-projects, main #gallery, main #documents, main #acreditare, main .weekend-offer {
+  .foundation #projects.of-projects, main #gallery, main #documents, main #acreditare, main #multumire, main .weekend-offer {
     padding-top: clamp(40px, 3.4cqw, 60px); padding-bottom: clamp(40px, 3.4cqw, 60px);
   }
   .rh-grid > .rh-panel { padding-top: clamp(32px, 2.8cqw, 48px); padding-bottom: clamp(32px, 2.8cqw, 48px); }
@@ -887,4 +887,41 @@ body { container-type: inline-size; }
 @media (min-width: 861px) and (max-width: 1219.98px) {
   body .site-header { min-height: 64px; }
   .site-header .container.nav { width: min(var(--of-page), calc(100% - 48px)); height: 64px; padding: 6px 0; }
+}
+
+/* ---------- 20. Letter of thanks from the President (same frame as the accreditation certificate) ---------- */
+#multumire.section.soft { padding-top: 0; }
+#multumire .of-honor-card { grid-template-columns: minmax(0, 1fr) minmax(340px, .82fr); gap: clamp(28px, 3.4cqw, 48px); }
+#multumire .of-honor-copy { min-width: 0; }
+#multumire .of-honor-script {
+  margin: 10px 0 14px; color: #a57722;
+  font: 400 clamp(1.35rem, 1.6cqw, 1.7rem)/1.2 "Caveat", "Cormorant Garamond", Georgia, cursive;
+}
+#multumire .of-honor-copy > p:not(.of-honor-script) { color: #33454f; line-height: 1.65; margin: 0 0 18px; }
+#multumire .of-honor-quote {
+  position: relative; margin: 0 0 22px; padding: 14px 18px 14px 22px;
+  border-left: 2px solid #c99a3d; border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(201,154,61,.10), rgba(201,154,61,0));
+}
+#multumire .of-honor-quote p {
+  margin: 0; color: var(--of-navy, #142f51);
+  font: italic 600 clamp(1.2rem, 1.45cqw, 1.45rem)/1.35 "Cormorant Garamond", Georgia, serif;
+}
+#multumire .of-honor-quote cite {
+  display: block; margin-top: 6px; color: #8a6a2c; font-style: normal;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+#multumire .certificate-facts { margin-bottom: 18px; }
+#multumire .of-honor-pdf {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 18px;
+  border: 1px solid rgba(201,154,61,.55); border-radius: 999px;
+  color: var(--of-navy, #142f51); font-size: 14px; font-weight: 700; text-decoration: none;
+  transition: background-color .3s ease, border-color .3s ease, translate .3s ease;
+}
+#multumire .of-honor-pdf:hover, #multumire .of-honor-pdf:focus-visible { background: rgba(201,154,61,.14); border-color: #c99a3d; translate: 0 -1px; }
+#multumire .certificate-button { min-height: 0; align-self: center; }
+#multumire .certificate-facts div:last-child { grid-column: 1 / -1; }
+@media (max-width: 980px) {
+  #multumire .of-honor-card { grid-template-columns: 1fr; }
+  #multumire .of-honor-letter { order: -1; max-width: 560px; justify-self: center; }
 }

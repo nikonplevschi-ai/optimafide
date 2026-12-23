@@ -1975,9 +1975,9 @@
     .certificate-button { display: grid; place-items: center; width: 100%; padding: clamp(12px, 2cqw, 20px); }
     .certificate-button picture { display: block; width: min(100%, 560px); aspect-ratio: 595 / 842; margin-inline: auto; }
     .certificate-button img { display: block; width: 100%; height: 100%; max-height: none; object-fit: contain; border-radius: 12px; transform: none; }
-    #acreditare .accreditation-card { border-radius: 30px; }
-    #acreditare .certificate-button { border-radius: 24px; }
-    #acreditare h2 { font-size: clamp(2.5rem, 3.8cqw, 3.9rem); line-height: 1.02; }
+    :is(#acreditare, #multumire) .accreditation-card { border-radius: 30px; }
+    :is(#acreditare, #multumire) .certificate-button { border-radius: 24px; }
+    :is(#acreditare, #multumire) h2 { font-size: clamp(2.5rem, 3.8cqw, 3.9rem); line-height: 1.02; }
     @media (max-width: 900px) {
       .weekend-shell { grid-template-columns: 1fr; }
       .weekend-media { min-height: 0; aspect-ratio: 4 / 3; }
@@ -2063,15 +2063,15 @@
       border-color: var(--of-border);
       box-shadow: var(--of-shadow-card);
     }
-    #acreditare .certificate-button {
+    :is(#acreditare, #multumire) .certificate-button {
       position: relative;
       isolation: isolate;
       background: rgba(255,253,247,.84);
       border: 1px solid var(--of-border-gold);
       box-shadow: inset 0 0 0 8px rgba(217,184,108,.055);
     }
-    #acreditare .certificate-button::before,
-    #acreditare .certificate-button::after {
+    :is(#acreditare, #multumire) .certificate-button::before,
+    :is(#acreditare, #multumire) .certificate-button::after {
       content: "";
       position: absolute;
       inset: 18px 18px auto;
@@ -2080,11 +2080,11 @@
       border-radius: 22px;
       pointer-events: none;
     }
-    #acreditare .certificate-button::before {
+    :is(#acreditare, #multumire) .certificate-button::before {
       transform: translateY(-12px) rotate(-3deg);
       background: rgba(201,154,61,.18);
     }
-    #acreditare .certificate-button::after {
+    :is(#acreditare, #multumire) .certificate-button::after {
       transform: translateY(-4px) rotate(2deg);
       background: rgba(112,139,118,.16);
     }
@@ -2101,7 +2101,7 @@
       font-weight: 900;
       letter-spacing: .06em;
     }
-    #acreditare .certificate-button img { object-fit: contain; transform: none; }
+    :is(#acreditare, #multumire) .certificate-button img { object-fit: contain; transform: none; }
     .team-grid { gap: 22px; }
     .team-card { overflow: hidden; }
     .team-photo { aspect-ratio: 4 / 4.5; }
@@ -2301,26 +2301,26 @@
         padding: 22px;
       }
     }
-    #acreditare .accreditation-card {
+    :is(#acreditare, #multumire) .accreditation-card {
       grid-template-columns: minmax(360px, .92fr) minmax(0, 1fr);
       gap: clamp(30px, 4cqw, 58px);
       align-items: center;
     }
-    #acreditare .certificate-button {
+    :is(#acreditare, #multumire) .certificate-button {
       min-height: clamp(520px, 58cqw, 760px);
       padding: clamp(14px, 2cqw, 22px);
       background: linear-gradient(180deg, rgba(255,253,247,.96), rgba(248,242,231,.82));
     }
-    #acreditare .certificate-button picture {
+    :is(#acreditare, #multumire) .certificate-button picture {
       width: min(100%, 520px);
       aspect-ratio: 595 / 842;
     }
-    #acreditare .certificate-facts {
+    :is(#acreditare, #multumire) .certificate-facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 26px;
     }
-    #acreditare .certificate-facts div {
+    :is(#acreditare, #multumire) .certificate-facts div {
       min-width: 0;
       grid-template-columns: minmax(82px, .65fr) minmax(0, 1fr);
       align-items: center;
@@ -2330,25 +2330,25 @@
       border-radius: 18px;
       background: rgba(255,253,247,.76);
     }
-    #acreditare .certificate-facts strong {
+    :is(#acreditare, #multumire) .certificate-facts strong {
       min-width: 0;
       line-height: 1.25;
       overflow-wrap: anywhere;
       word-break: normal;
     }
     @media (max-width: 980px) {
-      #acreditare .accreditation-card {
+      :is(#acreditare, #multumire) .accreditation-card {
         grid-template-columns: 1fr;
       }
-      #acreditare .certificate-button {
+      :is(#acreditare, #multumire) .certificate-button {
         min-height: auto;
       }
     }
     @media (max-width: 760px) {
-      #acreditare .certificate-facts {
+      :is(#acreditare, #multumire) .certificate-facts {
         grid-template-columns: 1fr;
       }
-      #acreditare .certificate-facts div {
+      :is(#acreditare, #multumire) .certificate-facts div {
         grid-template-columns: 1fr;
         gap: 4px;
       }

@@ -32,21 +32,23 @@ async function checkRay(browser, route) {
   try {
     await page.goto("http://127.0.0.1:8080" + route);
     await page.waitForSelector("h1 of-ray", {state:"attached",timeout:15000});
-    const ray = () => page.evaluate(() => {
-      const el = document.querySelector("h1 of-ray");
-      if (!el) return null;
-      const style = getComputedStyle(el);
-      return {clip:style.backgroundClip || style.webkitBackgroundClip,image:style.backgroundImage,fill:style.webkitTextFillColor,x:style.backgroundPositionX};
+    // Positions are sampled frame by frame inside the page until the ray is gone.
+    const first = await page.evaluate(async () => {
+      const el = document.querySelector("h1 of-ray"), style = getComputedStyle(el), seen = new Set();
+      const result = {clip:style.backgroundClip || style.webkitBackgroundClip,image:style.backgroundImage,fill:style.webkitTextFillColor};
+      const end = performance.now() + 10000;
+      while (el.isConnected && performance.now() < end) {
+        seen.add(style.backgroundPositionX);
+        await new Promise(next => requestAnimationFrame(next));
+      }
+      return {...result,positions:seen.size,sample:[...seen].slice(0,5)};
     });
-    const first = await ray();
-    await page.waitForTimeout(300);
-    const second = await ray();
-    assert.ok(first && second, name + ": the ray ended too early");
     assert.equal(first.clip, "text", name);
     assert.match(first.image, /linear-gradient/, name);
     assert.match(first.fill, /^(transparent|rgba\(0, 0, 0, 0\))$/, name);
-    assert.notEqual(first.x, second.x, name + ": the ray does not move");
-    // Compared at the same moment, so a web font that arrives late is not mistaken for the ray.
+    assert.ok(first.positions > 5, name + ": the ray does not move " + JSON.stringify(first.sample));
+    // The ray comes back after its pause. Compared at the same moment, so a web font that arrives late is not mistaken for the ray.
+    await page.waitForSelector("h1 of-ray", {state:"attached",timeout:15000});
     const sizes = await page.evaluate(() => {
       const h = document.querySelector("h1"), copy = h.querySelector("of-ray");
       const size = () => [h.offsetWidth,h.offsetHeight];

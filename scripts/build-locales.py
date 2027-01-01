@@ -4,6 +4,7 @@ import json
 import re
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
+from image_sizes import add_image_sizes
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://optimafide.pages.dev'
@@ -220,6 +221,10 @@ def build(lang, center, common, extra):
         elif not image.get('alt') and name.endswith(('.jpg','.webp','.png')) and not image.get('class')==['partner-logo']:
             container=image.find_parent(['figure','article','button'])
             caption=container.select_one('figcaption,h3') if container else None
+            if container and container.name=='button' and not caption:
+                # A photo button has no caption of its own: use the heading of its card.
+                card=container.find_parent('article')
+                caption=card.select_one('h3') if card else None
             if caption:image['alt']=caption.get_text(' ',strip=True)
         if lang=='en':image['alt']=image.get('alt','').replace('at the center','at the centre')
     nav=page.select_one('.nav-links')
@@ -238,6 +243,9 @@ def build(lang, center, common, extra):
             link['class']=['is-active']
     image_alt=page.select_one('meta[property="og:image:alt"]')
     if image_alt:image_alt['content']=title
+    for key,val in [('title',title),('description',description),('image',page.select_one('meta[property="og:image"]')['content'])]:
+        page.select_one(f'meta[name="twitter:{key}"]')['content']=val
+    add_image_sizes(page)
     voices=page.select_one('#voices')
     if voices: voices.decompose()
     for a in page.select('a[href$="#voices"]'):a['href']=route(lang,True)+'#familie'
@@ -289,7 +297,18 @@ headers="""/*
   Strict-Transport-Security: max-age=31536000
 """
 csp="default-src 'self'; script-src 'self' "+" ".join(sorted(policies))+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; worker-src 'self'; connect-src 'self' https://tile.openstreetmap.org https://optima-fide-telegram-requests.constractoptimafide.workers.dev; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
-save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n")
+# File names carry no content hash, so only fonts, which never change in place, get a long life.
+# HTML, CSS and JavaScript keep the Pages default and are revalidated on every visit.
+caching="""/assets/fonts/compact/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+"""
+save(ROOT/'_headers',headers+"  Content-Security-Policy: "+csp+"\n"+caching)
 
 
 from offline_build import build_offline_worker

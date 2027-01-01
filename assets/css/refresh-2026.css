@@ -613,25 +613,25 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
   .of-write.is-on { clip-path: inset(-20% -2% -20% 0); transition: clip-path 1.9s cubic-bezier(.55,.1,.25,1) .9s; }
 }
 
-/* A golden ray crosses the letters of every heading. refresh-2026.js puts .of-ray on
-   only while the ray is moving, so a resting heading keeps its own colour and shadow.
-   Dark and white headings get a gold ray; gold headings get a lighter glint. */
+/* One golden ray crosses a whole heading, all its lines together. refresh-2026.js lays
+   <of-ray>, a see-through copy of the words, over the heading while the ray is moving.
+   The heading itself never changes, so it stays readable whatever happens to the copy. */
+of-ray { display: none; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
-    html:not(.quiet-contrast) .of-ray {
-      --ray-edge: #d9a032; --ray-core: #f3cd6b;
-      background-image: linear-gradient(105deg,
-        currentColor calc(50% - 1.7em), var(--ray-edge) calc(50% - .6em), var(--ray-core) 50%,
-        var(--ray-edge) calc(50% + .6em), currentColor calc(50% + 1.7em)) !important;
-      background-size: calc(300% + 6em) 100% !important; background-repeat: no-repeat !important;
-      -webkit-background-clip: text !important; background-clip: text !important;
-      -webkit-text-fill-color: transparent !important; text-shadow: none !important;
+    html:not(.quiet-contrast) of-ray {
+      --ray-edge: #dda537; --ray-core: #fff0b8;
+      display: block; position: absolute; box-sizing: border-box; pointer-events: none; user-select: none;
+      background: linear-gradient(115deg, transparent calc(50% - 1.8em), var(--ray-edge) calc(50% - .75em),
+        var(--ray-core) 50%, var(--ray-edge) calc(50% + .75em), transparent calc(50% + 1.8em)) no-repeat;
+      -webkit-background-clip: text; background-clip: text;
     }
-    /* Room for letter tails and italic overhang, without moving the text. */
-    of-ray.of-ray { padding-block: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-    of-ray.of-ray.is-line { padding-inline: .15em; margin-inline: -.15em; }
-    html:not(.quiet-contrast) .of-ray.is-light { --ray-edge: #f0c65f; --ray-core: #dda437; }
-    html:not(.quiet-contrast) .of-ray.is-gold { --ray-edge: #ecc665; --ray-core: #fff0bd; }
+    html:not(.quiet-contrast) of-ray.is-light { --ray-edge: #f3cd6b; --ray-core: #dda437; }
+    html:not(.quiet-contrast) of-ray, html:not(.quiet-contrast) of-ray * {
+      color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important;
+    }
+    of-ray * { animation: none !important; transition: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; }
+    of-ray ::before, of-ray ::after { visibility: hidden; }
   }
 }
 

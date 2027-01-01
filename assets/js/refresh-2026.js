@@ -352,8 +352,8 @@
   });
 })();
 
-/* 9. A golden ray crosses the letters of each heading when it comes into view, then
-      again after a calm pause while it stays there. Off for reduced motion and high contrast. */
+/* 9. One golden ray crosses each heading, all its lines together, when it comes into view,
+      then again after a calm pause while it stays there. Off for reduced motion and high contrast. */
 (() => {
   const PAUSE = 9000, STAGGER = 140;
   const root = document.documentElement;
@@ -361,46 +361,41 @@
   if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
   if (!CSS.supports("(-webkit-background-clip: text) or (background-clip: text)")) return;
 
-  const hasText = el => [...el.childNodes].some(node => node.nodeType === 3 && node.data.trim());
-  /* The ray goes on the element that holds the words: a heading may keep each line in its own span. */
-  const parts = heading => {
-    if (hasText(heading) || heading.querySelector(":scope > of-ray")) return [heading];
-    const found = [...heading.querySelectorAll(":not(of-ray)")].filter(el => hasText(el) || el.querySelector(":scope > of-ray"));
-    return found.filter(el => !found.some(other => other !== el && other.contains(el)));
-  };
-
-  /* The words are wrapped in an inline <of-ray>: its box covers the whole letter, tails
-     included, and its padding does not move the lines. */
-  const wrap = part => {
-    const ready = part.querySelector(":scope > of-ray");
-    if (ready) return ready;
-    if (/flex|grid/.test(getComputedStyle(part).display)) return part;
-    const box = document.createElement("of-ray");
-    box.append(...part.childNodes);
-    part.append(box);
-    return box;
-  };
-
-  const sweep = async (part, delay) => {
-    const el = wrap(part);
-    const style = getComputedStyle(el);
-    if (style.backgroundImage !== "none") return;
+  const sweep = async heading => {
+    if (!heading.textContent.trim()) return;
+    const style = getComputedStyle(heading), size = parseFloat(style.fontSize);
+    const words = document.createRange();
+    words.selectNodeContents(heading);
+    const text = words.getBoundingClientRect(), box = heading.getBoundingClientRect();
     const [r, g, b] = (style.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
-    const light = (r * .299 + g * .587 + b * .114) / 255;
-    /* The letters are see-through during the ray, so their shadow is drawn by a filter instead. */
-    const shadow = style.textShadow === "none" || style.filter !== "none" ? ""
-      : style.textShadow.split(/,(?![^(]*\))/).map(one => `drop-shadow(${one.trim()})`).join(" ");
-    const oneLine = el !== part && el.getClientRects().length === 1;
-    const classes = ["of-ray", ...(oneLine ? ["is-line"] : []), ...(light > .8 ? ["is-light"] : light > .42 ? ["is-gold"] : [])];
-    el.classList.add(...classes);
-    if (shadow) el.style.filter = shadow;
+
+    /* The copy is a little larger than the heading, so letter tails and italics are not cut. */
+    const ray = document.createElement("of-ray"), room = size * .3;
+    ray.setAttribute("aria-hidden", "true");
+    if ((r * .299 + g * .587 + b * .114) / 255 > .8) ray.classList.add("is-light");
+    ray.append(...[...heading.childNodes].map(node => node.cloneNode(true)));
+    const originals = heading.querySelectorAll("*");
+    ray.querySelectorAll("*").forEach((el, i) => {
+      el.removeAttribute("id");
+      el.style.display = getComputedStyle(originals[i]).display;
+    });
+    for (const side of ["Top", "Right", "Bottom", "Left"]) {
+      ray.style[side.toLowerCase()] = -room + "px";
+      ray.style["padding" + side] = room + parseFloat(style["padding" + side]) + "px";
+    }
+    const placed = style.position !== "static";
+    if (!placed) heading.style.position = "relative";
+    heading.append(ray);
+
+    const band = (box.height + room * 2) * .47 + size * 4.2, start = text.left - box.left + room;
+    ray.style.backgroundSize = band + "px 100%";
     try {
-      await el.animate({ backgroundPosition: ["100% 0", "0 0"] }, {
-        duration: Math.min(1600 + el.offsetWidth, 2600), delay, fill: "both", easing: "linear"
+      await ray.animate({ backgroundPosition: [start - band + "px 0", start + text.width + "px 0"] }, {
+        duration: Math.min(1700 + text.width, 2800), fill: "both", easing: "cubic-bezier(.35,.15,.65,.85)"
       }).finished;
     } catch {} finally {
-      el.classList.remove(...classes);
-      if (shadow) el.style.removeProperty("filter");
+      ray.remove();
+      if (!placed) heading.style.removeProperty("position");
     }
   };
 
@@ -415,7 +410,7 @@
     if (heading.closest(".of-rv:not(.of-rv-in), .of-pre:not(.of-in)")) return plan(heading, 400);
     if (!document.hidden && !reduce.matches && !root.classList.contains("quiet-contrast")) {
       busy.add(heading);
-      await Promise.all(parts(heading).map((el, line) => sweep(el, line * 500)));
+      await sweep(heading);
       busy.delete(heading);
       last.set(heading, performance.now());
     }

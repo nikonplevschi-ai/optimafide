@@ -15,6 +15,12 @@
         toggle.setAttribute("aria-expanded", "false");
       }
     });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && links.classList.contains("open")) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
   }
   try { localStorage.setItem("optimaLang", document.documentElement.lang); } catch {}
   const year = document.getElementById("footerYear");

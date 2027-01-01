@@ -937,3 +937,13 @@ body { container-type: inline-size; }
   #multumire .of-honor-card { grid-template-columns: 1fr; }
   #multumire .of-honor-letter { order: -1; max-width: 560px; justify-self: center; }
 }
+
+/* ---------- Narrow phones and language switch contrast ---------- */
+html:not(.quiet-contrast) .site-header .lang-switch a:not(.active) { color: #2c3e49; }
+@media (max-width: 345px) {
+  .site-header .signature-name { font-size: 15px; letter-spacing: .01em; }
+  .site-header .brand { gap: 6px; }
+  .foundation #home .of-hero-stats > div { padding: 0 6px; }
+  .foundation #home .of-hero-stats dt { font-size: 1.9rem; white-space: nowrap; }
+  .foundation #home .of-hero-stats dd { font-size: 10px; letter-spacing: .02em; }
+}

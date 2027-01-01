@@ -396,7 +396,7 @@
     if (shadow) el.style.filter = shadow;
     try {
       await el.animate({ backgroundPosition: ["100% 0", "0 0"] }, {
-        duration: Math.min(1300 + el.offsetWidth * .9, 2300), delay, fill: "both", easing: "cubic-bezier(.4,0,.3,1)"
+        duration: Math.min(1600 + el.offsetWidth, 2600), delay, fill: "both", easing: "linear"
       }).finished;
     } catch {} finally {
       el.classList.remove(...classes);
@@ -415,7 +415,7 @@
     if (heading.closest(".of-rv:not(.of-rv-in), .of-pre:not(.of-in)")) return plan(heading, 400);
     if (!document.hidden && !reduce.matches && !root.classList.contains("quiet-contrast")) {
       busy.add(heading);
-      await Promise.all(parts(heading).map((el, line) => sweep(el, line * 350)));
+      await Promise.all(parts(heading).map((el, line) => sweep(el, line * 500)));
       busy.delete(heading);
       last.set(heading, performance.now());
     }

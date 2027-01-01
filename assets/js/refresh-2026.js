@@ -301,7 +301,6 @@
   const section = document.querySelector("#projects.of-projects");
   if (!section) return;
   const over = section.querySelector(".of-projects-intro .rh-over");
-  const title = section.querySelector(".of-projects-intro h2");
   const script = section.querySelector(".of-projects-intro .rh-script");
   if (over && !reduce) {
     const text = over.textContent;
@@ -315,9 +314,8 @@
     });
     over.classList.add("of-type");
   }
-  title && title.classList.add("of-shine");
   script && script.classList.add("of-write");
-  const items = [over, title, script].filter(Boolean);
+  const items = [over, script].filter(Boolean);
   const on = () => items.forEach(el => el.classList.add("is-on"));
   if (reduce || !("IntersectionObserver" in window)) return on();
   const io = new IntersectionObserver(entries => {
@@ -352,4 +350,81 @@
       setTimeout(() => { button.classList.remove("is-done"); button.textContent = label; }, 1800);
     });
   });
+})();
+
+/* 9. One golden ray crosses each heading, all its lines together, when it comes into view,
+      then again after a calm pause while it stays there. Off for reduced motion and high contrast. */
+(() => {
+  const PAUSE = 9000, STAGGER = 140;
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  if (!CSS.supports("(-webkit-background-clip: text) or (background-clip: text)")) return;
+
+  const sweep = async heading => {
+    if (!heading.textContent.trim()) return;
+    const style = getComputedStyle(heading), size = parseFloat(style.fontSize);
+    const words = document.createRange();
+    words.selectNodeContents(heading);
+    const text = words.getBoundingClientRect(), box = heading.getBoundingClientRect();
+    const [r, g, b] = (style.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+
+    /* The copy is a little larger than the heading, so letter tails and italics are not cut. */
+    const ray = document.createElement("of-ray"), room = size * .3;
+    ray.setAttribute("aria-hidden", "true");
+    if ((r * .299 + g * .587 + b * .114) / 255 > .8) ray.classList.add("is-light");
+    ray.append(...[...heading.childNodes].map(node => node.cloneNode(true)));
+    const originals = heading.querySelectorAll("*");
+    ray.querySelectorAll("*").forEach((el, i) => {
+      el.removeAttribute("id");
+      el.style.display = getComputedStyle(originals[i]).display;
+    });
+    for (const side of ["Top", "Right", "Bottom", "Left"]) {
+      ray.style[side.toLowerCase()] = -room + "px";
+      ray.style["padding" + side] = room + parseFloat(style["padding" + side]) + "px";
+    }
+    const placed = style.position !== "static";
+    if (!placed) heading.style.position = "relative";
+    heading.append(ray);
+
+    const band = (box.height + room * 2) * .47 + size * 4.2, start = text.left - box.left + room;
+    ray.style.backgroundSize = band + "px 100%";
+    try {
+      await ray.animate({ backgroundPosition: [start - band + "px 0", start + text.width + "px 0"] }, {
+        duration: Math.min(1700 + text.width, 2800), fill: "both", easing: "cubic-bezier(.35,.15,.65,.85)"
+      }).finished;
+    } catch {} finally {
+      ray.remove();
+      if (!placed) heading.style.removeProperty("position");
+    }
+  };
+
+  const timers = new Map(), visible = new Set(), busy = new Set(), last = new WeakMap();
+  const plan = (heading, wait) => {
+    clearTimeout(timers.get(heading));
+    timers.set(heading, setTimeout(() => run(heading), wait));
+  };
+  const run = async heading => {
+    if (!visible.has(heading) || busy.has(heading)) return;
+    /* Wait until the heading has started to rise into place. */
+    if (heading.closest(".of-rv:not(.of-rv-in), .of-pre:not(.of-in)")) return plan(heading, 400);
+    if (!document.hidden && !reduce.matches && !root.classList.contains("quiet-contrast")) {
+      busy.add(heading);
+      await sweep(heading);
+      busy.delete(heading);
+      last.set(heading, performance.now());
+    }
+    if (visible.has(heading)) plan(heading, PAUSE);
+  };
+  const io = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) { visible.delete(target); clearTimeout(timers.get(target)); return; }
+      visible.add(target);
+      /* Scrolling back and forth does not make the ray flicker. */
+      const rest = last.has(target) ? Math.max(4000 - (performance.now() - last.get(target)), 0) : 0;
+      plan(target, 700 + rest + order++ * STAGGER);
+    });
+  }, { threshold: .5 });
+  document.querySelectorAll("h1, h2, h3, h4").forEach(heading => io.observe(heading));
 })();

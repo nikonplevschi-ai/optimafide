@@ -9,6 +9,7 @@ import copy
 import json
 import re
 from bs4 import BeautifulSoup
+from image_sizes import add_image_sizes, image_size
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://optimafide.pages.dev'
@@ -54,6 +55,11 @@ def shell(lang, path, title, description, image):
             tag['content'] = value
     if image:
         page.select_one('meta[property="og:image"]')['content'] = HOST + '/' + image
+        page.select_one('meta[name="twitter:image"]')['content'] = HOST + '/' + image
+        for side, value in zip(('width', 'height'), image_size(ROOT / image)):
+            page.select_one(f'meta[property="og:image:{side}"]')['content'] = str(value)
+    page.select_one('meta[name="twitter:title"]')['content'] = title
+    page.select_one('meta[name="twitter:description"]')['content'] = description
     for link in page.select('link[rel=preload][as=image]'):
         link.decompose()
     for link in page.select('link[hreflang]'):
@@ -187,6 +193,7 @@ def save(page, lang, path):
     # Flat files: Cloudflare Pages serves /ru/directions/x for ru/directions/x.html.
     target = ROOT / (route(lang, path).strip('/') + '.html')
     target.parent.mkdir(parents=True, exist_ok=True)
+    add_image_sizes(page)
     html = str(page)
     if not html.lstrip().lower().startswith('<!doctype'):
         html = '<!DOCTYPE html>\n' + html

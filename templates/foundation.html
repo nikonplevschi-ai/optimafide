@@ -11,6 +11,8 @@
   <meta property="og:title" content="Optima Fide — fundație de binefacere în Republica Moldova">
   <meta property="og:description" content="Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.">
   <meta property="og:image" content="https://optimafide.pages.dev/assets/images/visual/optima-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Centrul rezidențial Optima Fide, Goianul Nou, Stăuceni">
   <meta property="og:url" content="https://optimafide.pages.dev/">
   <meta property="og:locale" content="ro_MD">
@@ -19,10 +21,13 @@
   <link rel="alternate" hreflang="en" href="https://optimafide.pages.dev/?lang=en">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="icon" href="favicon.ico?v=3" sizes="any">
+  <link rel="icon" href="favicon.ico?v=4" sizes="48x48">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-latin.woff2">
-  <link rel="preload" as="image" fetchpriority="high" href="assets/images/hero-center.webp">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/images/hero-center.webp" imagesrcset="assets/images/hero/home-800.webp 800w, assets/images/hero-center.webp 1425w" imagesizes="(max-width:720px) 100vw, 70vw">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <script type="application/ld+json">
   {
@@ -30,6 +35,13 @@
     "@type": ["NGO", "LocalBusiness"],
     "name": "Fundația Optima Fide",
     "description": "Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://optimafide.pages.dev/assets/icons/app-512-any.png",
+      "width": 512,
+      "height": 512
+    },
+    "image": "https://optimafide.pages.dev/assets/images/visual/optima-social.jpg",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "str. Gloriei nr. 4, s. Goianul Nou, or. Stăuceni",
@@ -37,6 +49,18 @@
     },
     "telephone": "+37379002064",
     "email": "optimafide.info@gmail.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "telephone": "+37379002064",
+      "email": "optimafide.info@gmail.com",
+      "availableLanguage": ["ro", "ru", "en"]
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 47.1198136,
+      "longitude": 28.8964502
+    },
     "url": "https://optimafide.pages.dev/",
     "sameAs": [
       "https://www.facebook.com/profile.php?id=100064660152285",
@@ -61,7 +85,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#top" aria-label="Optima Fide">
-        <span class="brand-emblem"><img src="assets/icons/app-512-any.png" width="128" height="128" alt="Logo Optima Fide"></span>
+        <span class="brand-emblem"><img src="assets/icons/app-192-any.png" width="128" height="128" alt="Logo Optima Fide"></span>
         <span class="signature-lock"><strong class="signature-name" aria-hidden="true"><b><i style="--i:0">O</i><i style="--i:1">P</i><i style="--i:2">T</i><i style="--i:3">I</i><i style="--i:4">M</i><i style="--i:5">A</i></b> <b><i style="--i:6">F</i><i style="--i:7">I</i><i style="--i:8">D</i><i style="--i:9">E</i></b></strong><em class="signature-motto"><small lang="ro"><i style="--i:0">Credem</i> <i style="--i:1">în</i> <i style="--i:2">om.</i></small><small lang="ru"><i style="--i:0">Вера</i> <i style="--i:1">в</i> <i style="--i:2">человека.</i></small><small lang="en"><i style="--i:0">Faith</i> <i style="--i:1">in</i> <i style="--i:2">people.</i></small></em></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Navigare principală"><a href="#about" data-i18n="rh_navAbout">Despre noi</a>
@@ -79,7 +103,7 @@
           <a href="#" data-lang="en">EN</a>
         </div>
         <a class="btn gold" href="center.html#consultatie" data-i18n="navCta">Consultație</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Meniu" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-label="Meniu" aria-expanded="false">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -87,7 +111,7 @@
   </header>
 
   <main id="top" tabindex="-1">
-<div class="foundation"><section class="rh-hero" id="home"><figure class="rh-building"><picture><img alt="Optima Fide" class="building-photo" fetchpriority="high"  sizes="(max-width:720px) 100vw, 70vw" height="1012" src="assets/images/hero-center.webp" width="1425"/></picture></figure><div class="rh-wrap rh-hero-grid"><div><p class="rh-over" data-i18n="rh_over">Demnitate · Speranță · Solidaritate</p><h1><span data-i18n="rh_hero1">Împreună,</span><br/><em class="rh-gold" data-i18n="rh_hero2">schimbăm vieți.</em></h1><p class="rh-script" data-i18n="rh_script">Binele începe cu fiecare dintre noi.</p><p class="rh-hero-copy" data-i18n="rh_intro">Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.</p><div class="rh-actions"><a class="rh-btn rh-goldbtn" href="#directions"><span data-i18n="rh_workCTA">Descoperă activitatea noastră</span> ↗</a><a class="rh-btn rh-outline" data-i18n="rh_partnerCTA" href="#partners">Devino partener</a><a class="rh-btn rh-outline" data-i18n="rh_helpCTA" href="#contacte">Am nevoie de sprijin</a></div><dl class="of-hero-stats">
+<div class="foundation"><section class="rh-hero" id="home"><figure class="rh-building"><picture><img alt="Optima Fide" class="building-photo" fetchpriority="high" srcset="assets/images/hero/home-800.webp 800w, assets/images/hero-center.webp 1425w" sizes="(max-width:720px) 100vw, 70vw" height="1012" src="assets/images/hero-center.webp" width="1425"/></picture></figure><div class="rh-wrap rh-hero-grid"><div><p class="rh-over" data-i18n="rh_over">Demnitate · Speranță · Solidaritate</p><h1><span data-i18n="rh_hero1">Împreună,</span> <br/><em class="rh-gold" data-i18n="rh_hero2">schimbăm vieți.</em></h1><p class="rh-script" data-i18n="rh_script">Binele începe cu fiecare dintre noi.</p><p class="rh-hero-copy" data-i18n="rh_intro">Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.</p><div class="rh-actions"><a class="rh-btn rh-goldbtn" href="#directions"><span data-i18n="rh_workCTA">Descoperă activitatea noastră</span> ↗</a><a class="rh-btn rh-outline" data-i18n="rh_partnerCTA" href="#partners">Devino partener</a><a class="rh-btn rh-outline" data-i18n="rh_helpCTA" href="#contacte">Am nevoie de sprijin</a></div><dl class="of-hero-stats">
 <div><dt data-of-count="1107">1 107</dt><dd data-i18n="heroStat1">beneficiari unici</dd></div>
 <div><dt data-of-count="10">10</dt><dd data-i18n="heroStat2">direcții de activitate</dd></div>
 <div><dt data-of-count="20">20</dt><dd data-i18n="heroStat3">parteneri</dd></div>
@@ -445,14 +469,14 @@
 
   <footer class="site-footer" data-reveal>
     <svg class="footer-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#faf6ed" d="M0 44C245 6 460 -3 705 19S1090 74 1440 14V0H0Z"/><path class="footer-wave-line" pathLength="1" fill="none" stroke="#d4ad65" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 44C245 6 460 -3 705 19S1090 74 1440 14"/></svg>
-    <div class="footer-inner"><div class="footer-grid"><div class="footer-brand"><div class="footer-brand-row"><img alt="Logo Optima Fide" decoding="async" height="128" loading="lazy" src="assets/icons/app-512-any.png" width="128"/><strong>Optima Fide</strong></div><p data-i18n="rh_intro">Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.</p><div class="footer-contact"><a href="tel:+37379002064">+37379002064</a><a href="mailto:optimafide.info@gmail.com">optimafide.info@gmail.com</a></div><div class="footer-social">
+    <div class="footer-inner"><div class="footer-grid"><div class="footer-brand"><div class="footer-brand-row"><img alt="Logo Optima Fide" decoding="async" height="128" loading="lazy" src="assets/icons/app-192-any.png" width="128"><strong>Optima Fide</strong></div><p data-i18n="rh_intro">Fundația Optima Fide sprijină persoane, familii și comunități prin inițiative sociale, educaționale, umanitare și programe de recuperare și reintegrare în Republica Moldova.</p><div class="footer-contact"><a href="tel:+37379002064">+37379002064</a><a href="mailto:optimafide.info@gmail.com">optimafide.info@gmail.com</a></div><div class="footer-social">
 <a href="https://wa.me/37379002064" rel="noopener noreferrer" target="_blank">WhatsApp</a>
 <a href="https://t.me/optimafide_bot" rel="noopener noreferrer" target="_blank">Telegram</a>
 <a href="viber://chat?number=%2B37379002064">Viber</a>
 <a href="https://www.facebook.com/profile.php?id=100064660152285" rel="noopener noreferrer" target="_blank">Facebook</a>
 </div></div><section class="footer-column"><h2 data-i18n="rh_navAbout">Despre fundație</h2><ul><li><a data-i18n="rh_navAbout" href="#about">Despre fundație</a></li><li><a data-i18n="navTeam" href="#echipa">Echipa</a></li><li><a data-i18n="documentsTitle" href="#documents">Documente și rapoarte</a></li><li><a data-i18n="navContact" href="#contacte">Contacte</a></li></ul></section>
 <section class="footer-column"><h2 data-i18n="directionsTitle">Direcții de activitate</h2><ul><li><a data-i18n="allActivities" href="#directions">Toate cele zece direcții</a></li><li><a data-i18n="rh_rehab" href="#recovery-center">Centrul de recuperare</a></li><li><a data-i18n="newsTitle" href="#news">Evenimente și noutăți</a></li></ul></section>
-<section class="footer-column"><h2 data-i18n="rh_projectOver">Proiecte și parteneriat</h2><ul><li><a data-i18n="rh_projectOver" href="#projects">Proiecte și parteneriat</a></li><li><a data-i18n="proposalsTitle" href="#proposals">Propuneri de proiect</a></li><li><a data-i18n="intl" href="#partners">Cooperare internațională</a></li></ul></section>
+<section class="footer-column"><h2 data-i18n="rh_projectOver">Proiecte și parteneriat</h2><ul><li><a data-i18n="rh_projectOver" href="#projects">Proiecte și parteneriat</a></li><li><a data-i18n="proposalsTitle" href="#proposals">Propuneri de proiect</a></li><li><a data-i18n="intl" href="#partners">Cooperare internațională</a></li><li><a href="https://search-foundations.optimafide.pp.ua/" rel="noopener noreferrer" target="_blank">Search Foundations</a></li></ul></section>
 <section class="footer-column"><h2 data-i18n="footerSupport">Participare și sprijin</h2><ul><li><a data-i18n="volunteeringTitle" href="#volunteering">Voluntariat</a></li><li><a data-i18n="communityTitle" href="#community">Inițiative comunitare</a></li><li><a data-i18n="navDonate" href="#donatii">Donații</a></li></ul></section></div>
     <div class="footer-base"><span>© <time id="footerYear">2026</time> Optima Fide</span><p data-i18n="rh_over">Demnitate · Speranță · Solidaritate</p></div></div>
   <div class="quiet-footer"><span aria-hidden="true">Optima Fide</span><button type="button" aria-pressed="false" data-reading="larger" data-i18n="larger">Text mărit</button><button type="button" aria-pressed="false" data-reading="contrast" data-i18n="contrast">Contrast ridicat</button></div></footer>

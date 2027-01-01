@@ -187,7 +187,7 @@ story += [
     Spacer(1, 4 * mm),
     p("<b>Phone:</b> +37379002064"),
     p("<b>Email:</b> optimafide.info@gmail.com"),
-    p("<b>Website:</b> https://recovery.optimafide.md/"),
+    p("<b>Website:</b> https://optimafide.pages.dev/"),
     p("<b>Address:</b> str. Gloriei nr. 4, s. Goianul Nou, or. Stăuceni, Republic of Moldova", "Small"),
 ]
 

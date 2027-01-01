@@ -364,12 +364,25 @@
   const hasText = el => [...el.childNodes].some(node => node.nodeType === 3 && node.data.trim());
   /* The ray goes on the element that holds the words: a heading may keep each line in its own span. */
   const parts = heading => {
-    if (hasText(heading)) return [heading];
-    const found = [...heading.querySelectorAll("*")].filter(hasText);
+    if (hasText(heading) || heading.querySelector(":scope > of-ray")) return [heading];
+    const found = [...heading.querySelectorAll(":not(of-ray)")].filter(el => hasText(el) || el.querySelector(":scope > of-ray"));
     return found.filter(el => !found.some(other => other !== el && other.contains(el)));
   };
 
-  const sweep = async (el, delay) => {
+  /* The words are wrapped in an inline <of-ray>: its box covers the whole letter, tails
+     included, and its padding does not move the lines. */
+  const wrap = part => {
+    const ready = part.querySelector(":scope > of-ray");
+    if (ready) return ready;
+    if (/flex|grid/.test(getComputedStyle(part).display)) return part;
+    const box = document.createElement("of-ray");
+    box.append(...part.childNodes);
+    part.append(box);
+    return box;
+  };
+
+  const sweep = async (part, delay) => {
+    const el = wrap(part);
     const style = getComputedStyle(el);
     if (style.backgroundImage !== "none") return;
     const [r, g, b] = (style.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
@@ -377,7 +390,8 @@
     /* The letters are see-through during the ray, so their shadow is drawn by a filter instead. */
     const shadow = style.textShadow === "none" || style.filter !== "none" ? ""
       : style.textShadow.split(/,(?![^(]*\))/).map(one => `drop-shadow(${one.trim()})`).join(" ");
-    const classes = ["of-ray", ...(light > .8 ? ["is-light"] : light > .42 ? ["is-gold"] : [])];
+    const oneLine = el !== part && el.getClientRects().length === 1;
+    const classes = ["of-ray", ...(oneLine ? ["is-line"] : []), ...(light > .8 ? ["is-light"] : light > .42 ? ["is-gold"] : [])];
     el.classList.add(...classes);
     if (shadow) el.style.filter = shadow;
     try {

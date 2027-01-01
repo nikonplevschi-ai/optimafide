@@ -627,6 +627,9 @@ a:hover .of-arrow.is-diagonal, button:hover .of-arrow.is-diagonal, a:focus-visib
       -webkit-background-clip: text !important; background-clip: text !important;
       -webkit-text-fill-color: transparent !important; text-shadow: none !important;
     }
+    /* Room for letter tails and italic overhang, without moving the text. */
+    of-ray.of-ray { padding-block: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    of-ray.of-ray.is-line { padding-inline: .15em; margin-inline: -.15em; }
     html:not(.quiet-contrast) .of-ray.is-light { --ray-edge: #f0c65f; --ray-core: #dda437; }
     html:not(.quiet-contrast) .of-ray.is-gold { --ray-edge: #ecc665; --ray-core: #fff0bd; }
   }

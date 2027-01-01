@@ -2,7 +2,7 @@
 
 Static website for Fundația „Optima Fide”.
 
-Published with GitHub Pages from the `main` branch.
+Public address: https://optimafide.pages.dev/
 
 ## Local verification
 

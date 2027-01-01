@@ -301,7 +301,6 @@
   const section = document.querySelector("#projects.of-projects");
   if (!section) return;
   const over = section.querySelector(".of-projects-intro .rh-over");
-  const title = section.querySelector(".of-projects-intro h2");
   const script = section.querySelector(".of-projects-intro .rh-script");
   if (over && !reduce) {
     const text = over.textContent;
@@ -315,9 +314,8 @@
     });
     over.classList.add("of-type");
   }
-  title && title.classList.add("of-shine");
   script && script.classList.add("of-write");
-  const items = [over, title, script].filter(Boolean);
+  const items = [over, script].filter(Boolean);
   const on = () => items.forEach(el => el.classList.add("is-on"));
   if (reduce || !("IntersectionObserver" in window)) return on();
   const io = new IntersectionObserver(entries => {
@@ -352,4 +350,72 @@
       setTimeout(() => { button.classList.remove("is-done"); button.textContent = label; }, 1800);
     });
   });
+})();
+
+/* 9. A golden ray crosses the letters of each heading when it comes into view, then
+      again after a calm pause while it stays there. Off for reduced motion and high contrast. */
+(() => {
+  const PAUSE = 9000, STAGGER = 140;
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  if (!CSS.supports("(-webkit-background-clip: text) or (background-clip: text)")) return;
+
+  const hasText = el => [...el.childNodes].some(node => node.nodeType === 3 && node.data.trim());
+  /* The ray goes on the element that holds the words: a heading may keep each line in its own span. */
+  const parts = heading => {
+    if (hasText(heading)) return [heading];
+    const found = [...heading.querySelectorAll("*")].filter(hasText);
+    return found.filter(el => !found.some(other => other !== el && other.contains(el)));
+  };
+
+  const sweep = async (el, delay) => {
+    const style = getComputedStyle(el);
+    if (style.backgroundImage !== "none") return;
+    const [r, g, b] = (style.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+    const light = (r * .299 + g * .587 + b * .114) / 255;
+    /* The letters are see-through during the ray, so their shadow is drawn by a filter instead. */
+    const shadow = style.textShadow === "none" || style.filter !== "none" ? ""
+      : style.textShadow.split(/,(?![^(]*\))/).map(one => `drop-shadow(${one.trim()})`).join(" ");
+    const classes = ["of-ray", ...(light > .8 ? ["is-light"] : light > .42 ? ["is-gold"] : [])];
+    el.classList.add(...classes);
+    if (shadow) el.style.filter = shadow;
+    try {
+      await el.animate({ backgroundPosition: ["100% 0", "0 0"] }, {
+        duration: Math.min(1300 + el.offsetWidth * .9, 2300), delay, fill: "both", easing: "cubic-bezier(.4,0,.3,1)"
+      }).finished;
+    } catch {} finally {
+      el.classList.remove(...classes);
+      if (shadow) el.style.removeProperty("filter");
+    }
+  };
+
+  const timers = new Map(), visible = new Set(), busy = new Set(), last = new WeakMap();
+  const plan = (heading, wait) => {
+    clearTimeout(timers.get(heading));
+    timers.set(heading, setTimeout(() => run(heading), wait));
+  };
+  const run = async heading => {
+    if (!visible.has(heading) || busy.has(heading)) return;
+    /* Wait until the heading has started to rise into place. */
+    if (heading.closest(".of-rv:not(.of-rv-in), .of-pre:not(.of-in)")) return plan(heading, 400);
+    if (!document.hidden && !reduce.matches && !root.classList.contains("quiet-contrast")) {
+      busy.add(heading);
+      await Promise.all(parts(heading).map((el, line) => sweep(el, line * 350)));
+      busy.delete(heading);
+      last.set(heading, performance.now());
+    }
+    if (visible.has(heading)) plan(heading, PAUSE);
+  };
+  const io = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) { visible.delete(target); clearTimeout(timers.get(target)); return; }
+      visible.add(target);
+      /* Scrolling back and forth does not make the ray flicker. */
+      const rest = last.has(target) ? Math.max(4000 - (performance.now() - last.get(target)), 0) : 0;
+      plan(target, 700 + rest + order++ * STAGGER);
+    });
+  }, { threshold: .5 });
+  document.querySelectorAll("h1, h2, h3, h4").forEach(heading => io.observe(heading));
 })();

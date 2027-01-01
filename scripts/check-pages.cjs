@@ -23,12 +23,45 @@ async function checkPage(browser, lang, center) {
   } finally { await page.close(); }
 }
 
+// The golden ray crosses the main heading, moves, and leaves the letters in their own colour.
+async function checkRay(browser, route) {
+  const page = await browser.newPage({viewport:{width:1280,height:850}});
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const name = route + " " + browser.browserType().name();
+  try {
+    await page.goto("http://127.0.0.1:8080" + route);
+    const size = () => page.evaluate(() => { const h=document.querySelector("h1"); return [h.offsetWidth,h.offsetHeight]; });
+    const before = await size();
+    await page.waitForSelector("h1 .of-ray", {state:"attached",timeout:15000});
+    const ray = () => page.evaluate(() => {
+      const el = document.querySelector("h1 .of-ray");
+      if (!el) return null;
+      const style = getComputedStyle(el);
+      return {clip:style.backgroundClip || style.webkitBackgroundClip,image:style.backgroundImage,fill:style.webkitTextFillColor,x:style.backgroundPositionX};
+    });
+    const first = await ray();
+    await page.waitForTimeout(300);
+    const second = await ray();
+    assert.ok(first && second, name + ": the ray ended too early");
+    assert.equal(first.clip, "text", name);
+    assert.match(first.image, /linear-gradient/, name);
+    assert.match(first.fill, /^(transparent|rgba\(0, 0, 0, 0\))$/, name);
+    assert.notEqual(first.x, second.x, name + ": the ray does not move");
+    assert.deepEqual(await size(), before, name + ": the heading changed size");
+    await page.waitForFunction(() => !document.querySelector("h1 .of-ray"), null, {timeout:15000});
+    assert.doesNotMatch(await page.evaluate(() => getComputedStyle(document.querySelector("h1 of-ray")).webkitTextFillColor), /^(transparent|rgba\(0, 0, 0, 0\))$/, name);
+    assert.deepEqual(errors, [], name);
+  } finally { await page.close(); }
+}
+
 async function main() {
   for (const engine of [chromium,firefox,webkit]) {
     const browser = await engine.launch();
     try {
       for (const lang of ["ro","ru","en"])
         for (const center of [false,true]) await checkPage(browser,lang,center);
+      for (const route of ["/","/ru/center/"]) await checkRay(browser,route);
     } finally { await browser.close(); }
   }
 }

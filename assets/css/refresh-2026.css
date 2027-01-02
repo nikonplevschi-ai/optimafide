@@ -947,3 +947,99 @@ html:not(.quiet-contrast) .site-header .lang-switch a:not(.active) { color: #2c3
   .foundation #home .of-hero-stats dt { font-size: 1.9rem; white-space: nowrap; }
   .foundation #home .of-hero-stats dd { font-size: 10px; letter-spacing: .02em; }
 }
+
+/* ---------- 30 areas of work: section buttons, photo slot, status, what we do ---------- */
+.directions-card[data-group="1"] { --direction-color: #085e50; }
+.directions-card[data-group="2"] { --direction-color: #1f4879; }
+.directions-card[data-group="3"] { --direction-color: #145251; }
+.directions-card[data-group="4"] { --direction-color: #6d4535; }
+.directions-card[data-group="5"] { --direction-color: #633f64; }
+.directions-card[data-group="6"] { --direction-color: #335537; }
+
+.of-area-tabs { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px auto 0; max-width: 76rem; scroll-margin-top: 96px; }
+.of-area-tabs button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; cursor: pointer;
+  border: 1px solid #d4ad65; border-radius: 999px; background: #fffdf7; color: #142f51;
+  font-family: inherit; font-size: .95rem; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+.of-area-tabs b { font-weight: 600; font-size: .85em; color: #6b5526; font-variant-numeric: lining-nums tabular-nums; transition: color .35s ease; }
+.of-area-tabs button[aria-pressed="true"] { background: #142f51; border-color: #142f51; color: #fff; }
+.of-area-tabs button[aria-pressed="true"] b { color: #ffe8b4; }
+.of-area-tabs button:focus-visible { outline: 3px solid #c99a3d; outline-offset: 3px; }
+@media (hover: hover) { .of-area-tabs button:not([aria-pressed="true"]):hover { background: #f6ecd6; } }
+
+#directions .rh-index > div { align-items: start; gap: 18px 24px; }
+#directions .rh-index section { padding: 0; margin: 0; background: none; }
+#directions .rh-index section > p { margin: 0 0 4px; padding: 0 .7rem; color: #6b5526; font-weight: 700; }
+#directions .rh-index section > a { display: flex; gap: 10px; align-items: baseline; padding-block: .55rem; line-height: 1.3; text-decoration: none; }
+#directions .rh-index section > a:hover { text-decoration: underline; }
+#directions .rh-index section > a b { font-weight: 600; color: #6b5526; font-variant-numeric: lining-nums tabular-nums; }
+
+/* Drawn panel in place of a photo that has not been chosen yet. */
+.directions-card-slot {
+  display: grid; place-items: center; min-width: 0; height: 100%; overflow: hidden; color: #ecd29a;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,232,180,.28), transparent 55%),
+    repeating-radial-gradient(circle at 50% 54%, transparent 0 46px, rgba(255,232,180,.13) 46px 47px),
+    linear-gradient(135deg, rgba(0,0,0,.05), rgba(0,0,0,.3)), var(--direction-color);
+}
+.directions-card-slot svg { width: clamp(92px, 11cqw, 150px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Only the current card and its neighbours load their photos. */
+.carousel-stage.is-live .directions-card:not(.is-active, .is-prev, .is-next, .is-far-prev, .is-far-next) img { display: none; }
+/* The rest keep their place in the layout but are not painted: thirty filtered layers slow Safari down. */
+.carousel-stage.is-live .directions-card:not(.is-active, .is-prev, .is-next, .is-far-prev, .is-far-next) { visibility: hidden; filter: none; will-change: auto; transition: none; }
+@media (min-width: 721px) { .carousel-stage.is-live .directions-card:not(.is-active, .is-prev, .is-next, .is-far-prev, .is-far-next) { display: none; } }
+
+.of-status { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+.of-status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }
+.of-status[data-status="active"]::before { background: currentColor; }
+.directions-card-copy .of-status { margin-top: 12px; color: #ffe8b4; }
+#directionDetail .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+#directionDetailKicker { font-variant-numeric: lining-nums tabular-nums; }
+#directionDetailStatus { color: #085e50; }
+.of-forms { margin-top: 14px; }
+#directionDetail .of-forms > p { margin: 0 0 6px; font-weight: 700; color: #142f51; }
+.of-forms ul { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; padding: 0; list-style: none; }
+.of-forms li { position: relative; padding-left: 18px; line-height: 1.45; }
+.of-forms li::before { content: ""; position: absolute; left: 0; top: .52em; width: 7px; height: 7px; border-radius: 50%; background: #c99a3d; }
+@media (min-width: 761px) { #directionDetail .of-detail-actions { grid-row: 1 / span 4; } }
+#directionDetail .of-more[hidden] { display: none; }
+@media (min-width: 1100px) { .of-area-tabs { gap: 6px; } .of-area-tabs button { padding-inline: 13px; gap: 6px; font-size: .86rem; } }
+
+@media (max-width: 720px) {
+  #directions .directions-carousel .directions-card { grid-template-rows: clamp(150px, 46cqw, 235px) 1fr; }
+  #directions .directions-card img, #directions .directions-card-slot { grid-row: 1; height: 100%; min-height: 0; }
+  #directions .directions-card .directions-card-copy { grid-row: 2; }
+  .of-area-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-block: 4px; scroll-margin-top: 80px; }
+  .of-area-tabs::-webkit-scrollbar { display: none; }
+  .of-area-tabs button { flex: none; }
+  .of-forms ul { flex-direction: column; }
+}
+@media (min-width: 721px) {
+  #directions .directions-carousel .directions-card { height: clamp(364px, 32cqw, 440px); }
+  #directions .directions-carousel .carousel-stage { min-height: clamp(376px, 32cqw, 452px); }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #directions .directions-carousel .directions-card { height: 430px; }
+  #directions .directions-carousel .carousel-stage { min-height: 442px; }
+}
+@media (max-width: 360px) { #directions .directions-card-copy h3 { font-size: 1.5rem; } }
+@media (min-width: 721px) { html[lang="ru"] .of-area-tabs { max-width: 47rem; } } /* three and three, no lone button */
+#directions .section-head > p { margin-inline: auto; }
+
+/* Card photos share one frame; licensed pictures say so. Larger card text. */
+.directions-card-stock { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(16,43,80,.86); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.3; pointer-events: none; }
+#directions .directions-card .directions-card-copy > p { margin-top: 10px; color: #fff; font-size: 1.04rem; line-height: 1.5; }
+.directions-card-copy .of-status { font-size: .92rem; }
+@media (min-width: 721px) {
+  #directions .directions-carousel .directions-card { height: clamp(420px, 34cqw, 470px); }
+  #directions .directions-carousel .carousel-stage { min-height: clamp(432px, 34cqw, 482px); }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #directions .directions-carousel .directions-card { height: 490px; }
+  #directions .directions-carousel .carousel-stage { min-height: 502px; }
+}
+/* A link to #activity-N must not scroll the carousel sideways. */
+#directions .directions-carousel { overflow: hidden; overflow: clip; }

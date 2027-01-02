@@ -63,15 +63,15 @@ def main() -> int:
             r'<article class="directions-card carousel-card" data-direction="(\d+)"',
             html,
         )
-        if direction_numbers != [str(number) for number in range(1, 11)]:
-            errors.append("directions carousel must contain exactly directions 1 through 10")
+        if direction_numbers != [str(number) for number in range(1, 31)]:
+            errors.append("directions carousel must contain exactly directions 1 through 30")
 
         for required_direction_marker in (
             'assets/images/directions/mobile-community-support.webp',
             'assets/images/directions/social-services-information.webp',
-            'data-direction="10"',
-            'data-i18n="direction8Title"',
-            'data-i18n="direction10Title"',
+            'data-direction="30"',
+            'direction8Title:',
+            'area30Title:',
             'direction8Detail:',
             'direction10ImageAlt:',
         ):

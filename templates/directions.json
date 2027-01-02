@@ -1,0 +1,1651 @@
+{
+ "groups": [
+  {
+   "id": 1,
+   "ro": "Protecție socială",
+   "ru": "Социальная защита",
+   "en": "Social protection"
+  },
+  {
+   "id": 2,
+   "ro": "Copii, familie, educație",
+   "ru": "Дети, семья, образование",
+   "en": "Children, family, education"
+  },
+  {
+   "id": 3,
+   "ro": "Sănătate și recuperare",
+   "ru": "Здоровье и реабилитация",
+   "en": "Health and recovery"
+  },
+  {
+   "id": 4,
+   "ro": "Ajutor umanitar",
+   "ru": "Гуманитарная помощь",
+   "en": "Humanitarian aid"
+  },
+  {
+   "id": 5,
+   "ro": "Muncă și integrare",
+   "ru": "Труд и интеграция",
+   "en": "Work and inclusion"
+  },
+  {
+   "id": 6,
+   "ro": "Mediu și comunitate",
+   "ru": "Экология и общество",
+   "en": "Environment and community"
+  }
+ ],
+ "statuses": {
+  "active": {
+   "ro": "Program activ",
+   "ru": "Действующая программа",
+   "en": "Active programme",
+   "forms": {
+    "ro": "Ce facem",
+    "ru": "Что мы делаем",
+    "en": "What we do"
+   }
+  },
+  "done": {
+   "ro": "Proiect realizat, căutăm continuarea",
+   "ru": "Реализованный проект, ищем продолжение",
+   "en": "Completed project, seeking continuation",
+   "forms": {
+    "ro": "Ce am făcut deja",
+    "ru": "Что уже сделали",
+    "en": "What we have already done"
+   }
+  },
+  "dev": {
+   "ro": "Program în pregătire",
+   "ru": "Программа в разработке",
+   "en": "Programme in development",
+   "forms": {
+    "ro": "Ce pregătim",
+    "ru": "Что готовим",
+    "en": "What we are preparing"
+   }
+  },
+  "funding": {
+   "ro": "Deschis pentru finanțare",
+   "ru": "Открыто для финансирования",
+   "en": "Seeking funding",
+   "forms": {
+    "ro": "Ce se poate susține",
+    "ru": "Что можно поддержать",
+    "en": "What you can support"
+   }
+  },
+  "partner": {
+   "ro": "Deschis pentru parteneriat",
+   "ru": "Возможность совместного проекта",
+   "en": "Partnership opportunity",
+   "forms": {
+    "ro": "Ce putem face împreună",
+    "ru": "Что можем сделать вместе",
+    "en": "What we can do together"
+   }
+  }
+ },
+ "actions": {
+  "help": {
+   "href": "#contacte",
+   "ro": "Cere ajutor",
+   "ru": "Обратиться за помощью",
+   "en": "Ask for help"
+  },
+  "support": {
+   "href": "#donatii",
+   "ro": "Susține această direcție",
+   "ru": "Поддержать направление",
+   "en": "Support this work"
+  },
+  "partner": {
+   "href": "mailto:optimafide.info@gmail.com?subject=Optima%20Fide",
+   "ro": "Propune un parteneriat",
+   "ru": "Предложить сотрудничество",
+   "en": "Propose a partnership"
+  },
+  "ask": {
+   "href": "mailto:optimafide.info@gmail.com?subject=Optima%20Fide",
+   "ro": "Află mai multe",
+   "ru": "Узнать подробнее",
+   "en": "Find out more"
+  },
+  "family": {
+   "href": "center.html#familie",
+   "ro": "Află despre sprijinul familiei",
+   "ru": "Узнать о поддержке семьи",
+   "en": "Explore family support"
+  },
+  "consult": {
+   "href": "center.html#consultatie",
+   "ro": "Solicită o consultație",
+   "ru": "Запросить консультацию",
+   "en": "Request a consultation"
+  },
+  "meeting": {
+   "href": "mailto:optimafide.info@gmail.com?subject=Optima%20Fide",
+   "ro": "Propune o întâlnire",
+   "ru": "Предложить встречу",
+   "en": "Propose a meeting"
+  },
+  "mobile": {
+   "href": "mailto:optimafide.info@gmail.com?subject=Optima%20Fide",
+   "ro": "Contactează echipa mobilă",
+   "ru": "Связаться с мобильной командой",
+   "en": "Contact the outreach team"
+  },
+  "green": {
+   "href": "#community",
+   "ro": "Propune o inițiativă",
+   "ru": "Предложить инициативу",
+   "en": "Propose an initiative"
+  },
+  "volunteer": {
+   "href": "#community",
+   "ro": "Vreau să particip",
+   "ru": "Хочу участвовать",
+   "en": "I want to take part"
+  }
+ },
+ "directions": [
+  {
+   "id": 1,
+   "group": 1,
+   "status": "active",
+   "action": "help",
+   "image": "assets/images/directions/social-support.webp",
+   "page": "social-support",
+   "ro": {
+    "title": "Sprijin pentru familii vulnerabile",
+    "accent": "Alături la greu",
+    "text": "Ajutăm familiile care au rămas fără venit, cresc singure copiii sau trec printr-o criză: cu lucruri necesare, sfat și însoțire.",
+    "detail": "Începem cu o discuție: ce s-a întâmplat, ce lipsește acum, cine mai poate ajuta. Apoi stabilim împreună pașii următori și rămânem aproape până când familia se descurcă singură.",
+    "forms": [
+     "ajutor material și bunuri de primă necesitate",
+     "produse de igienă și de uz casnic",
+     "consiliere socială individuală",
+     "îndrumare către serviciile sociale de stat",
+     "plan de sprijin pentru fiecare familie"
+    ],
+    "alt": "Oameni în sala de primire Optima Fide"
+   },
+   "ru": {
+    "title": "Помощь малообеспеченным семьям",
+    "accent": "Рядом в трудную минуту",
+    "text": "Помогаем семьям, которые потеряли доход, растят детей в одиночку или переживают кризис: вещами, советом и сопровождением.",
+    "detail": "Начинаем с разговора: что случилось, чего не хватает прямо сейчас, кто ещё может помочь. Затем вместе намечаем следующие шаги и остаёмся рядом, пока семья не справится сама.",
+    "forms": [
+     "материальная помощь и предметы первой необходимости",
+     "средства гигиены и бытовая химия",
+     "индивидуальная социальная консультация",
+     "направление в государственные социальные службы",
+     "план поддержки для каждой семьи"
+    ],
+    "alt": "Посетители в зале приёма Optima Fide"
+   },
+   "en": {
+    "title": "Support for Low-Income and Vulnerable Families",
+    "accent": "Beside you in hard times",
+    "text": "We help families who have lost their income, are raising children alone or are going through a crisis, with essentials, advice and guidance.",
+    "detail": "We start with a conversation: what happened, what is missing right now and who else can help. Then we agree the next steps together and stay close until the family can manage on its own.",
+    "forms": [
+     "material assistance and basic necessities",
+     "hygiene and household supplies",
+     "one-to-one social counselling",
+     "referral to public social services",
+     "a support plan for each family"
+    ],
+    "alt": "Visitors in the Optima Fide reception hall"
+   }
+  },
+  {
+   "id": 2,
+   "group": 1,
+   "status": "done",
+   "action": "support",
+   "image": "assets/images/directions/food-parcels.webp",
+   "page": "",
+   "ro": {
+    "title": "Ajutor alimentar și vouchere",
+    "accent": "Hrană pe masă",
+    "text": "Am oferit familiilor vouchere pentru alimente, ca fiecare să aleagă singură ce îi trebuie. Vrem să facem acest ajutor lunar.",
+    "detail": "În proiectul din 2024–2025, voucherele au ajuns la familii cu copii, la vârstnici și la refugiați, după analiza fiecărui caz. Împreună cu partenerii vrem să adăugăm pachete alimentare, hrană pentru copii și pachete de Crăciun și de Paști.",
+    "forms": [
+     "vouchere pentru alimente",
+     "vouchere pentru produse de igienă",
+     "sprijin pentru familii cu copii mici",
+     "ajutor pentru vârstnici singuri",
+     "evaluarea fiecărei situații înainte de ajutor"
+    ],
+    "alt": "Crupe, pachete cu alimente și cutii în portbagajul unei mașini"
+   },
+   "ru": {
+    "title": "Продовольственная помощь и ваучеры",
+    "accent": "Еда на столе",
+    "text": "Выдавали семьям ваучеры на продукты, чтобы каждая сама выбрала то, что ей нужно. Хотим сделать такую помощь ежемесячной.",
+    "detail": "В проекте 2024–2025 годов ваучеры получали семьи с детьми, пожилые люди и беженцы, и каждый случай мы рассматривали отдельно. Вместе с партнёрами хотим добавить продуктовые наборы, детское питание и наборы к Рождеству и Пасхе.",
+    "forms": [
+     "ваучеры на продукты питания",
+     "ваучеры на средства гигиены",
+     "поддержка семей с маленькими детьми",
+     "помощь одиноким пожилым людям",
+     "изучение каждой ситуации перед выдачей помощи"
+    ],
+    "alt": "Крупы, упаковки продуктов и коробки в багажнике автомобиля"
+   },
+   "en": {
+    "title": "Food Security and Food Vouchers",
+    "accent": "Food on the table",
+    "text": "We gave families food vouchers so that each could choose what it needed most. We want to make this support monthly.",
+    "detail": "In our 2024–2025 project, vouchers reached families with children, older people and refugees after a review of each case. With partners, we want to add food parcels, baby food, and Christmas and Easter packages.",
+    "forms": [
+     "food vouchers",
+     "vouchers for hygiene products",
+     "support for families with young children",
+     "help for older people living alone",
+     "a review of each situation before help is given"
+    ],
+    "alt": "Cereals, food packs and boxes in the back of a van"
+   }
+  },
+  {
+   "id": 3,
+   "group": 1,
+   "status": "dev",
+   "action": "partner",
+   "image": "assets/images/visual/dining-room.webp",
+   "page": "",
+   "ro": {
+    "title": "Cantină socială și mese calde",
+    "accent": "O masă caldă",
+    "text": "Pregătim o cantină socială pentru oameni fără adăpost, vârstnici și copii. Căutăm parteneri pentru bucătărie și produse.",
+    "detail": "Cantina socială este prevăzută în statutul fundației. Astăzi gătim pentru locuitorii centrului nostru; următorul pas este ca masa caldă să ajungă și la oamenii din comunitate care au nevoie de ea.",
+    "forms": [
+     "prânzuri calde gratuite",
+     "livrarea mesei la persoane cu mobilitate redusă",
+     "mese pentru copii din familii cu venituri mici",
+     "echipament de bucătărie",
+     "depozit de alimente pentru programe caritabile"
+    ],
+    "alt": "Mese pregătite în sala de mese a centrului Optima Fide"
+   },
+   "ru": {
+    "title": "Социальная столовая и горячее питание",
+    "accent": "Тёплый обед",
+    "text": "Готовим социальную столовую для бездомных, пожилых людей и детей. Ищем партнёров для оснащения кухни и закупки продуктов.",
+    "detail": "Социальная столовая предусмотрена уставом фонда. Сегодня мы готовим для жителей нашего центра. Следующий шаг: чтобы горячий обед получали и нуждающиеся люди из округи.",
+    "forms": [
+     "бесплатные горячие обеды",
+     "доставка еды маломобильным людям",
+     "питание детей из малообеспеченных семей",
+     "кухонное оборудование",
+     "продовольственный склад для благотворительных программ"
+    ],
+    "alt": "Накрытые столы в столовой центра Optima Fide"
+   },
+   "en": {
+    "title": "Community Kitchen and Hot Meals",
+    "accent": "A warm meal",
+    "text": "We are preparing a community kitchen for homeless people, older people and children, and are looking for partners to equip and supply it.",
+    "detail": "A community kitchen is part of the foundation’s statute. Today we cook for the residents of our centre; the next step is to bring hot meals to people in need in the wider community.",
+    "forms": [
+     "free hot lunches",
+     "meal delivery for people with limited mobility",
+     "meals for children from low-income families",
+     "kitchen equipment",
+     "a food store for charitable programmes"
+    ],
+    "alt": "Tables set in the dining room of the Optima Fide centre"
+   }
+  },
+  {
+   "id": 4,
+   "group": 1,
+   "status": "done",
+   "action": "support",
+   "image": "assets/images/directions/elderly-groceries.webp",
+   "page": "",
+   "ro": {
+    "title": "Ajutor pentru vârstnici singuri",
+    "accent": "Nimeni singur",
+    "text": "Am mers acasă la vârstnici singuri cu vouchere pentru alimente și medicamente și cu timp pentru o discuție. Vrem vizite regulate.",
+    "detail": "La unii dintre ei nu mai venise nimeni de mult. De aceea în echipă a fost și un psiholog, iar cine avea nevoie era însoțit până la magazin. Cu sprijinul partenerilor, aceste vizite pot deveni permanente.",
+    "forms": [
+     "vizite la domiciliu",
+     "vouchere pentru alimente și medicamente",
+     "discuții cu psihologul",
+     "însoțire la cumpărături",
+     "ieșiri culturale și întâlniri"
+    ],
+    "alt": "Ilustrație: o voluntară îi dă unui bărbat în vârstă o pungă cu alimente"
+   },
+   "ru": {
+    "title": "Помощь пожилым и одиноким людям",
+    "accent": "Никто не один",
+    "text": "Приезжали к одиноким пожилым людям с ваучерами на продукты и лекарства и со временем на разговор. Хотим навещать их постоянно.",
+    "detail": "К некоторым давно никто не приходил. Поэтому в команде был психолог, а тех, кому это было нужно, мы провожали до магазина. С поддержкой партнёров такие визиты могут стать постоянными.",
+    "forms": [
+     "визиты на дом",
+     "ваучеры на продукты и лекарства",
+     "беседы с психологом",
+     "сопровождение в магазин",
+     "культурные выходы и встречи"
+    ],
+    "alt": "Иллюстрация: волонтёр передаёт пожилому мужчине пакет с продуктами"
+   },
+   "en": {
+    "title": "Elderly Care and Social Inclusion",
+    "accent": "No one alone",
+    "text": "We visited older people living alone with food and medicine vouchers, and with time to talk. We want these visits to be regular.",
+    "detail": "Some of them had not had a visitor for a long time. That is why a psychologist was part of the team, and anyone who needed it was accompanied to the shop. With partners’ support, these visits can become permanent.",
+    "forms": [
+     "home visits",
+     "food and medicine vouchers",
+     "conversations with a psychologist",
+     "company on shopping trips",
+     "cultural outings and gatherings"
+    ],
+    "alt": "Illustration: a volunteer hands an older man a bag of groceries"
+   },
+   "stock": true,
+   "focus": "50% 10%"
+  },
+  {
+   "id": 5,
+   "group": 1,
+   "status": "done",
+   "action": "support",
+   "image": "assets/images/directions/wheelchair-support.webp",
+   "page": "",
+   "ro": {
+    "title": "Sprijin pentru persoane cu dizabilități",
+    "accent": "Fără bariere",
+    "text": "Persoanele cu dizabilități au primit de la noi vouchere, consultații și locuri la ieșiri culturale. Urmează echipamente și locuințe adaptate.",
+    "detail": "Dizabilitatea nu trebuie să însemne izolare. Vrem să continuăm cu fotolii rulante, cadre de mers și cârje, cu adaptarea locuințelor și cu sprijin pentru familiile care cresc copii cu dizabilități.",
+    "forms": [
+     "vouchere pentru alimente și medicamente",
+     "consultații psihologice și juridice",
+     "vizite la domiciliu",
+     "participare la muzee, teatre și expoziții"
+    ],
+    "alt": "Ilustrație: o tânără în fotoliu rulant și persoana care o ajută"
+   },
+   "ru": {
+    "title": "Поддержка людей с инвалидностью",
+    "accent": "Без барьеров",
+    "text": "Люди с инвалидностью получали у нас ваучеры, консультации и места в культурных поездках. Дальше: оборудование и удобное жильё.",
+    "detail": "Инвалидность не должна означать изоляцию. Хотим продолжить: инвалидные коляски, ходунки и костыли, приспособление жилья и поддержка семей, где растут дети с инвалидностью.",
+    "forms": [
+     "ваучеры на продукты и лекарства",
+     "психологические и юридические консультации",
+     "визиты на дом",
+     "посещение музеев, театров и выставок"
+    ],
+    "alt": "Иллюстрация: девушка в инвалидной коляске и помогающий ей человек"
+   },
+   "en": {
+    "title": "Disability Inclusion and Accessibility",
+    "accent": "Without barriers",
+    "text": "People with disabilities have received vouchers, advice and places on cultural outings from us. Next come equipment and accessible homes.",
+    "detail": "Disability should not mean isolation. We want to go further with wheelchairs, walkers and crutches, home adaptations, and support for families raising children with disabilities.",
+    "forms": [
+     "food and medicine vouchers",
+     "psychological and legal advice",
+     "home visits",
+     "visits to museums, theatres and exhibitions"
+    ],
+    "alt": "Illustration: a young woman in a wheelchair and the person assisting her"
+   },
+   "stock": true,
+   "focus": "50% 5%"
+  },
+  {
+   "id": 6,
+   "group": 1,
+   "status": "done",
+   "action": "support",
+   "image": "assets/images/directions/firewood.webp",
+   "page": "",
+   "ro": {
+    "title": "Ajutor de iarnă și căldură în case",
+    "accent": "Căldură în casă",
+    "text": "Am ajutat familii de refugiați cu lemne pentru încălzire. Vrem ca în fiecare iarnă să ajungem și la familii din satele Moldovei.",
+    "detail": "În vizitele noastre am văzut case reci și umede, fără încălzire. Pentru iernile următoare căutăm parteneri pentru lemne, haine și pături călduroase, repararea sobelor și izolarea caselor.",
+    "forms": [
+     "lemne și paleți pentru încălzire",
+     "livrare până la casă",
+     "identificarea locuințelor fără încălzire"
+    ],
+    "alt": "Ilustrație: lemne de foc despicate și stivuite"
+   },
+   "ru": {
+    "title": "Зимняя помощь и тепло в домах",
+    "accent": "Тепло в доме",
+    "text": "Помогали семьям беженцев дровами для отопления. Хотим каждую зиму приходить и к семьям в молдавских сёлах.",
+    "detail": "Во время выездов мы видели холодные и сырые дома без отопления. К следующим зимам ищем партнёров, чтобы привозить дрова, тёплые вещи и одеяла, чинить печи и утеплять дома.",
+    "forms": [
+     "дрова и паллеты для отопления",
+     "доставка до дома",
+     "выявление домов без отопления"
+    ],
+    "alt": "Иллюстрация: сложенные колотые дрова"
+   },
+   "en": {
+    "title": "Winter Assistance and Energy Poverty Reduction",
+    "accent": "Warmth at home",
+    "text": "We helped refugee families with firewood for heating. We want to reach families in Moldovan villages every winter too.",
+    "detail": "On our visits we saw cold, damp homes with no heating. For the coming winters we are looking for partners to help with firewood, warm clothes and blankets, stove repairs and home insulation.",
+    "forms": [
+     "firewood and pallets for heating",
+     "delivery to the door",
+     "identifying homes without heating"
+    ],
+    "alt": "Illustration: stacked split firewood"
+   },
+   "stock": true
+  },
+  {
+   "id": 7,
+   "group": 2,
+   "status": "funding",
+   "action": "support",
+   "image": "assets/images/directions/school-backpack.webp",
+   "page": "",
+   "ro": {
+    "title": "Pregătirea copiilor pentru școală",
+    "accent": "Gata de școală",
+    "text": "Ghiozdan, caiete, haine și încălțăminte: vrem ca fiecare copil să înceapă școala cu demnitate. Programul caută finanțare.",
+    "detail": "Puteți susține un copil, o clasă, o școală sau un grup de familii. Ne gândim în primul rând la copiii din sate, la copiii refugiați și la cei din familii aflate în criză.",
+    "forms": [
+     "ghiozdane și rechizite",
+     "haine și încălțăminte pentru școală",
+     "echipament sportiv",
+     "materiale pentru desen și creație",
+     "laptopuri și tablete pentru învățare"
+    ],
+    "alt": "Ilustrație: ghiozdan cu caiete, pixuri și foarfece"
+   },
+   "ru": {
+    "title": "Подготовка детей к школе",
+    "accent": "Готов к школе",
+    "text": "Рюкзак, тетради, одежда и обувь: хотим, чтобы каждый ребёнок достойно начал учебный год. Программа ищет финансирование.",
+    "detail": "Можно поддержать одного ребёнка, класс, школу или группу семей. В первую очередь думаем о детях из сёл, детях беженцев и детях из семей в кризисе.",
+    "forms": [
+     "рюкзаки и школьные принадлежности",
+     "школьная одежда и обувь",
+     "спортивная форма",
+     "материалы для рисования и творчества",
+     "ноутбуки и планшеты для учёбы"
+    ],
+    "alt": "Иллюстрация: рюкзак с тетрадями, ручками и ножницами"
+   },
+   "en": {
+    "title": "Back to School: Equal Opportunities for Every Child",
+    "accent": "Ready for school",
+    "text": "A backpack, notebooks, clothes and shoes: we want every child to start school with dignity. This programme is seeking funding.",
+    "detail": "You can support one child, a class, a school or a group of families. We think first of children from villages, refugee children and children from families in crisis.",
+    "forms": [
+     "backpacks and school supplies",
+     "school clothes and shoes",
+     "sportswear",
+     "art and craft materials",
+     "laptops and tablets for learning"
+    ],
+    "alt": "Illustration: a backpack with notebooks, pens and scissors"
+   },
+   "stock": true
+  },
+  {
+   "id": 8,
+   "group": 2,
+   "status": "active",
+   "action": "support",
+   "image": "assets/images/directions/children-lesson.webp",
+   "page": "",
+   "ro": {
+    "title": "Sprijin pentru copii din familii vulnerabile",
+    "accent": "Copilărie ocrotită",
+    "text": "Ajutăm copiii din familii aflate în dificultate să învețe, să se joace și să se simtă în siguranță alături de adulți de încredere.",
+    "detail": "Lucrăm cu copiii și, în același timp, cu părinții lor. Sunt binevenite și familiile care trec prin consecințele dependenței, prin despărțire sau prin pierderea locuinței.",
+    "forms": [
+     "ajutor la teme",
+     "ateliere de creație și jocuri",
+     "serbări de Crăciun și Anul Nou",
+     "vizite la teatru, muzeu și cinema",
+     "sprijin psihologic pentru copii și părinți"
+    ],
+    "alt": "Ilustrație: copii așezați cu spatele la cameră ascultă o educatoare"
+   },
+   "ru": {
+    "title": "Поддержка детей из уязвимых семей",
+    "accent": "Детство под защитой",
+    "text": "Помогаем детям из семей в трудной ситуации учиться, играть и чувствовать себя в безопасности рядом с надёжными взрослыми.",
+    "detail": "Работаем с детьми и одновременно с их родителями. Мы рады и семьям, которые переживают последствия зависимости, расставание или потерю дома.",
+    "forms": [
+     "помощь с домашними заданиями",
+     "творческие занятия и игры",
+     "рождественские и новогодние праздники",
+     "походы в театр, музей и кино",
+     "психологическая поддержка детей и родителей"
+    ],
+    "alt": "Иллюстрация: дети сидят спиной к камере и слушают педагога"
+   },
+   "en": {
+    "title": "Child Welfare and Equal Opportunities",
+    "accent": "A protected childhood",
+    "text": "We help children from families in difficulty to learn, play and feel safe with adults they can trust.",
+    "detail": "We work with children and, at the same time, with their parents. Families facing the effects of addiction, separation or the loss of a home are welcome too.",
+    "forms": [
+     "homework support",
+     "creative workshops and games",
+     "Christmas and New Year celebrations",
+     "trips to the theatre, museums and cinema",
+     "psychological support for children and parents"
+    ],
+    "alt": "Illustration: children seen from behind listening to a teacher"
+   },
+   "stock": true,
+   "focus": "50% 10%"
+  },
+  {
+   "id": 9,
+   "group": 2,
+   "status": "done",
+   "action": "support",
+   "image": "assets/images/directions/baby-supplies.webp",
+   "page": "",
+   "ro": {
+    "title": "Sprijin pentru gravide, mame și bebeluși",
+    "accent": "Primii pași",
+    "text": "Mamele cu copii mici au primit de la noi scutece, produse de îngrijire și vouchere. Pregătim un sprijin permanent pentru ele.",
+    "detail": "Statutul fundației prevede un centru de susținere pentru femei însărcinate și mame cu copii. Căutăm parteneri pentru truse de nou-născut, pătuțuri, cărucioare și însoțirea mamelor tinere.",
+    "forms": [
+     "scutece și produse de igienă pentru copii",
+     "vouchere pentru alimente",
+     "sprijin pentru mame care cresc singure copiii",
+     "consiliere psihologică"
+    ],
+    "alt": "Ilustrație: scutece pentru bebeluși așezate într-un coș"
+   },
+   "ru": {
+    "title": "Поддержка беременных, матерей и малышей",
+    "accent": "Первые шаги",
+    "text": "Мамы с маленькими детьми получали у нас подгузники, средства ухода и ваучеры. Готовим для них постоянную поддержку.",
+    "detail": "Устав фонда предусматривает центр поддержки беременных женщин и матерей с детьми. Ищем партнёров для наборов новорождённым, кроваток, колясок и сопровождения молодых мам.",
+    "forms": [
+     "подгузники и детские средства гигиены",
+     "ваучеры на продукты",
+     "поддержка одиноких матерей",
+     "психологическая консультация"
+    ],
+    "alt": "Иллюстрация: детские подгузники, сложенные в корзине"
+   },
+   "en": {
+    "title": "Maternal and Infant Support",
+    "accent": "First steps",
+    "text": "Mothers with young children have received nappies, baby care products and vouchers from us. We are preparing lasting support for them.",
+    "detail": "The foundation’s statute provides for a support centre for pregnant women and mothers with children. We are looking for partners for newborn kits, cots, prams and guidance for young mothers.",
+    "forms": [
+     "nappies and baby hygiene products",
+     "food vouchers",
+     "support for single mothers",
+     "psychological counselling"
+    ],
+    "alt": "Illustration: baby nappies arranged in a basket"
+   },
+   "stock": true
+  },
+  {
+   "id": 10,
+   "group": 2,
+   "status": "active",
+   "action": "family",
+   "image": "assets/images/directions/family-support.webp",
+   "page": "family-support",
+   "ro": {
+    "title": "Consolidarea familiei și a relațiilor",
+    "accent": "Din nou împreună",
+    "text": "Ajutăm soții, părinții și copiii să vorbească din nou între ei, să depășească conflictele și să treacă împreună prin criză.",
+    "detail": "Lucrăm cu întreaga familie, mai ales atunci când cineva drag suferă de o dependență. Dacă în casă există violență, îndrumăm spre serviciile specializate.",
+    "forms": [
+     "consiliere pentru familie",
+     "sprijin pentru rudele persoanelor cu dependențe",
+     "discuții cu părinții",
+     "refacerea legăturii dintre părinți și copii",
+     "îndrumare către servicii specializate"
+    ],
+    "alt": "Copil și adulți la un joc de masă la Optima Fide"
+   },
+   "ru": {
+    "title": "Укрепление семьи и отношений",
+    "accent": "Снова вместе",
+    "text": "Помогаем супругам, родителям и детям снова говорить друг с другом, преодолевать конфликты и вместе проходить через кризис.",
+    "detail": "Работаем со всей семьёй, особенно когда близкий человек страдает зависимостью. Если дома есть насилие, направляем в профильные службы.",
+    "forms": [
+     "семейное консультирование",
+     "поддержка родственников зависимых людей",
+     "беседы с родителями",
+     "восстановление связи между родителями и детьми",
+     "направление в профильные службы"
+    ],
+    "alt": "Ребёнок и взрослые за настольной игрой в Optima Fide"
+   },
+   "en": {
+    "title": "Family Strengthening and Counselling",
+    "accent": "Together again",
+    "text": "We help couples, parents and children talk to each other again, move past conflict and go through a crisis together.",
+    "detail": "We work with the whole family, especially when a loved one is struggling with addiction. Where there is violence at home, we refer people to specialised services.",
+    "forms": [
+     "family counselling",
+     "support for relatives of people with addictions",
+     "conversations with parents",
+     "rebuilding bonds between parents and children",
+     "referral to specialised services"
+    ],
+    "alt": "A child and adults playing a board game at Optima Fide"
+   }
+  },
+  {
+   "id": 11,
+   "group": 2,
+   "status": "active",
+   "action": "ask",
+   "image": "assets/images/directions/children-education.webp",
+   "page": "children-education",
+   "ro": {
+    "title": "Tabere, sport și timp liber sănătos",
+    "accent": "Loc de bucurie",
+    "text": "Organizăm pentru copii și adolescenți ateliere, excursii și sărbători, iar vara îi ajutăm să ajungă în tabere.",
+    "detail": "Joaca, mișcarea și prietenia cresc copii mai puternici. Vrem mai multe tabere, echipament sportiv și sprijin pentru copiii și sportivii talentați.",
+    "forms": [
+     "ateliere creative",
+     "excursii și ieșiri culturale",
+     "participare la tabere de vară cu parteneri",
+     "jocuri de masă și activități în grup",
+     "sărbători pentru copii"
+    ],
+    "alt": "Atelier creativ pentru copii și adulți la Optima Fide"
+   },
+   "ru": {
+    "title": "Детские лагеря, спорт и здоровый досуг",
+    "accent": "Место для радости",
+    "text": "Проводим для детей и подростков творческие занятия, экскурсии и праздники, а летом помогаем им попасть в лагерь.",
+    "detail": "Игра, движение и дружба растят сильных детей. Хотим больше лагерей, спортивного инвентаря и поддержки для талантливых детей и юных спортсменов.",
+    "forms": [
+     "творческие мастерские",
+     "экскурсии и культурные выходы",
+     "участие в летних лагерях партнёров",
+     "настольные игры и групповые занятия",
+     "детские праздники"
+    ],
+    "alt": "Творческое занятие детей и взрослых в Optima Fide"
+   },
+   "en": {
+    "title": "Children’s Camps, Sports and Recreation",
+    "accent": "Room for joy",
+    "text": "We run creative workshops, trips and celebrations for children and teenagers, and help them join summer camps.",
+    "detail": "Play, movement and friendship help children grow strong. We want more camps, sports equipment, and support for talented children and young athletes.",
+    "forms": [
+     "creative workshops",
+     "excursions and cultural outings",
+     "places at partners’ summer camps",
+     "board games and group activities",
+     "celebrations for children"
+    ],
+    "alt": "Creative workshop for children and adults at Optima Fide"
+   }
+  },
+  {
+   "id": 12,
+   "group": 2,
+   "status": "active",
+   "action": "ask",
+   "image": "assets/images/directions/education-skills.webp",
+   "page": "",
+   "ro": {
+    "title": "Educație, limbi și tehnologii digitale",
+    "accent": "Învățăm împreună",
+    "text": "Limba română, engleza și calculatorul deschid uși. Învățăm împreună cu copii și adulți, pe înțelesul fiecăruia.",
+    "detail": "Cursurile i-au ajutat pe refugiați să vorbească cu vecinii, la magazin și la serviciu. Următorul pas este o clasă de calculatoare, cu lecții de programare, inteligență artificială și siguranță pe internet.",
+    "forms": [
+     "cursuri de limba română",
+     "cursuri de engleză pentru elevi",
+     "lecții de calculator pentru copii și adulți",
+     "pregătirea temelor",
+     "noțiuni de plan de afaceri"
+    ],
+    "alt": "Lecție de limba română la Optima Fide"
+   },
+   "ru": {
+    "title": "Образование, языки и цифровые технологии",
+    "accent": "Учимся вместе",
+    "text": "Румынский, английский и компьютер открывают двери. Учимся вместе с детьми и взрослыми, понятно для каждого.",
+    "detail": "Курсы помогли беженцам говорить с соседями, в магазине и на работе. Следующий шаг: компьютерный класс с уроками программирования, искусственного интеллекта и безопасности в интернете.",
+    "forms": [
+     "курсы румынского языка",
+     "английский для школьников",
+     "компьютерные занятия для детей и взрослых",
+     "подготовка домашних заданий",
+     "основы бизнес-плана"
+    ],
+    "alt": "Занятие румынским языком в Optima Fide"
+   },
+   "en": {
+    "title": "Education, Languages and Digital Skills",
+    "accent": "Learning together",
+    "text": "Romanian, English and computer skills open doors. We learn with children and adults, at a pace that suits each of them.",
+    "detail": "The courses helped refugees talk with neighbours, in shops and at work. The next step is a computer classroom with lessons in coding, artificial intelligence and online safety.",
+    "forms": [
+     "Romanian language courses",
+     "English for schoolchildren",
+     "computer lessons for children and adults",
+     "homework sessions",
+     "business plan basics"
+    ],
+    "alt": "Romanian language lesson at Optima Fide"
+   }
+  },
+  {
+   "id": 13,
+   "group": 3,
+   "status": "done",
+   "action": "support",
+   "image": "assets/images/directions/pharmacy-help.webp",
+   "page": "",
+   "ro": {
+    "title": "Acces la medicamente și ajutor medical",
+    "accent": "Grijă pentru sănătate",
+    "text": "Am oferit vouchere de farmacie pe baza rețetei medicului, pentru ca tratamentul prescris să nu fie întrerupt.",
+    "detail": "Cererile vin de la vârstnici, oameni cu boli cronice și familii cu copii bolnavi. Fundația sprijină accesul la îngrijire; serviciile medicale sunt oferite de specialiști calificați și autorizați.",
+    "forms": [
+     "vouchere pentru medicamente prescrise",
+     "verificarea rețetei și a certificatului medical",
+     "îndrumare către instituții medicale",
+     "sprijin psihologic pentru persoane cu boli grave"
+    ],
+    "alt": "Ilustrație: un farmacist îi dă unei cliente un flacon"
+   },
+   "ru": {
+    "title": "Доступ к лекарствам и медицинской помощи",
+    "accent": "Забота о здоровье",
+    "text": "Выдавали аптечные ваучеры по рецепту врача, чтобы назначенное лечение не прерывалось.",
+    "detail": "За помощью обращаются пожилые люди, люди с хроническими болезнями и семьи с больными детьми. Фонд поддерживает доступ к помощи, а медицинские услуги оказывают квалифицированные и уполномоченные специалисты.",
+    "forms": [
+     "ваучеры на назначенные лекарства",
+     "проверка рецепта и медицинской справки",
+     "направление в медицинские учреждения",
+     "психологическая поддержка тяжело больных людей"
+    ],
+    "alt": "Иллюстрация: фармацевт передаёт покупательнице флакон"
+   },
+   "en": {
+    "title": "Access to Medicines and Healthcare",
+    "accent": "Care for health",
+    "text": "We provided pharmacy vouchers based on a doctor’s prescription, so that prescribed treatment would not be interrupted.",
+    "detail": "Requests come from older people, people with chronic illness and families with sick children. The foundation supports access to care; medical services are provided by qualified and authorised professionals.",
+    "forms": [
+     "vouchers for prescribed medicines",
+     "review of the prescription and medical certificate",
+     "referral to medical institutions",
+     "psychological support for people with serious illness"
+    ],
+    "alt": "Illustration: a pharmacist hands a bottle to a customer"
+   },
+   "stock": true,
+   "focus": "50% 20%"
+  },
+  {
+   "id": 14,
+   "group": 3,
+   "status": "active",
+   "action": "consult",
+   "image": "assets/images/visual/group-room.webp",
+   "page": "",
+   "ro": {
+    "title": "Sprijin psihologic și psihosocial",
+    "accent": "Cineva te ascultă",
+    "text": "Oferim discuții individuale și de grup celor care trec prin stres, pierdere, singurătate sau o criză în familie.",
+    "detail": "Uneori primul ajutor este un om care ascultă fără să judece. Lucrăm cu adulți, adolescenți, părinți și refugiați, în ritmul fiecăruia și cu respect pentru confidențialitate.",
+    "forms": [
+     "consiliere psihologică individuală",
+     "grupuri de sprijin",
+     "ajutor după stres și evenimente traumatice",
+     "sprijin pentru părinți și adolescenți",
+     "îndrumare spirituală, la dorință"
+    ],
+    "alt": "Sala pentru întâlniri de grup a centrului Optima Fide"
+   },
+   "ru": {
+    "title": "Психологическая и психосоциальная поддержка",
+    "accent": "Вас услышат",
+    "text": "Проводим личные и групповые встречи для тех, кто переживает стресс, утрату, одиночество или семейный кризис.",
+    "detail": "Иногда первая помощь: это человек, который слушает и не осуждает. Работаем со взрослыми, подростками, родителями и беженцами, в удобном для каждого темпе и с уважением к личной тайне.",
+    "forms": [
+     "индивидуальные консультации психолога",
+     "группы поддержки",
+     "помощь после стресса и травматических событий",
+     "поддержка родителей и подростков",
+     "духовное сопровождение по желанию"
+    ],
+    "alt": "Зал групповых встреч центра Optima Fide"
+   },
+   "en": {
+    "title": "Mental Health and Psychosocial Support",
+    "accent": "Someone to listen",
+    "text": "We offer one-to-one and group sessions for people living with stress, loss, loneliness or a family crisis.",
+    "detail": "Sometimes first aid is a person who listens without judging. We work with adults, teenagers, parents and refugees, at each person’s pace and with respect for confidentiality.",
+    "forms": [
+     "individual psychological counselling",
+     "support groups",
+     "help after stress and traumatic events",
+     "support for parents and teenagers",
+     "spiritual guidance, if wished"
+    ],
+    "alt": "Group meeting room at the Optima Fide centre"
+   }
+  },
+  {
+   "id": 15,
+   "group": 3,
+   "status": "active",
+   "action": "meeting",
+   "image": "assets/images/gallery/gallery-students-visit.webp",
+   "page": "prevention",
+   "ro": {
+    "title": "Prevenirea dependențelor la tineri",
+    "accent": "Dialog deschis",
+    "text": "Vorbim cu elevii și studenții despre droguri, alcool, fumat, vapare și jocuri de noroc, deschis și fără morală.",
+    "detail": "La întâlniri participă specialiști și oameni care au trecut prin dependență și s-au recuperat. Pregătim și materiale pentru părinți și profesori, ca discuția să continue acasă și la școală.",
+    "forms": [
+     "întâlniri în școli, licee și colegii",
+     "vizite ale elevilor la fundație",
+     "povești reale de recuperare",
+     "materiale informative",
+     "discuții despre ecrane și jocuri de noroc"
+    ],
+    "alt": "Întâlnire cu studente la Optima Fide"
+   },
+   "ru": {
+    "title": "Профилактика зависимостей у молодёжи",
+    "accent": "Открытый разговор",
+    "text": "Говорим со школьниками и студентами о наркотиках, алкоголе, курении, вейпинге и азартных играх, открыто и без нравоучений.",
+    "detail": "Во встречах участвуют специалисты и люди, которые прошли через зависимость и восстановились. Готовим и материалы для родителей и учителей, чтобы разговор продолжался дома и в школе.",
+    "forms": [
+     "встречи в школах, лицеях и колледжах",
+     "визиты учеников в фонд",
+     "реальные истории восстановления",
+     "информационные материалы",
+     "разговор об экранах и азартных играх"
+    ],
+    "alt": "Встреча со студентками в Optima Fide"
+   },
+   "en": {
+    "title": "Youth Addiction Prevention and Healthy Lifestyles",
+    "accent": "An open conversation",
+    "text": "We talk with pupils and students about drugs, alcohol, smoking, vaping and gambling, openly and without lecturing.",
+    "detail": "Specialists and people who have recovered from addiction take part in the meetings. We are also preparing materials for parents and teachers, so the conversation continues at home and at school.",
+    "forms": [
+     "meetings in schools, lyceums and colleges",
+     "student visits to the foundation",
+     "real stories of recovery",
+     "information materials",
+     "conversations about screens and gambling"
+    ],
+    "alt": "Meeting with students at Optima Fide"
+   }
+  },
+  {
+   "id": 16,
+   "group": 3,
+   "status": "active",
+   "action": "consult",
+   "image": "assets/images/gallery/gallery-group-session.webp",
+   "page": "rehabilitation",
+   "ro": {
+    "title": "Reabilitarea persoanelor cu dependențe",
+    "accent": "Un nou început",
+    "text": "La centrul nostru din Goianul Nou, oamenii se eliberează de alcool și droguri și își recapătă treptat încrederea, familia și ritmul vieții.",
+    "detail": "Programul cu cazare reunește psihologul, consilierul de la egal la egal, lucrul în grup și sprijinul pentru familie. Nu înlocuiește tratamentul medical: la nevoie, colaborăm cu instituții medicale și narcologice.",
+    "forms": [
+     "program cu cazare",
+     "însoțire individuală și lucru în grup",
+     "mișcare, sport și ritm zilnic",
+     "sprijin pentru rude",
+     "însoțire spirituală, la dorința participantului"
+    ],
+    "alt": "Întâlnire de grup la centrul Optima Fide"
+   },
+   "ru": {
+    "title": "Реабилитация людей с зависимостями",
+    "accent": "Новое начало",
+    "text": "В нашем центре в Гоянул Ноу люди освобождаются от алкоголя и наркотиков и шаг за шагом возвращают доверие, семью и ритм жизни.",
+    "detail": "Программа с проживанием объединяет психолога, консультанта «равный — равному», работу в группе и поддержку семьи. Она не заменяет медицинское лечение: при необходимости мы сотрудничаем с медицинскими и наркологическими учреждениями.",
+    "forms": [
+     "программа с проживанием",
+     "личное сопровождение и работа в группе",
+     "движение, спорт и распорядок дня",
+     "поддержка родственников",
+     "духовное сопровождение по желанию участника"
+    ],
+    "alt": "Групповая встреча в центре Optima Fide"
+   },
+   "en": {
+    "title": "Addiction Recovery and Rehabilitation",
+    "accent": "A new beginning",
+    "text": "At our centre in Goianul Nou, people break free from alcohol and drugs and step by step regain trust, family and a daily rhythm.",
+    "detail": "The residential programme brings together a psychologist, a peer counsellor, group work and family support. It does not replace medical treatment: when needed, we work with medical and addiction treatment institutions.",
+    "forms": [
+     "residential programme",
+     "individual guidance and group work",
+     "exercise, sport and a daily routine",
+     "support for relatives",
+     "spiritual guidance, if the participant wishes"
+    ],
+    "alt": "Group meeting at the Optima Fide centre"
+   }
+  },
+  {
+   "id": 17,
+   "group": 3,
+   "status": "active",
+   "action": "consult",
+   "image": "assets/images/visual/bedroom.webp",
+   "page": "",
+   "ro": {
+    "title": "Locuință de tranziție după reabilitare",
+    "accent": "Pasul spre casă",
+    "text": "Primele luni după reabilitare sunt cele mai grele. Oferim omului o locuință temporară, ca să se întărească înainte de viața pe cont propriu.",
+    "detail": "După program, mulți nu au unde să se întoarcă sau se întorc în același mediu. Locuința de tranziție le oferă timp și sprijin pentru muncă, acte și legătura cu familia.",
+    "forms": [
+     "cazare temporară după program",
+     "însoțire socială",
+     "ajutor la găsirea unui loc de muncă",
+     "ajutor cu actele",
+     "refacerea legăturii cu familia"
+    ],
+    "alt": "Cameră de locuit în centrul Optima Fide"
+   },
+   "ru": {
+    "title": "Адаптационное жильё после реабилитации",
+    "accent": "Шаг к дому",
+    "text": "Первые месяцы после реабилитации самые трудные. Даём человеку жильё на время, чтобы он окреп перед самостоятельной жизнью.",
+    "detail": "После программы многим некуда вернуться, или они возвращаются в прежнее окружение. Адаптационное жильё даёт время и поддержку с работой, документами и семьёй.",
+    "forms": [
+     "временное проживание после программы",
+     "социальное сопровождение",
+     "помощь в поиске работы",
+     "помощь с документами",
+     "восстановление связи с семьёй"
+    ],
+    "alt": "Жилая комната в центре Optima Fide"
+   },
+   "en": {
+    "title": "Aftercare and Transitional Housing",
+    "accent": "A step towards home",
+    "text": "The first months after rehabilitation are the hardest. We offer temporary housing where people can gain strength before living independently.",
+    "detail": "After the programme, many people have nowhere to return to, or go back to the same surroundings. Transitional housing gives them time and support with work, documents and family ties.",
+    "forms": [
+     "temporary accommodation after the programme",
+     "social guidance",
+     "help finding work",
+     "help with documents",
+     "reconnecting with family"
+    ],
+    "alt": "Bedroom at the Optima Fide centre"
+   }
+  },
+  {
+   "id": 18,
+   "group": 4,
+   "status": "active",
+   "action": "help",
+   "image": "assets/images/directions/refugee-humanitarian.webp",
+   "page": "humanitarian-aid",
+   "ro": {
+    "title": "Ajutor pentru refugiați și integrare",
+    "accent": "Un loc de sprijin",
+    "text": "Din 2022 ajutăm oamenii care au fugit de război să găsească adăpost, hrană, sfat și prieteni în Moldova.",
+    "detail": "La început e nevoie de lucruri simple: un acoperiș, mâncare, haine. Apoi vin școala, limba română, munca și vecinii. Îi însoțim pe oameni pe tot acest drum, împreună cu comunitățile care îi primesc.",
+    "forms": [
+     "orientare pentru cazare",
+     "alimente și bunuri esențiale",
+     "cursuri de limba română",
+     "consultații despre protecție temporară și muncă",
+     "activități comune pentru copii refugiați și localnici"
+    ],
+    "alt": "Distribuirea ajutorului umanitar la Optima Fide"
+   },
+   "ru": {
+    "title": "Помощь беженцам и интеграция",
+    "accent": "Точка опоры",
+    "text": "С 2022 года помогаем людям, бежавшим от войны, найти в Молдове крышу над головой, еду, совет и друзей.",
+    "detail": "Сначала нужно простое: жильё, еда, одежда. Потом приходят школа, румынский язык, работа и соседи. Мы идём с людьми весь этот путь вместе с сообществами, которые их принимают.",
+    "forms": [
+     "помощь в поиске жилья",
+     "продукты и самое необходимое",
+     "курсы румынского языка",
+     "консультации о временной защите и работе",
+     "общие занятия для детей беженцев и местных детей"
+    ],
+    "alt": "Выдача гуманитарной помощи в Optima Fide"
+   },
+   "en": {
+    "title": "Refugee Assistance and Integration",
+    "accent": "A place of support",
+    "text": "Since 2022 we have helped people fleeing war to find shelter, food, advice and friends in Moldova.",
+    "detail": "At first the needs are simple: a roof, food, clothes. Then come school, the Romanian language, work and neighbours. We walk this whole path with people, together with the communities that welcome them.",
+    "forms": [
+     "help finding accommodation",
+     "food and essential goods",
+     "Romanian language courses",
+     "advice on temporary protection and work",
+     "shared activities for refugee and local children"
+    ],
+    "alt": "Humanitarian aid distribution at Optima Fide"
+   }
+  },
+  {
+   "id": 19,
+   "group": 4,
+   "status": "partner",
+   "action": "partner",
+   "image": "assets/images/directions/emergency-boxes.webp",
+   "page": "",
+   "ro": {
+    "title": "Ajutor umanitar de urgență",
+    "accent": "Când fiecare oră contează",
+    "text": "După un incendiu, o inundație sau un val de refugiați, ajutorul trebuie să vină repede. Vrem să fim pregătiți împreună cu partenerii.",
+    "detail": "În 2022 am văzut cât de repede se poate schimba viața a mii de oameni. Căutăm parteneri pentru o rezervă de ajutoare, un generator și un transport care să poată porni în aceeași zi.",
+    "forms": [
+     "rezervă de alimente, haine și produse de igienă",
+     "cazare temporară",
+     "ajutor după incendii și calamități",
+     "generatoare pentru instituții sociale",
+     "transport și livrare"
+    ],
+    "alt": "Cutii cu material de pansament într-un microbuz"
+   },
+   "ru": {
+    "title": "Экстренная гуманитарная помощь",
+    "accent": "Когда важен каждый час",
+    "text": "После пожара, наводнения или волны беженцев помощь должна прийти быстро. Хотим быть готовыми вместе с партнёрами.",
+    "detail": "В 2022 году мы увидели, как быстро может измениться жизнь тысяч людей. Ищем партнёров, чтобы создать запас помощи, приобрести генератор и организовать транспорт, готовый выехать в тот же день.",
+    "forms": [
+     "запас продуктов, одежды и средств гигиены",
+     "временное размещение",
+     "помощь после пожаров и стихийных бедствий",
+     "генераторы для социальных учреждений",
+     "транспорт и доставка"
+    ],
+    "alt": "Коробки с перевязочным материалом в микроавтобусе"
+   },
+   "en": {
+    "title": "Emergency Relief and Humanitarian Response",
+    "accent": "When every hour matters",
+    "text": "After a fire, a flood or a wave of refugees, help must arrive quickly. We want to be ready together with partners.",
+    "detail": "In 2022 we saw how quickly the lives of thousands of people can change. We are looking for partners to build an emergency stock, obtain a generator and arrange transport that can leave the same day.",
+    "forms": [
+     "a stock of food, clothing and hygiene supplies",
+     "temporary accommodation",
+     "help after fires and natural disasters",
+     "generators for social institutions",
+     "transport and delivery"
+    ],
+    "alt": "Boxes of bandaging material in a van"
+   }
+  },
+  {
+   "id": 20,
+   "group": 4,
+   "status": "dev",
+   "action": "partner",
+   "image": "assets/images/directions/hot-meal.webp",
+   "page": "",
+   "ro": {
+    "title": "Ajutor pentru oamenii fără adăpost",
+    "accent": "Din stradă spre viață",
+    "text": "Un om fără casă are nevoie de mai mult decât o masă caldă. Pregătim un drum înapoi: haine, acte, adăpost și muncă.",
+    "detail": "Strada se leagă adesea de dependență, pierderea actelor și ruptura de familie, iar acestea sunt probleme cu care lucrăm de mult timp. Căutăm parteneri pentru hrană, igienă și cazare temporară.",
+    "forms": [
+     "hrană caldă, haine și încălțăminte",
+     "produse de igienă",
+     "cazare temporară prin parteneri",
+     "refacerea actelor",
+     "sprijin pentru angajare"
+    ],
+    "alt": "Ilustrație: un voluntar toarnă supă caldă cu polonicul"
+   },
+   "ru": {
+    "title": "Помощь бездомным людям",
+    "accent": "С улицы к жизни",
+    "text": "Человеку без дома нужно больше, чем тёплый обед. Готовим путь назад: одежда, документы, крыша над головой и работа.",
+    "detail": "Улица часто связана с зависимостью, потерей документов и разрывом с семьёй, а с этими бедами мы работаем давно. Ищем партнёров для питания, гигиены и временного жилья.",
+    "forms": [
+     "горячая еда, одежда и обувь",
+     "средства гигиены",
+     "временное размещение через партнёров",
+     "восстановление документов",
+     "помощь с трудоустройством"
+    ],
+    "alt": "Иллюстрация: волонтёр наливает горячий суп половником"
+   },
+   "en": {
+    "title": "Homelessness and Social Inclusion",
+    "accent": "From the street back to life",
+    "text": "A person without a home needs more than a warm meal. We are preparing a way back: clothes, documents, shelter and work.",
+    "detail": "Life on the street is often linked to addiction, lost documents and broken family ties, problems we have worked with for a long time. We are looking for partners for food, hygiene and temporary shelter.",
+    "forms": [
+     "hot food, clothes and shoes",
+     "hygiene supplies",
+     "temporary shelter through partners",
+     "restoring documents",
+     "help finding work"
+    ],
+    "alt": "Illustration: a volunteer ladling hot soup"
+   },
+   "stock": true,
+   "focus": "50% 30%"
+  },
+  {
+   "id": 21,
+   "group": 4,
+   "status": "active",
+   "action": "help",
+   "image": "assets/images/directions/social-services-information.webp",
+   "page": "social-services-information",
+   "ro": {
+    "title": "Acte și acces la servicii sociale",
+    "accent": "Pas cu pas",
+    "text": "Explicăm ce ajutor oferă statul, ce acte sunt necesare și unde trebuie mers, ca omul să nu se piardă între ghișee.",
+    "detail": "Fără buletin nu poți primi o indemnizație, nu te poți angaja și nu te poți înscrie la medic. Statutul fundației prevede sprijin la restabilirea actelor de identitate, iar pentru întrebări juridice îndrumăm spre specialiști.",
+    "forms": [
+     "informații despre serviciile sociale",
+     "explicarea actelor și a certificatelor necesare",
+     "ajutor la completarea cererilor",
+     "orientare către instituția potrivită",
+     "întâlniri de informare în comunitate"
+    ],
+    "alt": "Reprezentanții Optima Fide informează oamenii despre serviciile sociale"
+   },
+   "ru": {
+    "title": "Документы и доступ к социальным услугам",
+    "accent": "Шаг за шагом",
+    "text": "Объясняем, какую помощь даёт государство, какие нужны документы и куда идти, чтобы человек не потерялся между кабинетами.",
+    "detail": "Без удостоверения личности не получить пособие, не устроиться на работу и не записаться к врачу. Устав фонда предусматривает помощь в восстановлении документов, а по юридическим вопросам мы направляем к специалистам.",
+    "forms": [
+     "информация о социальных услугах",
+     "объяснение, какие нужны документы и справки",
+     "помощь в заполнении заявлений",
+     "направление в нужное учреждение",
+     "информационные встречи в сообществах"
+    ],
+    "alt": "Представители Optima Fide рассказывают о социальных услугах"
+   },
+   "en": {
+    "title": "Civil Documentation and Access to Social Services",
+    "accent": "Step by step",
+    "text": "We explain what support the state offers, which documents are needed and where to go, so that no one gets lost between offices.",
+    "detail": "Without an identity card you cannot receive a benefit, get a job or register with a doctor. The foundation’s statute provides for help with restoring identity documents, and we refer legal questions to specialists.",
+    "forms": [
+     "information about social services",
+     "explaining the documents and certificates needed",
+     "help completing applications",
+     "referral to the right institution",
+     "information meetings in communities"
+    ],
+    "alt": "Optima Fide representatives sharing information about social services"
+   }
+  },
+  {
+   "id": 22,
+   "group": 4,
+   "status": "active",
+   "action": "mobile",
+   "image": "assets/images/directions/mobile-community-support.webp",
+   "page": "mobile-outreach",
+   "ro": {
+    "title": "Echipe mobile și ajutor pentru sate",
+    "accent": "Mai aproape de oameni",
+    "text": "Mergem în satele Moldovei, intrăm în casele oamenilor și vedem cu ochii noștri ce ajutor este cu adevărat necesar.",
+    "detail": "Multe familii de la sat nu pot ajunge la oraș și nu știu cui să ceară ajutor. Lucrăm cu primăriile și asistenții sociali, care cunosc fiecare gospodărie, ca sprijinul să ajungă unde trebuie.",
+    "forms": [
+     "deplasări în localități îndepărtate",
+     "evaluarea nevoilor la domiciliu",
+     "livrarea ajutorului",
+     "consiliere socială și psihologică pe loc",
+     "colaborare cu primării și asistenți sociali"
+    ],
+    "alt": "Mâinile participanților Optima Fide unite în cerc"
+   },
+   "ru": {
+    "title": "Мобильная помощь и поддержка сёл",
+    "accent": "Ближе к людям",
+    "text": "Едем в сёла Молдовы, заходим в дома и своими глазами видим, какая помощь действительно нужна.",
+    "detail": "Многие сельские семьи не могут доехать до города и не знают, к кому обратиться. Работаем с примэриями и социальными работниками, которые знают каждый двор, чтобы помощь дошла до нужного дома.",
+    "forms": [
+     "выезды в отдалённые сёла",
+     "оценка потребностей на дому",
+     "доставка помощи",
+     "социальная и психологическая консультация на месте",
+     "работа с примэриями и социальными работниками"
+    ],
+    "alt": "Руки участников Optima Fide, соединённые в круг"
+   },
+   "en": {
+    "title": "Mobile Social Services and Rural Outreach",
+    "accent": "Closer to people",
+    "text": "We travel to Moldovan villages, visit people at home and see with our own eyes what help is truly needed.",
+    "detail": "Many rural families cannot travel to the city and do not know whom to ask. We work with town halls and social workers who know every household, so that help reaches the right door.",
+    "forms": [
+     "visits to remote villages",
+     "assessing needs at home",
+     "delivering aid",
+     "social and psychological advice on the spot",
+     "cooperation with town halls and social workers"
+    ],
+    "alt": "Hands of Optima Fide participants joined in a circle"
+   }
+  },
+  {
+   "id": 23,
+   "group": 5,
+   "status": "active",
+   "action": "ask",
+   "image": "assets/images/directions/apprentice-training.webp",
+   "page": "skills-employment",
+   "ro": {
+    "title": "Formare profesională și angajare",
+    "accent": "Înapoi la muncă",
+    "text": "Ajutăm oamenii să își găsească locul de muncă: cu sfat, CV, pregătire pentru interviu și orientare spre o meserie.",
+    "detail": "Un loc de muncă redă omului încrederea și independența. Ne gândim mai ales la cei care au încheiat reabilitarea, la refugiați și la tinerii fără ocupație. Căutăm angajatori dispuși să le ofere o șansă.",
+    "forms": [
+     "consultații individuale despre muncă",
+     "pregătirea CV-ului",
+     "pregătire pentru interviu",
+     "orientare spre cursuri profesionale",
+     "legătura cu angajatori"
+    ],
+    "alt": "Ilustrație: un meșter îi arată ucenicului cum se lucrează cu unealta"
+   },
+   "ru": {
+    "title": "Профессиональное обучение и работа",
+    "accent": "Снова в деле",
+    "text": "Помогаем людям найти своё рабочее место: советом, резюме, подготовкой к собеседованию и выбором профессии.",
+    "detail": "Работа возвращает человеку уверенность и самостоятельность. Особенно думаем о тех, кто завершил реабилитацию, о беженцах и молодёжи без занятости. Ищем работодателей, готовых дать им шанс.",
+    "forms": [
+     "личные консультации о работе",
+     "составление резюме",
+     "подготовка к собеседованию",
+     "выбор профессиональных курсов",
+     "связь с работодателями"
+    ],
+    "alt": "Иллюстрация: мастер показывает ученику работу с инструментом"
+   },
+   "en": {
+    "title": "Vocational Training and Employment",
+    "accent": "Back to work",
+    "text": "We help people find their place at work with advice, CV writing, interview preparation and career guidance.",
+    "detail": "A job gives a person back confidence and independence. We think especially of those who have completed rehabilitation, refugees and young people out of work. We are looking for employers willing to give them a chance.",
+    "forms": [
+     "one-to-one employment advice",
+     "CV preparation",
+     "interview preparation",
+     "guidance towards vocational courses",
+     "contact with employers"
+    ],
+    "alt": "Illustration: a craftsman shows an apprentice how to use a tool"
+   },
+   "stock": true,
+   "focus": "50% 20%"
+  },
+  {
+   "id": 24,
+   "group": 5,
+   "status": "dev",
+   "action": "partner",
+   "image": "assets/images/directions/carpentry-tools.webp",
+   "page": "",
+   "ro": {
+    "title": "Ateliere și antreprenoriat social",
+    "accent": "Munca mâinilor",
+    "text": "Vrem să deschidem ateliere în care oamenii vulnerabili să învețe o meserie, să lucreze și să susțină, la rândul lor, binele.",
+    "detail": "Atelierele de lucru manual și antreprenoriatul social sunt prevăzute în statutul fundației. Veniturile se vor întoarce în programele de ajutor. Căutăm parteneri pentru utilaje, spațiu și maeștri care să predea.",
+    "forms": [
+     "atelier de tâmplărie",
+     "atelier de croitorie",
+     "meșteșuguri și reparații",
+     "sere și legumicultură",
+     "locuri de muncă pentru persoane vulnerabile"
+    ],
+    "alt": "Ilustrație: rindea, daltă și ciocan pe un banc de tâmplărie"
+   },
+   "ru": {
+    "title": "Социальное предпринимательство и мастерские",
+    "accent": "Дело рук",
+    "text": "Хотим открыть мастерские, где люди в трудной ситуации освоят ремесло, будут работать и сами поддержат доброе дело.",
+    "detail": "Мастерские и социальное предпринимательство предусмотрены уставом фонда. Доход вернётся в программы помощи. Ищем партнёров, которые помогут с оборудованием, помещением и мастерами-наставниками.",
+    "forms": [
+     "столярная мастерская",
+     "швейная мастерская",
+     "ремёсла и ремонт",
+     "теплицы и овощеводство",
+     "рабочие места для уязвимых людей"
+    ],
+    "alt": "Иллюстрация: рубанок, стамеска и молоток на столярном верстаке"
+   },
+   "en": {
+    "title": "Social Enterprise and Skills Workshops",
+    "accent": "The work of our hands",
+    "text": "We want to open workshops where vulnerable people can learn a trade, work and support good causes themselves.",
+    "detail": "Craft workshops and social enterprise are part of the foundation’s statute. Income will go back into our support programmes. We are looking for partners for equipment, space and craftspeople who can teach.",
+    "forms": [
+     "carpentry workshop",
+     "sewing workshop",
+     "crafts and repairs",
+     "greenhouses and vegetable growing",
+     "jobs for vulnerable people"
+    ],
+    "alt": "Illustration: a plane, chisel and hammer on a carpentry bench"
+   },
+   "stock": true
+  },
+  {
+   "id": 25,
+   "group": 5,
+   "status": "partner",
+   "action": "partner",
+   "image": "assets/images/directions/sewing-course.webp",
+   "page": "",
+   "ro": {
+    "title": "Sprijin și independență pentru femei",
+    "accent": "Pe propriile puteri",
+    "text": "O femeie care are o meserie și încredere în sine își poate ține familia. Invităm partenerii să construim împreună acest program.",
+    "detail": "Ne gândim la mamele singure, la femeile refugiate și la cele care ies dintr-o criză. Ele au nevoie de o meserie, de cineva care să stea cu copilul în timpul cursului și de primul pas spre un venit propriu.",
+    "forms": [
+     "cursuri profesionale pentru femei",
+     "competențe digitale",
+     "educație financiară",
+     "ajutor la angajare",
+     "sprijin pentru mici inițiative proprii"
+    ],
+    "alt": "Ilustrație: trei femei învață să lucreze la mașina de cusut"
+   },
+   "ru": {
+    "title": "Поддержка и самостоятельность женщин",
+    "accent": "Своими силами",
+    "text": "Женщина с профессией и верой в себя может удержать семью на ногах. Приглашаем партнёров создать эту программу вместе.",
+    "detail": "Думаем об одиноких матерях, женщинах-беженках и тех, кто выходит из кризиса. Им нужны профессия, присмотр за ребёнком на время занятий и первый шаг к собственному доходу.",
+    "forms": [
+     "профессиональные курсы для женщин",
+     "цифровые навыки",
+     "финансовая грамотность",
+     "помощь с трудоустройством",
+     "поддержка небольших собственных начинаний"
+    ],
+    "alt": "Иллюстрация: три женщины учатся работать на швейной машине"
+   },
+   "en": {
+    "title": "Women’s Empowerment and Economic Independence",
+    "accent": "On her own feet",
+    "text": "A woman with a trade and confidence in herself can keep her family standing. We invite partners to build this programme with us.",
+    "detail": "We think of single mothers, refugee women and women coming out of a crisis. They need a trade, childcare during lessons and a first step towards an income of their own.",
+    "forms": [
+     "vocational courses for women",
+     "digital skills",
+     "financial literacy",
+     "help finding work",
+     "support for small initiatives of their own"
+    ],
+    "alt": "Illustration: three women learning to use a sewing machine"
+   },
+   "stock": true,
+   "focus": "50% 10%"
+  },
+  {
+   "id": 26,
+   "group": 5,
+   "status": "active",
+   "action": "help",
+   "image": "assets/images/directions/mentoring.webp",
+   "page": "",
+   "ro": {
+    "title": "Reintegrare după detenție",
+    "accent": "A doua șansă",
+    "text": "Cine iese din închisoare are nevoie de acte, adăpost, muncă și de un om care crede în el. Îl ajutăm să parcurgă acest drum.",
+    "detail": "Statutul fundației prevede colaborarea cu instituțiile penitenciare. Experiența noastră în lucrul cu dependențele ne ajută să înțelegem de ce oamenii cad din nou și ce îi poate opri.",
+    "forms": [
+     "ajutor cu actele",
+     "reluarea legăturii cu familia",
+     "prevenirea dependențelor",
+     "ajutor la găsirea unui loc de muncă"
+    ],
+    "alt": "Ilustrație: doi oameni fac împreună un plan într-un caiet"
+   },
+   "ru": {
+    "title": "Возвращение к жизни после заключения",
+    "accent": "Второй шанс",
+    "text": "Тому, кто вышел из тюрьмы, нужны документы, крыша над головой, работа и человек, который в него верит. Помогаем пройти этот путь.",
+    "detail": "Устав фонда предусматривает сотрудничество с пенитенциарными учреждениями. Опыт работы с зависимостями помогает нам понимать, почему люди срываются снова и что может их удержать.",
+    "forms": [
+     "помощь с документами",
+     "восстановление связи с семьёй",
+     "профилактика зависимостей",
+     "помощь в поиске работы"
+    ],
+    "alt": "Иллюстрация: два человека вместе составляют план в блокноте"
+   },
+   "en": {
+    "title": "Reintegration after Imprisonment",
+    "accent": "A second chance",
+    "text": "People leaving prison need documents, shelter, work and someone who believes in them. We help them along this journey.",
+    "detail": "The foundation’s statute provides for cooperation with penitentiary institutions. Our experience with addiction helps us understand why people fall again and what can hold them back.",
+    "forms": [
+     "help with documents",
+     "reconnecting with family",
+     "addiction prevention",
+     "help finding work"
+    ],
+    "alt": "Illustration: two people writing a plan in a notebook together"
+   },
+   "stock": true
+  },
+  {
+   "id": 27,
+   "group": 6,
+   "status": "dev",
+   "action": "partner",
+   "image": "assets/images/directions/home-repair.webp",
+   "page": "",
+   "ro": {
+    "title": "Locuințe sigure pentru familii vulnerabile",
+    "accent": "O casă sigură",
+    "text": "Un acoperiș care nu curge și o fereastră care se închide pot schimba viața unui copil. Pregătim un program de reparații.",
+    "detail": "În vizitele la domiciliu am văzut case fără încălzire, fără mobilă și fără baie. Experiența construcției centrului nostru ne ajută să planificăm lucrările. Căutăm parteneri pentru materiale și meșteri.",
+    "forms": [
+     "repararea acoperișurilor",
+     "ferestre și uși noi",
+     "izolarea pereților",
+     "baie și apă în casă",
+     "paturi și mobilă pentru copii"
+    ],
+    "alt": "Lucrări de reparație în centrul Optima Fide"
+   },
+   "ru": {
+    "title": "Безопасное жильё для нуждающихся семей",
+    "accent": "Надёжный дом",
+    "text": "Крыша, которая не течёт, и окно, которое закрывается, могут изменить жизнь ребёнка. Готовим программу ремонта.",
+    "detail": "Во время визитов на дом мы видели жильё без отопления, мебели и санузла. Опыт строительства нашего центра помогает планировать работы. Ищем партнёров, которые помогут материалами и мастерами.",
+    "forms": [
+     "ремонт крыш",
+     "новые окна и двери",
+     "утепление стен",
+     "санузел и вода в доме",
+     "кровати и мебель для детей"
+    ],
+    "alt": "Ремонтные работы в центре Optima Fide"
+   },
+   "en": {
+    "title": "Housing Improvement and Safe Living Conditions",
+    "accent": "A safe home",
+    "text": "A roof that does not leak and a window that closes can change a child’s life. We are preparing a repair programme.",
+    "detail": "On home visits we have seen houses without heating, furniture or a bathroom. Our experience of building the centre helps us plan the work. We are looking for partners for materials and skilled workers.",
+    "forms": [
+     "roof repairs",
+     "new windows and doors",
+     "wall insulation",
+     "a bathroom and running water",
+     "beds and furniture for children"
+    ],
+    "alt": "Repair work at the Optima Fide centre"
+   }
+  },
+  {
+   "id": 28,
+   "group": 6,
+   "status": "active",
+   "action": "support",
+   "image": "assets/images/center-building.webp",
+   "page": "",
+   "ro": {
+    "title": "Energie regenerabilă și eficiență energetică",
+    "accent": "Energia soarelui",
+    "text": "Panourile solare ale centrului funcționează deja. Vrem să le extindem, ca lumina și căldura să consume mai puțin din banii destinați oamenilor.",
+    "detail": "Fiecare economie la energie înseamnă mai mult sprijin pentru cei aflați în reabilitare. Căutăm finanțare pentru etapa a doua, de aproximativ 20 kW; racordarea la rețea urmează să fie confirmată.",
+    "forms": [
+     "panourile solare ale centrului",
+     "pregătirea etapei a doua",
+     "economisirea energiei în clădire"
+    ],
+    "alt": "Clădirea centrului Optima Fide seara"
+   },
+   "ru": {
+    "title": "Возобновляемая энергия и энергоэффективность",
+    "accent": "Энергия солнца",
+    "text": "Солнечная станция центра уже работает. Хотим её расширить, чтобы свет и тепло забирали меньше средств, предназначенных людям.",
+    "detail": "Каждая экономия на энергии даёт больше поддержки тем, кто проходит реабилитацию. Ищем финансирование второй очереди мощностью около 20 кВт; подключение к сети ещё предстоит подтвердить.",
+    "forms": [
+     "солнечная станция центра",
+     "подготовка второй очереди",
+     "экономия энергии в здании"
+    ],
+    "alt": "Здание центра Optima Fide вечером"
+   },
+   "en": {
+    "title": "Renewable Energy and Energy Efficiency",
+    "accent": "Energy from the sun",
+    "text": "The centre’s solar panels are already working. We want to add more, so that light and heat take less from the money meant for people.",
+    "detail": "Every saving on energy means more support for those in rehabilitation. We are seeking funding for a second stage of about 20 kW; the grid connection is still to be confirmed.",
+    "forms": [
+     "the centre’s solar panels",
+     "preparing the second stage",
+     "saving energy in the building"
+    ],
+    "alt": "The Optima Fide centre building in the evening"
+   }
+  },
+  {
+   "id": 29,
+   "group": 6,
+   "status": "active",
+   "action": "green",
+   "image": "assets/images/directions/tree-planting.webp",
+   "page": "ecology",
+   "ro": {
+    "title": "Ecologie și spații publice",
+    "accent": "Grijă pentru locul nostru",
+    "text": "Plantăm copaci, amenajăm terenul din jurul centrului și invităm vecinii să aibă grijă împreună de locul în care trăim.",
+    "detail": "La Goianul Nou am adus pământ fertil, am plantat arbori și am amenajat un teren de sport. Vrem să ducem această experiență și în alte localități, cu locuri de joacă, zone de odihnă și lecții de ecologie pentru copii.",
+    "forms": [
+     "plantarea copacilor",
+     "amenajarea spațiilor verzi",
+     "teren de sport în aer liber",
+     "acțiuni ecologice",
+     "îngrijirea spațiilor comune"
+    ],
+    "alt": "Plantarea arborilor pe terenul centrului Optima Fide"
+   },
+   "ru": {
+    "title": "Экология и общественные пространства",
+    "accent": "Забота о нашем общем доме",
+    "text": "Сажаем деревья, благоустраиваем территорию вокруг центра и зовём соседей вместе заботиться о месте, где мы живём.",
+    "detail": "В Гоянул Ноу мы завезли плодородную землю, посадили деревья и обустроили спортивную площадку. Хотим перенести этот опыт в другие сёла: детские площадки, зоны отдыха и уроки экологии для детей.",
+    "forms": [
+     "посадка деревьев",
+     "обустройство зелёных зон",
+     "спортивная площадка под открытым небом",
+     "экологические акции",
+     "уход за общими пространствами"
+    ],
+    "alt": "Посадка деревьев на территории центра Optima Fide"
+   },
+   "en": {
+    "title": "Environment and Community Spaces",
+    "accent": "Care for our shared home",
+    "text": "We plant trees, improve the land around the centre and invite neighbours to care with us for the place we live in.",
+    "detail": "In Goianul Nou we brought in fertile soil, planted trees and built a sports field. We want to take this experience to other communities, with playgrounds, rest areas and ecology lessons for children.",
+    "forms": [
+     "tree planting",
+     "creating green areas",
+     "an outdoor sports field",
+     "environmental actions",
+     "care for shared spaces"
+    ],
+    "alt": "Planting trees on the grounds of the Optima Fide centre"
+   }
+  },
+  {
+   "id": 30,
+   "group": 6,
+   "status": "active",
+   "action": "volunteer",
+   "image": "assets/images/gallery/gallery-community-photo.webp",
+   "page": "",
+   "ro": {
+    "title": "Voluntariat și cooperare internațională",
+    "accent": "Împreună putem mai mult",
+    "text": "Unim voluntari, parohii, fundații și specialiști din mai multe țări în jurul unui lucru simplu: ajutorul pentru omul de lângă noi.",
+    "detail": "Mulți dintre voluntarii noștri au primit cândva ajutor ei înșiși. Suntem deschiși pentru universități, companii, organizații bisericești și fundații care vor să pregătească un proiect împreună cu noi.",
+    "forms": [
+     "voluntariat la centru și în comunitate",
+     "schimb de experiență cu parteneri din alte țări",
+     "cooperare cu organizații bisericești",
+     "evenimente caritabile",
+     "proiecte internaționale comune"
+    ],
+    "alt": "Fotografie de grup în centrul Optima Fide"
+   },
+   "ru": {
+    "title": "Волонтёрство и международное сотрудничество",
+    "accent": "Вместе мы сможем больше",
+    "text": "Объединяем волонтёров, приходы, фонды и специалистов из разных стран вокруг простого дела: помощи человеку рядом.",
+    "detail": "Многие наши волонтёры когда-то сами получили помощь. Мы открыты для университетов, компаний, церковных организаций и фондов, которые хотят подготовить проект вместе с нами.",
+    "forms": [
+     "волонтёрство в центре и в сообществе",
+     "обмен опытом с партнёрами из других стран",
+     "сотрудничество с церковными организациями",
+     "благотворительные мероприятия",
+     "совместные международные проекты"
+    ],
+    "alt": "Общая фотография в центре Optima Fide"
+   },
+   "en": {
+    "title": "Volunteering and International Cooperation",
+    "accent": "Together we can do more",
+    "text": "We bring together volunteers, parishes, foundations and specialists from different countries around something simple: helping the person next to us.",
+    "detail": "Many of our volunteers once received help themselves. We are open to universities, companies, church organisations and foundations that want to prepare a project with us.",
+    "forms": [
+     "volunteering at the centre and in the community",
+     "exchange of experience with partners abroad",
+     "cooperation with church organisations",
+     "charity events",
+     "joint international projects"
+    ],
+    "alt": "Group photo at the Optima Fide centre"
+   }
+  }
+ ]
+}

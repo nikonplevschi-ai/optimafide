@@ -28,6 +28,7 @@ def build(lang, center, common, extra):
         words.update(teamAnastasiaName='Анастасия Плевская',teamRoleTudor='Консультант «равный — равному»',pkg2Title='Программа с проживанием')
         for key,value in words.items():
             words[key]=value.replace('Резиденциальная программа восстановления','Программа восстановления с проживанием').replace('Резиденциальный формат','Формат с проживанием').replace('резиденциальная программа','программа с проживанием')
+    words['accountLink']={'ro':'Contul meu','ru':'Личный кабинет','en':'My account'}[lang]
     words['badgeDuration']={'ro':'Durată flexibilă','ru':'Гибкая продолжительность','en':'Flexible programme duration'}[lang]
     words['badgeFamily']={'ro':'Sprijin pentru familie','ru':'Поддержка семьи','en':'Family support'}[lang]
     words['direction10Text']={'ru':'Программа объединяет психологическую помощь, консультирование «равный — равному», групповые занятия, поддержку семьи и подготовку к самостоятельной жизни.','en':'The programme combines psychological support, peer counselling, group sessions, family support and preparation for independent living.','ro':'Programul reunește sprijin psihologic, consiliere de la egal la egal, sesiuni de grup, sprijin pentru familie și pregătire pentru o viață independentă.'}[lang]
@@ -317,3 +318,7 @@ build_offline_worker()
 # Standalone pages for each area of work and for Weekend Together.
 from build_pages import build_pages
 build_pages()
+
+# Registration, sign-in and the personal account.
+from build_account import build_account
+build_account()

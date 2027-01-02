@@ -1,4 +1,4 @@
-"""Standalone pages for the ten areas of work and for Weekend Together.
+"""Standalone pages for ten longer-standing areas of work and for Weekend Together.
 
 Built from the already generated language pages, so header, footer, styles and
 texts stay identical to the main site. Only existing texts are used. Run through
@@ -9,13 +9,26 @@ import copy
 import json
 import re
 from bs4 import BeautifulSoup
+from directions import mail
 from image_sizes import add_image_sizes, image_size
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://optimafide.pages.dev'
 LANGS = ('ro', 'ru', 'en')
-SLUGS = ['social-support', 'mobile-outreach', 'children-education', 'family-support', 'humanitarian-aid',
-         'skills-employment', 'prevention', 'social-services-information', 'ecology', 'rehabilitation']
+# Number of the texts in languages.js (direction1Title...), address, photo and contact link of each page.
+# The thirty cards on the home page have their own texts in templates/directions.json.
+PAGES = [
+    (1, 'social-support', 'assets/images/directions/social-support.webp', '#contacte'),
+    (2, 'mobile-outreach', 'assets/images/directions/mobile-community-support.webp', 'mail'),
+    (3, 'children-education', 'assets/images/directions/children-education.webp', 'mail'),
+    (4, 'family-support', 'assets/images/directions/family-support.webp', 'center/#familie'),
+    (5, 'humanitarian-aid', 'assets/images/directions/refugee-humanitarian.webp', 'mail'),
+    (6, 'skills-employment', 'assets/images/directions/education-skills.webp', 'mail'),
+    (7, 'prevention', 'assets/images/gallery/gallery-students-visit.webp', 'mail'),
+    (8, 'social-services-information', 'assets/images/directions/social-services-information.webp', 'mail'),
+    (9, 'ecology', '', '#community'),
+    (10, 'rehabilitation', 'assets/images/gallery/gallery-group-session.webp', 'center/#consultatie'),
+]
 UI = {
     'ro': {'back': 'Toate direcțiile', 'kicker': 'Direcția', 'help': 'Cum vă putem ajuta', 'call': 'Sunați', 'prev': 'Direcția anterioară',
            'next': 'Următoarea direcție', 'home': 'Pagina fundației', 'weekendBack': 'Înapoi la fundație'},
@@ -97,29 +110,19 @@ def build_pages():
         words = words_for(lang)
         ui = UI[lang]
         home = BeautifulSoup((ROOT / route(lang).strip('/') / 'index.html').read_text(encoding='utf8'), 'html.parser')
-        cards = home.select('article.directions-card[data-direction]')
-        for index, card in enumerate(cards):
-            number = int(card['data-direction'])
-            slug = SLUGS[number - 1]
+        for index, (number, slug, image, action_href) in enumerate(PAGES):
             path = f'directions/{slug}'
-            title = words.get(f'direction{number}Title') or card.h3.get_text(strip=True)
-            text = words.get(f'direction{number}Text') or card.p.get_text(strip=True)
+            title = words[f'direction{number}Title']
+            text = words[f'direction{number}Text']
             detail = words.get(f'direction{number}Detail')
             accent = words.get(f'activityAccent{number}', '')
-            image = card.img['src'].lstrip('/') if card.img else ''
             alt = words.get(f'direction{number}ImageAlt', title)
-            action = card.select_one('.activity-button')
-            action_href = action['href']
-            if action_href.startswith('#'):
-                action_href = route(lang) + action_href
+            action_href = mail(title) if action_href == 'mail' else route(lang) + action_href
             page, main = shell(lang, path, f'{title} · Optima Fide', text, image)
-            prev_card = cards[index - 1]
-            next_card = cards[(index + 1) % len(cards)]
             def neighbour(other, label, cls):
-                n = int(other['data-direction'])
-                return (f'<a class="of-sub-neighbour {cls}" href="{route(lang, "directions/" + SLUGS[n - 1])}">'
+                return (f'<a class="of-sub-neighbour {cls}" href="{route(lang, "directions/" + other[1])}">'
                         f'<span class="of-sub-neighbour-label">{label}</span>'
-                        f'<strong>{n:02d} · {esc(words.get(f"direction{n}Title", ""))}</strong></a>')
+                        f'<strong>{esc(words[f"direction{other[0]}Title"])}</strong></a>')
             media = (f'<figure class="of-sub-media"><img src="/{image}" alt="{esc(alt)}" fetchpriority="high" decoding="async"></figure>'
                      if image else '<figure class="of-sub-media of-sub-media--plain" aria-hidden="true"></figure>')
             body = f'''<div class="foundation">
@@ -127,7 +130,7 @@ def build_pages():
   {media}
   <div class="of-sub-hero-copy">
     <a class="of-back" href="{route(lang)}#directions"><span aria-hidden="true">←</span> {ui['back']}</a>
-    <p class="rh-over">{ui['kicker']} {number:02d}{' · ' + esc(accent) if accent else ''}</p>
+    <p class="rh-over">{ui['kicker']}{' · ' + esc(accent) if accent else ''}</p>
     <h1>{esc(title)}</h1>
   </div>
 </section>
@@ -139,7 +142,7 @@ def build_pages():
   <aside class="of-sub-help">
     <h2>{ui['help']}</h2>
     <p>{esc(words.get('contactMessageNote', ''))}</p>
-    <a class="rh-gold-action" href="{esc(action_href)}">{esc(words.get(action.get('data-i18n', ''), action.get_text(strip=True)))} <span aria-hidden="true">↗</span></a>
+    <a class="rh-gold-action" href="{esc(action_href)}">{esc(words[f'activityAction{number}'])} <span aria-hidden="true">↗</span></a>
     <div class="of-sub-help-links">
       <a href="tel:+37379002064">{ui['call']} · +373 79 002 064</a>
       <a href="https://t.me/optimafide_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -147,8 +150,8 @@ def build_pages():
   </aside>
 </section>
 <nav class="of-sub-nav" aria-label="{ui['back']}">
-  {neighbour(prev_card, '← ' + ui['prev'], 'is-prev')}
-  {neighbour(next_card, ui['next'] + ' →', 'is-next')}
+  {neighbour(PAGES[index - 1], '← ' + ui['prev'], 'is-prev')}
+  {neighbour(PAGES[(index + 1) % len(PAGES)], ui['next'] + ' →', 'is-next')}
 </nav>
 </div>'''
             main.append(frag(body))

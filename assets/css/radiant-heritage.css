@@ -488,8 +488,6 @@ main h3, .foundation h3, .story-point h3, .day-moment h3 { font-family:var(--fon
   font:600 clamp(1.65rem,2.55cqw,2.7rem)/1.1 var(--font-card); letter-spacing:normal; text-wrap:pretty;
 }
 .directions-card-copy .activity-button { margin-top:14px; }
-#activity-9 { grid-template-columns:minmax(0,1fr); }
-#activity-9 .directions-card-copy { border:1px solid #c9ad70; margin:16px; border-radius:10px; background:linear-gradient(130deg,#234431,#335537); }
 #directionDetail { display:block; }
 #directionDetail .direction-detail-copy { min-height:0; padding:clamp(20px,3cqw,40px); }
 #directionDetailText { color:var(--graphite); }
@@ -501,8 +499,6 @@ main h3, .foundation h3, .story-point h3, .day-moment h3 { font-family:var(--fon
   .directions-carousel .directions-card { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(110px,1fr) auto; height:480px; }
   .directions-carousel .directions-card .directions-card-copy { border-inline:0; border-top:2px solid #d4ad65; padding:16px 22px 20px; }
   .directions-card-copy h3 { margin-top:8px; }
-  #activity-9 { grid-template-rows:1fr; }
-  #activity-9 .directions-card-copy { border:1px solid #c9ad70; }
 }
 
 @media(max-width:720px) {

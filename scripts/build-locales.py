@@ -4,6 +4,7 @@ import json
 import re
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
+from directions import area_words, render_directions
 from image_sizes import add_image_sizes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,9 @@ def build(lang, center, common, extra):
     words['direction10Text']={'ru':'Программа объединяет психологическую помощь, консультирование «равный — равному», групповые занятия, поддержку семьи и подготовку к самостоятельной жизни.','en':'The programme combines psychological support, peer counselling, group sessions, family support and preparation for independent living.','ro':'Programul reunește sprijin psihologic, consiliere de la egal la egal, sesiuni de grup, sprijin pentru familie și pregătire pentru o viață independentă.'}[lang]
     if lang=='ru':words['rh_rehab']='Реабилитационный центр'
     words['routeBegin']={'ro':'Pornește traseul','ru':'Начать маршрут','en':'Start route'}[lang]
+    if not center:
+        words.update(area_words(lang))
+        render_directions(page,lang)
     page.html['lang']=lang
     for attr,target in [('data-i18n',None),('data-i18n-alt','alt'),('data-i18n-aria-label','aria-label')]:
         for node in page.find_all(attrs={attr:True}):
@@ -181,9 +185,6 @@ def build(lang, center, common, extra):
             photo.decompose()
     counter=page.select_one('#projectCount')
     if counter and len(page.select('.rh-project-entry'))<=1:counter.parent['hidden']=''
-    for selector,key in [('#directionDetailKicker','directionsEyebrow'),('#directionDetailTitle','direction1Title'),('#directionDetailText','direction1Detail'),('#directionAction','activityAction1')]:
-        node=page.select_one(selector)
-        if node:node.string=(words.get(key) or words['direction1Text'])+(' · 01' if selector.endswith('Kicker') else '')
     for link in page.select('.mobile-cta [data-contact-modal],a[data-contact-modal][href="#"]'):
         link['href']='#direct-contacts'
     if center:

@@ -282,6 +282,8 @@
   box.className = "of-detail-actions";
   action.before(box);
   box.append(action);
+  const partner = document.getElementById("directionPartner");
+  if (partner) box.append(partner);
   const more = document.createElement("a");
   more.className = "of-more";
   box.append(more);

@@ -129,15 +129,42 @@ const languageLinks = document.querySelectorAll("[data-lang]");
         item.classList.toggle("is-selected", selected);
         item.querySelector(".activity-button").tabIndex = selected ? 0 : -1;
       });
-      directionDetailKicker.textContent = `${dictionary.directionsEyebrow} · ${String(activeDirection).padStart(2, "0")}`;
-      directionDetailTitle.textContent = dictionary[`direction${activeDirection}Title`];
-      directionDetailText.textContent = dictionary[`direction${activeDirection}Detail`] || dictionary[`direction${activeDirection}Text`];
+      const status = card.dataset.status;
+      const title = dictionary[`area${activeDirection}Title`];
+      directionDetailKicker.textContent = `${String(activeDirection).padStart(2, "0")} / ${directionCards.length}`;
+      directionDetailTitle.textContent = title;
+      directionDetailText.textContent = dictionary[`area${activeDirection}Detail`];
+      const badge = document.getElementById("directionDetailStatus");
+      badge.textContent = dictionary[`areaStatus_${status}`];
+      badge.dataset.status = status;
+      document.getElementById("directionDetailFormsTitle").textContent = dictionary[`areaForms_${status}`];
+      document.getElementById("directionDetailForms").replaceChildren(...dictionary[`area${activeDirection}Forms`].map(text => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        return item;
+      }));
       const action = document.getElementById("directionAction");
       action.href = cardAction.href;
       action.textContent = dictionary[cardAction.dataset.i18n];
+      // The second link offers what the first one does not: a partnership, or a donation.
+      const partner = document.getElementById("directionPartner");
+      const asksPartner = cardAction.dataset.i18n === "areaAction_partner";
+      partner.textContent = dictionary[asksPartner ? "areaSupport" : "areaPartner"];
+      partner.href = asksPartner ? "#donatii" : `mailto:optimafide.info@gmail.com?subject=${encodeURIComponent("Optima Fide · " + title)}`;
+      document.querySelectorAll("[data-area-group]").forEach(tab => {
+        const current = tab.dataset.areaGroup === card.dataset.group;
+        tab.setAttribute("aria-pressed", String(current));
+        // Keep the current section visible in the sideways-scrolling row on phones, without moving the page.
+        if (current) tab.parentElement.scrollTo({ left: tab.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2, behavior: animate ? "smooth" : "auto" });
+      });
       directionDetail.classList.remove("is-changing");
       if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { void directionDetail.offsetWidth; directionDetail.classList.add("is-changing"); }
     }
+    document.querySelectorAll("[data-area-group]").forEach(tab => tab.addEventListener("click", () => {
+      const index = directionCards.findIndex(card => card.dataset.group === tab.dataset.areaGroup);
+      if (setDirectionCarousel) setDirectionCarousel(index);
+      else showDirection(index + 1);
+    }));
     directionCards.forEach((card) => {
       const activate = () => {
         const index = Number(card.dataset.direction) - 1;
@@ -407,6 +434,8 @@ const languageLinks = document.querySelectorAll("[data-lang]");
             const active = index === activeIndex;
             dot.classList.toggle("is-active", active);
             dot.setAttribute("aria-current", active ? "true" : "false");
+            // Thirty dots are too many: show those of the current section only.
+            if (cards[index].dataset.group) dot.hidden = cards[index].dataset.group !== cards[activeIndex].dataset.group;
           });
 
           if (carousel.dataset.carousel === "directions") showDirection(activeIndex + 1, false);
@@ -420,7 +449,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
 
           let pointerStartX = null;
           stage?.setAttribute("tabindex", "0");
-          stage?.setAttribute("aria-label", "Direction carousel");
+          stage?.classList.add("is-live");
           stage?.addEventListener("keydown", (event) => {
             if (event.key === "ArrowLeft") {
               event.preventDefault();
@@ -1035,10 +1064,10 @@ const languageLinks = document.querySelectorAll("[data-lang]");
     })();
 
     function openActivity() {
-      const match = /^#activity-(10|[1-9])$/.exec(location.hash);
+      const match = /^#activity-([1-9]|[12]\d|30)$/.exec(location.hash);
       if (!match) return;
       setDirectionCarousel?.(Number(match[1]) - 1);
-      directionDetail.scrollIntoView({block:"start"});
+      document.querySelector(".of-area-tabs").scrollIntoView({block:"start"});
     }
     window.addEventListener("hashchange", openActivity);
     // The server-rendered page already contains the selected language.

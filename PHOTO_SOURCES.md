@@ -17,3 +17,8 @@ The center building and interior images are project-provided Optima Fide photos:
 - `assets/images/visual/spaces-dining.webp`
 - `assets/images/visual/daily-rhythm.webp` - user-provided image from `C:\Users\igor\Desktop\optimafide\images.jpg`
 - `assets/images/visual/spaces-chapel.webp`
+
+Activity cards (project-provided Optima Fide photos, no recognisable faces):
+
+- `assets/images/directions/tree-planting.webp`
+- `assets/images/directions/home-repair.webp`

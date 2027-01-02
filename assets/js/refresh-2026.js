@@ -392,9 +392,14 @@
     const band = (box.height + room * 2) * .47 + size * 4.2, start = text.left - box.left + room;
     ray.style.backgroundSize = band + "px 100%";
     try {
-      await ray.animate({ backgroundPosition: [start - band + "px 0", start + text.width + "px 0"] }, {
+      const sweeping = ray.animate({ backgroundPosition: [start - band + "px 0", start + text.width + "px 0"] }, {
         duration: Math.min(1700 + text.width, 2800), fill: "both", easing: "cubic-bezier(.35,.15,.65,.85)"
-      }).finished;
+      });
+      /* Safari can take a second to paint the copy for the first time. Start moving after that, or the ray is missed. */
+      sweeping.pause();
+      await new Promise(next => requestAnimationFrame(() => requestAnimationFrame(next)));
+      sweeping.play();
+      await sweeping.finished;
     } catch {} finally {
       ray.remove();
       if (!placed) heading.style.removeProperty("position");

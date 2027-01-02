@@ -951,49 +951,49 @@
   {
    "id": 17,
    "group": 3,
-   "status": "dev",
-   "action": "partner",
+   "status": "active",
+   "action": "consult",
    "image": "assets/images/visual/bedroom.webp",
    "page": "",
    "ro": {
     "title": "Locuință de tranziție după reabilitare",
     "accent": "Pasul spre casă",
-    "text": "Primele luni după reabilitare sunt cele mai grele. Pregătim o casă de tranziție unde omul să se întărească înainte de viața pe cont propriu.",
-    "detail": "După program, mulți nu au unde să se întoarcă sau se întorc în același mediu. Casa de tranziție le-ar oferi timp, un mentor și sprijin pentru muncă, acte și legătura cu familia.",
+    "text": "Primele luni după reabilitare sunt cele mai grele. Oferim omului o locuință temporară, ca să se întărească înainte de viața pe cont propriu.",
+    "detail": "După program, mulți nu au unde să se întoarcă sau se întorc în același mediu. Locuința de tranziție le oferă timp și sprijin pentru muncă, acte și legătura cu familia.",
     "forms": [
      "cazare temporară după program",
-     "mentorat și însoțire socială",
+     "însoțire socială",
      "ajutor la găsirea unui loc de muncă",
-     "gestionarea banilor proprii",
-     "refacerea actelor și a relațiilor de familie"
+     "ajutor cu actele",
+     "refacerea legăturii cu familia"
     ],
     "alt": "Cameră de locuit în centrul Optima Fide"
    },
    "ru": {
     "title": "Адаптационное жильё после реабилитации",
     "accent": "Шаг к дому",
-    "text": "Первые месяцы после реабилитации самые трудные. Готовим адаптационный дом, где человек окрепнет перед самостоятельной жизнью.",
-    "detail": "После программы многим некуда вернуться, или они возвращаются в прежнее окружение. Адаптационный дом даст время, наставника и поддержку с работой, документами и семьёй.",
+    "text": "Первые месяцы после реабилитации самые трудные. Даём человеку жильё на время, чтобы он окреп перед самостоятельной жизнью.",
+    "detail": "После программы многим некуда вернуться, или они возвращаются в прежнее окружение. Адаптационное жильё даёт время и поддержку с работой, документами и семьёй.",
     "forms": [
      "временное проживание после программы",
-     "наставничество и социальное сопровождение",
+     "социальное сопровождение",
      "помощь в поиске работы",
-     "умение распоряжаться своими деньгами",
-     "восстановление документов и семейных связей"
+     "помощь с документами",
+     "восстановление связи с семьёй"
     ],
     "alt": "Жилая комната в центре Optima Fide"
    },
    "en": {
     "title": "Aftercare and Transitional Housing",
     "accent": "A step towards home",
-    "text": "The first months after rehabilitation are the hardest. We are preparing a transitional home where people can gain strength before living independently.",
-    "detail": "After the programme, many people have nowhere to return to, or go back to the same surroundings. A transitional home would give them time, a mentor, and support with work, documents and family ties.",
+    "text": "The first months after rehabilitation are the hardest. We offer temporary housing where people can gain strength before living independently.",
+    "detail": "After the programme, many people have nowhere to return to, or go back to the same surroundings. Transitional housing gives them time and support with work, documents and family ties.",
     "forms": [
      "temporary accommodation after the programme",
-     "mentoring and social guidance",
+     "social guidance",
      "help finding work",
-     "managing personal finances",
-     "restoring documents and family ties"
+     "help with documents",
+     "reconnecting with family"
     ],
     "alt": "Bedroom at the Optima Fide centre"
    }
@@ -1408,49 +1408,46 @@
   {
    "id": 26,
    "group": 5,
-   "status": "partner",
-   "action": "partner",
+   "status": "active",
+   "action": "help",
    "image": "assets/images/directions/mentoring.webp",
    "page": "",
    "ro": {
     "title": "Reintegrare după detenție",
     "accent": "A doua șansă",
-    "text": "Cine iese din închisoare are nevoie de acte, adăpost, muncă și de un om care crede în el. Căutăm parteneri pentru acest drum.",
+    "text": "Cine iese din închisoare are nevoie de acte, adăpost, muncă și de un om care crede în el. Îl ajutăm să parcurgă acest drum.",
     "detail": "Statutul fundației prevede colaborarea cu instituțiile penitenciare. Experiența noastră în lucrul cu dependențele ne ajută să înțelegem de ce oamenii cad din nou și ce îi poate opri.",
     "forms": [
-     "pregătire pentru întoarcerea acasă",
-     "refacerea actelor",
+     "ajutor cu actele",
      "reluarea legăturii cu familia",
      "prevenirea dependențelor",
-     "mentorat și ajutor la angajare"
+     "ajutor la găsirea unui loc de muncă"
     ],
     "alt": "Ilustrație: doi oameni fac împreună un plan într-un caiet"
    },
    "ru": {
     "title": "Возвращение к жизни после заключения",
     "accent": "Второй шанс",
-    "text": "Тому, кто вышел из тюрьмы, нужны документы, крыша над головой, работа и человек, который в него верит. Ищем партнёров для этого пути.",
+    "text": "Тому, кто вышел из тюрьмы, нужны документы, крыша над головой, работа и человек, который в него верит. Помогаем пройти этот путь.",
     "detail": "Устав фонда предусматривает сотрудничество с пенитенциарными учреждениями. Опыт работы с зависимостями помогает нам понимать, почему люди срываются снова и что может их удержать.",
     "forms": [
-     "подготовка к возвращению домой",
-     "восстановление документов",
+     "помощь с документами",
      "восстановление связи с семьёй",
      "профилактика зависимостей",
-     "наставничество и помощь с работой"
+     "помощь в поиске работы"
     ],
     "alt": "Иллюстрация: два человека вместе составляют план в блокноте"
    },
    "en": {
     "title": "Reintegration after Imprisonment",
     "accent": "A second chance",
-    "text": "People leaving prison need documents, shelter, work and someone who believes in them. We are looking for partners for this journey.",
+    "text": "People leaving prison need documents, shelter, work and someone who believes in them. We help them along this journey.",
     "detail": "The foundation’s statute provides for cooperation with penitentiary institutions. Our experience with addiction helps us understand why people fall again and what can hold them back.",
     "forms": [
-     "preparing to return home",
-     "restoring documents",
+     "help with documents",
      "reconnecting with family",
      "addiction prevention",
-     "mentoring and help finding work"
+     "help finding work"
     ],
     "alt": "Illustration: two people writing a plan in a notebook together"
    },
@@ -1509,49 +1506,43 @@
   {
    "id": 28,
    "group": 6,
-   "status": "funding",
+   "status": "active",
    "action": "support",
    "image": "assets/images/center-building.webp",
    "page": "",
    "ro": {
     "title": "Energie regenerabilă și eficiență energetică",
     "accent": "Energia soarelui",
-    "text": "Vrem să extindem panourile solare ale centrului, ca lumina și căldura să consume mai puțin din banii destinați oamenilor.",
+    "text": "Panourile solare ale centrului funcționează deja. Vrem să le extindem, ca lumina și căldura să consume mai puțin din banii destinați oamenilor.",
     "detail": "Fiecare economie la energie înseamnă mai mult sprijin pentru cei aflați în reabilitare. Căutăm finanțare pentru etapa a doua, de aproximativ 20 kW; racordarea la rețea urmează să fie confirmată.",
     "forms": [
-     "panouri solare pentru centru",
-     "încălzire eficientă",
-     "iluminat economic",
-     "izolarea clădirii",
-     "mai multă independență energetică"
+     "panourile solare ale centrului",
+     "pregătirea etapei a doua",
+     "economisirea energiei în clădire"
     ],
     "alt": "Clădirea centrului Optima Fide seara"
    },
    "ru": {
     "title": "Возобновляемая энергия и энергоэффективность",
     "accent": "Энергия солнца",
-    "text": "Хотим расширить солнечную станцию центра, чтобы свет и тепло забирали меньше средств, предназначенных людям.",
+    "text": "Солнечная станция центра уже работает. Хотим её расширить, чтобы свет и тепло забирали меньше средств, предназначенных людям.",
     "detail": "Каждая экономия на энергии даёт больше поддержки тем, кто проходит реабилитацию. Ищем финансирование второй очереди мощностью около 20 кВт; подключение к сети ещё предстоит подтвердить.",
     "forms": [
-     "солнечные панели для центра",
-     "экономное отопление",
-     "энергосберегающее освещение",
-     "утепление здания",
-     "больше энергетической независимости"
+     "солнечная станция центра",
+     "подготовка второй очереди",
+     "экономия энергии в здании"
     ],
     "alt": "Здание центра Optima Fide вечером"
    },
    "en": {
     "title": "Renewable Energy and Energy Efficiency",
     "accent": "Energy from the sun",
-    "text": "We want to expand the centre’s solar panels, so that light and heat take less from the money meant for people.",
+    "text": "The centre’s solar panels are already working. We want to add more, so that light and heat take less from the money meant for people.",
     "detail": "Every saving on energy means more support for those in rehabilitation. We are seeking funding for a second stage of about 20 kW; the grid connection is still to be confirmed.",
     "forms": [
-     "solar panels for the centre",
-     "efficient heating",
-     "energy-saving lighting",
-     "building insulation",
-     "greater energy independence"
+     "the centre’s solar panels",
+     "preparing the second stage",
+     "saving energy in the building"
     ],
     "alt": "The Optima Fide centre building in the evening"
    }

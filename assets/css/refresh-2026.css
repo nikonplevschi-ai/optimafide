@@ -988,6 +988,9 @@ html:not(.quiet-contrast) .site-header .lang-switch a:not(.active) { color: #2c3
 
 /* Only the current card and its neighbours load their photos. */
 .carousel-stage.is-live .directions-card:not(.is-active, .is-prev, .is-next, .is-far-prev, .is-far-next) img { display: none; }
+/* The rest keep their place in the layout but are not painted: thirty filtered layers slow Safari down. */
+.carousel-stage.is-live .directions-card:not(.is-active, .is-prev, .is-next, .is-far-prev, .is-far-next) { visibility: hidden; filter: none; will-change: auto; transition: none; }
+@media (min-width: 721px) { .carousel-stage.is-live .directions-card:not(.is-active, .is-prev, .is-next, .is-far-prev, .is-far-next) { display: none; } }
 
 .of-status { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; }
 .of-status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }

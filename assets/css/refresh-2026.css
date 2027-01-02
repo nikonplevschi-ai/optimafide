@@ -1028,3 +1028,18 @@ html:not(.quiet-contrast) .site-header .lang-switch a:not(.active) { color: #2c3
 @media (max-width: 360px) { #directions .directions-card-copy h3 { font-size: 1.5rem; } }
 @media (min-width: 721px) { html[lang="ru"] .of-area-tabs { max-width: 47rem; } } /* three and three, no lone button */
 #directions .section-head > p { margin-inline: auto; }
+
+/* Card photos share one frame; licensed pictures say so. Larger card text. */
+.directions-card-stock { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(16,43,80,.86); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.3; pointer-events: none; }
+#directions .directions-card .directions-card-copy > p { margin-top: 10px; color: #fff; font-size: 1.04rem; line-height: 1.5; }
+.directions-card-copy .of-status { font-size: .92rem; }
+@media (min-width: 721px) {
+  #directions .directions-carousel .directions-card { height: clamp(420px, 34cqw, 470px); }
+  #directions .directions-carousel .carousel-stage { min-height: clamp(432px, 34cqw, 482px); }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  #directions .directions-carousel .directions-card { height: 490px; }
+  #directions .directions-carousel .carousel-stage { min-height: 502px; }
+}
+/* A link to #activity-N must not scroll the carousel sideways. */
+#directions .directions-carousel { overflow: hidden; overflow: clip; }

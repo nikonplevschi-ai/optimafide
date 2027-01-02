@@ -1067,6 +1067,7 @@ const languageLinks = document.querySelectorAll("[data-lang]");
       const match = /^#activity-([1-9]|[12]\d|30)$/.exec(location.hash);
       if (!match) return;
       setDirectionCarousel?.(Number(match[1]) - 1);
+      document.querySelectorAll("#directions .directions-carousel, #directions .carousel-stage").forEach(box => { box.scrollLeft = 0; });
       document.querySelector(".of-area-tabs").scrollIntoView({block:"start"});
     }
     window.addEventListener("hashchange", openActivity);

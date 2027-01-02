@@ -2,7 +2,9 @@
 
 To add a photo: put the file in assets/images/directions/, then fill "image" and the three
 "alt" texts of the area in templates/directions.json. "focus" (optional) is a CSS
-object-position such as "50% 20%". An area without a photo shows a drawn panel instead.
+object-position such as "50% 20%". "stock": true marks a
+licensed photo that does not show the foundation's own work: the card then carries a visible
+label. An area without a photo shows a drawn panel instead.
 """
 from pathlib import Path
 import json
@@ -14,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'templates/directions.json').read_text(encoding='utf8'))
 MAIL = 'mailto:optimafide.info@gmail.com?subject='
 TEXT = {
-    'ro': {'all': 'Toate cele treizeci de direcții', 'tabs': 'Domenii de activitate', 'carousel': 'Direcțiile de activitate'},
-    'ru': {'all': 'Все тридцать направлений', 'tabs': 'Разделы деятельности', 'carousel': 'Направления деятельности'},
-    'en': {'all': 'All thirty areas of work', 'tabs': 'Fields of work', 'carousel': 'Areas of work'},
+    'ro': {'all': 'Toate cele treizeci de direcții', 'tabs': 'Domenii de activitate', 'carousel': 'Direcțiile de activitate', 'stock': 'Ilustrație'},
+    'ru': {'all': 'Все тридцать направлений', 'tabs': 'Разделы деятельности', 'carousel': 'Направления деятельности', 'stock': 'Иллюстрация'},
+    'en': {'all': 'All thirty areas of work', 'tabs': 'Fields of work', 'carousel': 'Areas of work', 'stock': 'Illustration'},
 }
 # One line drawing per group, for areas that have no photo yet.
 ICONS = {
@@ -59,6 +61,8 @@ def card(area, lang):
     if area['image']:
         focus = f' style="object-position:{esc(area["focus"])}"' if area.get('focus') else ''
         media = f'<img src="{esc(area["image"])}" alt="{esc(text["alt"])}"{focus} loading="lazy" decoding="async">'
+        if area.get('stock'):
+            media += f'<small class="directions-card-stock" aria-hidden="true">{esc(TEXT[lang]["stock"])}</small>'
     else:
         media = (f'<div class="directions-card-slot" aria-hidden="true"><svg viewBox="0 0 64 72" focusable="false">{ICONS[area["group"]]}</svg></div>')
     href = mail(text['title']) if action['href'].startswith('mailto:') else action['href']

@@ -207,7 +207,7 @@
    "group": 1,
    "status": "done",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/food-parcels.webp",
    "page": "",
    "ro": {
     "title": "Ajutor alimentar și vouchere",
@@ -221,7 +221,7 @@
      "ajutor pentru vârstnici singuri",
      "evaluarea fiecărei situații înainte de ajutor"
     ],
-    "alt": ""
+    "alt": "Crupe, pachete cu alimente și cutii în portbagajul unei mașini"
    },
    "ru": {
     "title": "Продовольственная помощь и ваучеры",
@@ -235,7 +235,7 @@
      "помощь одиноким пожилым людям",
      "изучение каждой ситуации перед выдачей помощи"
     ],
-    "alt": ""
+    "alt": "Крупы, упаковки продуктов и коробки в багажнике автомобиля"
    },
    "en": {
     "title": "Food Security and Food Vouchers",
@@ -249,7 +249,7 @@
      "help for older people living alone",
      "a review of each situation before help is given"
     ],
-    "alt": ""
+    "alt": "Cereals, food packs and boxes in the back of a van"
    }
   },
   {
@@ -307,7 +307,7 @@
    "group": 1,
    "status": "done",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/elderly-groceries.webp",
    "page": "",
    "ro": {
     "title": "Ajutor pentru vârstnici singuri",
@@ -321,7 +321,7 @@
      "însoțire la cumpărături",
      "ieșiri culturale și întâlniri"
     ],
-    "alt": ""
+    "alt": "Ilustrație: o voluntară îi dă unui bărbat în vârstă o pungă cu alimente"
    },
    "ru": {
     "title": "Помощь пожилым и одиноким людям",
@@ -335,7 +335,7 @@
      "сопровождение в магазин",
      "культурные выходы и встречи"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: волонтёр передаёт пожилому мужчине пакет с продуктами"
    },
    "en": {
     "title": "Elderly Care and Social Inclusion",
@@ -349,15 +349,17 @@
      "company on shopping trips",
      "cultural outings and gatherings"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a volunteer hands an older man a bag of groceries"
+   },
+   "stock": true,
+   "focus": "50% 10%"
   },
   {
    "id": 5,
    "group": 1,
    "status": "done",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/wheelchair-support.webp",
    "page": "",
    "ro": {
     "title": "Sprijin pentru persoane cu dizabilități",
@@ -370,7 +372,7 @@
      "vizite la domiciliu",
      "participare la muzee, teatre și expoziții"
     ],
-    "alt": ""
+    "alt": "Ilustrație: o tânără în fotoliu rulant și persoana care o ajută"
    },
    "ru": {
     "title": "Поддержка людей с инвалидностью",
@@ -383,7 +385,7 @@
      "визиты на дом",
      "посещение музеев, театров и выставок"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: девушка в инвалидной коляске и помогающий ей человек"
    },
    "en": {
     "title": "Disability Inclusion and Accessibility",
@@ -396,15 +398,17 @@
      "home visits",
      "visits to museums, theatres and exhibitions"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a young woman in a wheelchair and the person assisting her"
+   },
+   "stock": true,
+   "focus": "50% 5%"
   },
   {
    "id": 6,
    "group": 1,
    "status": "done",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/firewood.webp",
    "page": "",
    "ro": {
     "title": "Ajutor de iarnă și căldură în case",
@@ -416,7 +420,7 @@
      "livrare până la casă",
      "identificarea locuințelor fără încălzire"
     ],
-    "alt": ""
+    "alt": "Ilustrație: lemne de foc despicate și stivuite"
    },
    "ru": {
     "title": "Зимняя помощь и тепло в домах",
@@ -428,7 +432,7 @@
      "доставка до дома",
      "выявление домов без отопления"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: сложенные колотые дрова"
    },
    "en": {
     "title": "Winter Assistance and Energy Poverty Reduction",
@@ -440,15 +444,16 @@
      "delivery to the door",
      "identifying homes without heating"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: stacked split firewood"
+   },
+   "stock": true
   },
   {
    "id": 7,
    "group": 2,
    "status": "funding",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/school-backpack.webp",
    "page": "",
    "ro": {
     "title": "Pregătirea copiilor pentru școală",
@@ -462,7 +467,7 @@
      "materiale pentru desen și creație",
      "laptopuri și tablete pentru învățare"
     ],
-    "alt": ""
+    "alt": "Ilustrație: ghiozdan cu caiete, pixuri și foarfece"
    },
    "ru": {
     "title": "Подготовка детей к школе",
@@ -476,7 +481,7 @@
      "материалы для рисования и творчества",
      "ноутбуки и планшеты для учёбы"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: рюкзак с тетрадями, ручками и ножницами"
    },
    "en": {
     "title": "Back to School: Equal Opportunities for Every Child",
@@ -490,15 +495,16 @@
      "art and craft materials",
      "laptops and tablets for learning"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a backpack with notebooks, pens and scissors"
+   },
+   "stock": true
   },
   {
    "id": 8,
    "group": 2,
    "status": "active",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/children-lesson.webp",
    "page": "",
    "ro": {
     "title": "Sprijin pentru copii din familii vulnerabile",
@@ -512,7 +518,7 @@
      "vizite la teatru, muzeu și cinema",
      "sprijin psihologic pentru copii și părinți"
     ],
-    "alt": ""
+    "alt": "Ilustrație: copii așezați cu spatele la cameră ascultă o educatoare"
    },
    "ru": {
     "title": "Поддержка детей из уязвимых семей",
@@ -526,7 +532,7 @@
      "походы в театр, музей и кино",
      "психологическая поддержка детей и родителей"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: дети сидят спиной к камере и слушают педагога"
    },
    "en": {
     "title": "Child Welfare and Equal Opportunities",
@@ -540,15 +546,17 @@
      "trips to the theatre, museums and cinema",
      "psychological support for children and parents"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: children seen from behind listening to a teacher"
+   },
+   "stock": true,
+   "focus": "50% 10%"
   },
   {
    "id": 9,
    "group": 2,
    "status": "done",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/baby-supplies.webp",
    "page": "",
    "ro": {
     "title": "Sprijin pentru gravide, mame și bebeluși",
@@ -561,7 +569,7 @@
      "sprijin pentru mame care cresc singure copiii",
      "consiliere psihologică"
     ],
-    "alt": ""
+    "alt": "Ilustrație: scutece pentru bebeluși așezate într-un coș"
    },
    "ru": {
     "title": "Поддержка беременных, матерей и малышей",
@@ -574,7 +582,7 @@
      "поддержка одиноких матерей",
      "психологическая консультация"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: детские подгузники, сложенные в корзине"
    },
    "en": {
     "title": "Maternal and Infant Support",
@@ -587,8 +595,9 @@
      "support for single mothers",
      "psychological counselling"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: baby nappies arranged in a basket"
+   },
+   "stock": true
   },
   {
    "id": 10,
@@ -745,7 +754,7 @@
    "group": 3,
    "status": "done",
    "action": "support",
-   "image": "",
+   "image": "assets/images/directions/pharmacy-help.webp",
    "page": "",
    "ro": {
     "title": "Acces la medicamente și ajutor medical",
@@ -758,7 +767,7 @@
      "îndrumare către instituții medicale",
      "sprijin psihologic pentru persoane cu boli grave"
     ],
-    "alt": ""
+    "alt": "Ilustrație: un farmacist îi dă unei cliente un flacon"
    },
    "ru": {
     "title": "Доступ к лекарствам и медицинской помощи",
@@ -771,7 +780,7 @@
      "направление в медицинские учреждения",
      "психологическая поддержка тяжело больных людей"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: фармацевт передаёт покупательнице флакон"
    },
    "en": {
     "title": "Access to Medicines and Healthcare",
@@ -784,8 +793,10 @@
      "referral to medical institutions",
      "psychological support for people with serious illness"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a pharmacist hands a bottle to a customer"
+   },
+   "stock": true,
+   "focus": "50% 20%"
   },
   {
    "id": 14,
@@ -1042,7 +1053,7 @@
    "group": 4,
    "status": "partner",
    "action": "partner",
-   "image": "",
+   "image": "assets/images/directions/emergency-boxes.webp",
    "page": "",
    "ro": {
     "title": "Ajutor umanitar de urgență",
@@ -1056,7 +1067,7 @@
      "generatoare pentru instituții sociale",
      "transport și livrare"
     ],
-    "alt": ""
+    "alt": "Cutii cu material de pansament într-un microbuz"
    },
    "ru": {
     "title": "Экстренная гуманитарная помощь",
@@ -1070,7 +1081,7 @@
      "генераторы для социальных учреждений",
      "транспорт и доставка"
     ],
-    "alt": ""
+    "alt": "Коробки с перевязочным материалом в микроавтобусе"
    },
    "en": {
     "title": "Emergency Relief and Humanitarian Response",
@@ -1084,7 +1095,7 @@
      "generators for social institutions",
      "transport and delivery"
     ],
-    "alt": ""
+    "alt": "Boxes of bandaging material in a van"
    }
   },
   {
@@ -1092,7 +1103,7 @@
    "group": 4,
    "status": "dev",
    "action": "partner",
-   "image": "",
+   "image": "assets/images/directions/hot-meal.webp",
    "page": "",
    "ro": {
     "title": "Ajutor pentru oamenii fără adăpost",
@@ -1106,7 +1117,7 @@
      "refacerea actelor",
      "sprijin pentru angajare"
     ],
-    "alt": ""
+    "alt": "Ilustrație: un voluntar toarnă supă caldă cu polonicul"
    },
    "ru": {
     "title": "Помощь бездомным людям",
@@ -1120,7 +1131,7 @@
      "восстановление документов",
      "помощь с трудоустройством"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: волонтёр наливает горячий суп половником"
    },
    "en": {
     "title": "Homelessness and Social Inclusion",
@@ -1134,8 +1145,10 @@
      "restoring documents",
      "help finding work"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a volunteer ladling hot soup"
+   },
+   "stock": true,
+   "focus": "50% 30%"
   },
   {
    "id": 21,
@@ -1242,7 +1255,7 @@
    "group": 5,
    "status": "active",
    "action": "ask",
-   "image": "",
+   "image": "assets/images/directions/apprentice-training.webp",
    "page": "skills-employment",
    "ro": {
     "title": "Formare profesională și angajare",
@@ -1256,7 +1269,7 @@
      "orientare spre cursuri profesionale",
      "legătura cu angajatori"
     ],
-    "alt": ""
+    "alt": "Ilustrație: un meșter îi arată ucenicului cum se lucrează cu unealta"
    },
    "ru": {
     "title": "Профессиональное обучение и работа",
@@ -1270,7 +1283,7 @@
      "выбор профессиональных курсов",
      "связь с работодателями"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: мастер показывает ученику работу с инструментом"
    },
    "en": {
     "title": "Vocational Training and Employment",
@@ -1284,15 +1297,17 @@
      "guidance towards vocational courses",
      "contact with employers"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a craftsman shows an apprentice how to use a tool"
+   },
+   "stock": true,
+   "focus": "50% 20%"
   },
   {
    "id": 24,
    "group": 5,
    "status": "dev",
    "action": "partner",
-   "image": "",
+   "image": "assets/images/directions/carpentry-tools.webp",
    "page": "",
    "ro": {
     "title": "Ateliere și antreprenoriat social",
@@ -1306,7 +1321,7 @@
      "sere și legumicultură",
      "locuri de muncă pentru persoane vulnerabile"
     ],
-    "alt": ""
+    "alt": "Ilustrație: rindea, daltă și ciocan pe un banc de tâmplărie"
    },
    "ru": {
     "title": "Социальное предпринимательство и мастерские",
@@ -1320,7 +1335,7 @@
      "теплицы и овощеводство",
      "рабочие места для уязвимых людей"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: рубанок, стамеска и молоток на столярном верстаке"
    },
    "en": {
     "title": "Social Enterprise and Skills Workshops",
@@ -1334,15 +1349,16 @@
      "greenhouses and vegetable growing",
      "jobs for vulnerable people"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: a plane, chisel and hammer on a carpentry bench"
+   },
+   "stock": true
   },
   {
    "id": 25,
    "group": 5,
    "status": "partner",
    "action": "partner",
-   "image": "",
+   "image": "assets/images/directions/sewing-course.webp",
    "page": "",
    "ro": {
     "title": "Sprijin și independență pentru femei",
@@ -1356,7 +1372,7 @@
      "ajutor la angajare",
      "sprijin pentru mici inițiative proprii"
     ],
-    "alt": ""
+    "alt": "Ilustrație: trei femei învață să lucreze la mașina de cusut"
    },
    "ru": {
     "title": "Поддержка и самостоятельность женщин",
@@ -1370,7 +1386,7 @@
      "помощь с трудоустройством",
      "поддержка небольших собственных начинаний"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: три женщины учатся работать на швейной машине"
    },
    "en": {
     "title": "Women’s Empowerment and Economic Independence",
@@ -1384,15 +1400,17 @@
      "help finding work",
      "support for small initiatives of their own"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: three women learning to use a sewing machine"
+   },
+   "stock": true,
+   "focus": "50% 10%"
   },
   {
    "id": 26,
    "group": 5,
    "status": "partner",
    "action": "partner",
-   "image": "",
+   "image": "assets/images/directions/mentoring.webp",
    "page": "",
    "ro": {
     "title": "Reintegrare după detenție",
@@ -1406,7 +1424,7 @@
      "prevenirea dependențelor",
      "mentorat și ajutor la angajare"
     ],
-    "alt": ""
+    "alt": "Ilustrație: doi oameni fac împreună un plan într-un caiet"
    },
    "ru": {
     "title": "Возвращение к жизни после заключения",
@@ -1420,7 +1438,7 @@
      "профилактика зависимостей",
      "наставничество и помощь с работой"
     ],
-    "alt": ""
+    "alt": "Иллюстрация: два человека вместе составляют план в блокноте"
    },
    "en": {
     "title": "Reintegration after Imprisonment",
@@ -1434,8 +1452,9 @@
      "addiction prevention",
      "mentoring and help finding work"
     ],
-    "alt": ""
-   }
+    "alt": "Illustration: two people writing a plan in a notebook together"
+   },
+   "stock": true
   },
   {
    "id": 27,

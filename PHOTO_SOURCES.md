@@ -22,3 +22,20 @@ Activity cards (project-provided Optima Fide photos, no recognisable faces):
 
 - `assets/images/directions/tree-planting.webp`
 - `assets/images/directions/home-repair.webp`
+- `assets/images/directions/food-parcels.webp`
+- `assets/images/directions/emergency-boxes.webp`
+
+Activity cards, licensed illustrations from Pexels. They do not show Optima Fide work and are labelled "Illustration" on the card:
+
+- `assets/images/directions/elderly-groceries.webp` - https://www.pexels.com/photo/man-and-woman-looking-at-each-other-7345406/
+- `assets/images/directions/wheelchair-support.webp` - https://www.pexels.com/photo/a-person-pushing-a-woman-in-a-wheelchair-8127504/
+- `assets/images/directions/firewood.webp` - https://www.pexels.com/photo/wooden-logs-2242425/
+- `assets/images/directions/school-backpack.webp` - https://www.pexels.com/photo/white-backpack-with-accessories-12861343/
+- `assets/images/directions/children-lesson.webp` - https://www.pexels.com/photo/a-woman-teaching-children-8535598/
+- `assets/images/directions/baby-supplies.webp` - https://www.pexels.com/photo/organized-diapers-on-woven-basket-6849268/
+- `assets/images/directions/pharmacy-help.webp` - https://www.pexels.com/photo/a-man-handing-a-pump-bottle-to-a-woman-8657358/
+- `assets/images/directions/hot-meal.webp` - https://www.pexels.com/photo/a-volunteer-scooping-soup-with-a-ladle-6646987/
+- `assets/images/directions/apprentice-training.webp` - https://www.pexels.com/photo/foreman-teaching-apprentice-working-with-tools-3846258/
+- `assets/images/directions/carpentry-tools.webp` - https://www.pexels.com/photo/a-person-using-a-wood-planer-7109995/
+- `assets/images/directions/sewing-course.webp` - https://www.pexels.com/photo/women-working-in-fashion-industry-using-a-sewing-machine-9850423/
+- `assets/images/directions/mentoring.webp` - https://www.pexels.com/photo/person-writing-on-a-white-paper-5759949/

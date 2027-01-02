@@ -947,3 +947,20 @@ html:not(.quiet-contrast) .site-header .lang-switch a:not(.active) { color: #2c3
   .foundation #home .of-hero-stats dt { font-size: 1.9rem; white-space: nowrap; }
   .foundation #home .of-hero-stats dd { font-size: 10px; letter-spacing: .02em; }
 }
+
+/* Personal account link in the header. */
+.site-header .header-account {
+  display: inline-grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%;
+  color: #142f51; background: #fff9ec; border: 1px solid #d9bb73;
+}
+.site-header .nav-links .nav-account { display: none; }
+@media (min-width: 1220px) {
+  .site-header .header-account { flex-basis: 34px; width: 34px; height: 34px; }
+  .site-header .nav-links a { padding-inline: 6.5px; }
+}
+/* Narrow phones have no room beside the logo, so the link moves into the menu. */
+@media (max-width: 429.98px) {
+  .site-header .header-account { display: none; }
+  .site-header .nav-links.open .nav-account { display: flex; }
+}
+.site-header .header-account:is(:hover, [aria-current]) { background: #f0d79f; }
